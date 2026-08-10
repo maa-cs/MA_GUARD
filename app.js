@@ -10,22 +10,11 @@ let currentTheme = 'dark'; // 'dark' | 'light' | 'system'
 let activeCaseId = null;
 
 // ---------------------------------------------------------------------------
-// CONTACT FORM EMAIL DELIVERY (EmailJS)
-// Free service at https://www.emailjs.com — works on static hosting with no
-// backend. To enable real background delivery:
-//   1. Create an account, add your email service (Hotmail / m.ashraf_1990@hotmail.com).
-//   2. Create an email template with variables: {{from_name}}, {{from_company}},
-//      {{from_email}}, {{message}} (and a subject like "New contact: {{from_name}}"),
-//      with the template's "To Email" set to m.ashraf_1990@hotmail.com.
-//   3. Paste your Service ID, Template ID, and Public Key below.
-// Until configured, the form still submits locally (demo mode) and no email is sent.
+// CONTACT EMAIL (mailto)
+// The contact form opens the visitor's mail client pre-addressed to this
+// inbox, so no third-party email service or backend is required.
 // ---------------------------------------------------------------------------
-const EMAILJS_CONFIG = {
-  serviceId: "YOUR_SERVICE_ID",
-  templateId: "YOUR_TEMPLATE_ID",
-  publicKey: "YOUR_PUBLIC_KEY",
-  toEmail: "m.ashraf_1990@hotmail.com"
-};
+const CONTACT_EMAIL = "m.ashraf_1990@hotmail.com";
 
 // Feature flags. Featured Engagements, the Career Timeline, the Technology &
 // Security Stack, and the "Why Work With Me" section are hidden by default.
@@ -899,60 +888,36 @@ function setupFormValidation() {
     }
     if (formError) formError.hidden = true;
 
-    const payload = {
-      from_name: document.getElementById("client-name").value.trim(),
-      from_company: document.getElementById("client-org").value.trim(),
-      from_email: document.getElementById("client-email").value.trim(),
-      reply_to: document.getElementById("client-email").value.trim(),
-      message: document.getElementById("client-message").value.trim(),
-      to_email: EMAILJS_CONFIG.toEmail
-    };
+    const name = document.getElementById("client-name").value.trim();
+    const company = document.getElementById("client-org").value.trim();
+    const email = document.getElementById("client-email").value.trim();
+    const message = document.getElementById("client-message").value.trim();
 
-    const emailJsConfigured =
-      window.emailjs &&
-      EMAILJS_CONFIG.serviceId !== "YOUR_SERVICE_ID" &&
-      EMAILJS_CONFIG.templateId !== "YOUR_TEMPLATE_ID" &&
-      EMAILJS_CONFIG.publicKey !== "YOUR_PUBLIC_KEY";
+    const subject = fieldMessage("ui.form.mailtoSubject") || "Consulting inquiry from the MA Guard site";
+    const nameLbl = fieldMessage("ui.form.mailtoName") || "Name";
+    const companyLbl = fieldMessage("ui.form.mailtoCompany") || "Company";
+    const emailLbl = fieldMessage("ui.form.mailtoEmail") || "Email";
+    const body =
+      nameLbl + ": " + name + "\n" +
+      companyLbl + ": " + company + "\n" +
+      emailLbl + ": " + email + "\n\n" +
+      message;
 
-    function finishSending() {
-      contactForm.hidden = true;
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove("is-sending");
-      }
-      if (successPanel) successPanel.hidden = false;
+    const mailtoUrl =
+      "mailto:" + CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    // Opening the visitor's mail client is handled by the browser; the form
+    // keeps its content and a confirmation panel explains what happened.
+    window.location.href = mailtoUrl;
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove("is-sending");
     }
-
-    function failSending() {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove("is-sending");
-      }
-      if (formError) {
-        formError.hidden = false;
-        formError.textContent = fieldMessage("ui.form.errSendFailed");
-      }
-    }
-
-    // EmailJS not configured yet — keep the site working in local/demo mode.
-    if (!emailJsConfigured) {
-      console.warn(
-        "[contact] EmailJS is not configured — simulating submission. " +
-        "Add your Service/Template/Public keys in EMAILJS_CONFIG (app.js) to send real emails."
-      );
-      window.setTimeout(finishSending, 650);
-      return;
-    }
-
-    emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
-
-    emailjs
-      .send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, payload)
-      .then(finishSending)
-      .catch((err) => {
-        console.error("[contact] EmailJS send failed:", err);
-        failSending();
-      });
+    contactForm.hidden = true;
+    if (successPanel) successPanel.hidden = false;
   });
 
   if (successAgainBtn) {
@@ -1695,6 +1660,7 @@ function initCredentials() {
 function applyCredentialData() {
   renderCredentialCards(credState.items);
   watchCredImages();
+  initCredBadgeTooltip();
   updateHeroMetrics(credState.items);
   if (window.I18n && !credState.revealed) {
     credState.revealed = true;
@@ -1702,16 +1668,16 @@ function applyCredentialData() {
   }
 }
 
-// Keep the hero "17+ / 6 / 9+" metrics aligned with the actual certification
-// data instead of hardcoding counts that can drift. Frameworks and engagement
-// counts are not derivable from the certification catalog, so they keep the
-// approved figures while the certification count stays dynamic.
+// Keep the hero "10+ / 13 / 6 / 9+" metrics aligned with the actual
+// certification data instead of hardcoding counts that can drift. Frameworks
+// and engagement counts are not derivable from the certification catalog, so
+// they keep the approved figures while the certification count stays dynamic.
 function updateHeroMetrics(items) {
   if (!items || !items.length) return;
   const certs = document.getElementById("hero-metric-certs");
   const frameworks = document.getElementById("hero-metric-frameworks");
   const engagements = document.getElementById("hero-metric-engagements");
-  if (certs) certs.textContent = items.length + "+";
+  if (certs) certs.textContent = items.length;
   if (frameworks) frameworks.textContent = "6";
   if (engagements) engagements.textContent = "9+";
 }
@@ -1743,11 +1709,12 @@ function watchCredImages() {
 
 // ---------- Badge wall: single-row marquee ----------
 
-function credBadgeHtml(cert) {
+function credBadgeHtml(cert, hiddenSet) {
   const title = pickOr("certifications:" + cert.id + ":title", cert.title);
+  const tabIndex = hiddenSet ? "-1" : "0";
   return (
-    '<div class="cred-badge-card">' +
-      '<img class="cred-badge-img" src="' + esc(cert.badge) + '" alt="' + esc(title) + '" loading="lazy" decoding="async">' +
+    '<div class="cred-badge-card" data-tip="' + esc(title) + '" tabindex="' + tabIndex + '">' +
+      '<img class="cred-badge-img" src="' + esc(cert.badge) + '" alt="" loading="lazy" decoding="async">' +
       '<span class="cred-badge-title">' + esc(title) + "</span>" +
     "</div>"
   );
@@ -1757,15 +1724,76 @@ function credBadgeHtml(cert) {
 function renderCredentialCards(items) {
   const track = document.getElementById("credentials-marquee-track");
   if (!track) return;
-  const cards = items.map(credBadgeHtml).join("");
+  const cards = items.map((c) => credBadgeHtml(c, false)).join("");
+  const hiddenCards = items.map((c) => credBadgeHtml(c, true)).join("");
   track.innerHTML =
     '<div class="cred-badge-set" id="credentials-marquee-set-a">' + cards + "</div>" +
-    '<div class="cred-badge-set" id="credentials-marquee-set-b" aria-hidden="true">' + cards + "</div>";
+    '<div class="cred-badge-set" id="credentials-marquee-set-b" aria-hidden="true">' + hiddenCards + "</div>";
 
   const count = document.getElementById("credentials-marquee-count");
   const certWord = credT("ui.credentials.certWord", "certifications");
   if (count) count.textContent = items.length + " " + certWord;
   syncMarqueePause();
+}
+
+// Hover/focus tooltip for the badge wall. The marquee clips overflow, so the
+// tooltip is rendered as a fixed-position layer on <body> instead of a CSS
+// ::after, and the marquee is paused while it is visible.
+function initCredBadgeTooltip() {
+  const track = document.getElementById("credentials-marquee-track");
+  if (!track || track.getAttribute("data-cred-tip-wired") === "true") return;
+  track.setAttribute("data-cred-tip-wired", "true");
+
+  let tip = null;
+
+  function ensureTip() {
+    if (tip) return tip;
+    tip = document.createElement("div");
+    tip.className = "cred-badge-tooltip";
+    tip.setAttribute("role", "tooltip");
+    document.body.appendChild(tip);
+    return tip;
+  }
+
+  function show(card) {
+    const text = card.getAttribute("data-tip");
+    if (!text) return;
+    const el = ensureTip();
+    el.textContent = text;
+    el.hidden = false;
+    const rect = card.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    let top = rect.top - elRect.height - 10;
+    if (top < 8) top = rect.bottom + 10;
+    let left = rect.left + rect.width / 2 - elRect.width / 2;
+    left = Math.min(Math.max(8, left), window.innerWidth - elRect.width - 8);
+    el.style.top = top + "px";
+    el.style.left = left + "px";
+    track.classList.add("paused");
+  }
+
+  function hide() {
+    if (tip) {
+      tip.hidden = true;
+      tip.textContent = "";
+    }
+    syncMarqueePause();
+  }
+
+  track.addEventListener("mouseover", (e) => {
+    const card = e.target.closest(".cred-badge-card");
+    if (card) show(card);
+  });
+  track.addEventListener("mouseleave", hide);
+  track.addEventListener("focusin", (e) => {
+    const card = e.target.closest(".cred-badge-card");
+    if (card) show(card);
+  });
+  track.addEventListener("focusout", (e) => {
+    const next = e.relatedTarget;
+    if (next && track.contains(next)) return;
+    hide();
+  });
 }
 
 // Keep the pause state across re-renders (language switch re-renders the wall).
@@ -1884,7 +1912,6 @@ function galleryStageHtml(item, i) {
   const description = pickOr("gallery:" + item.id + ":description", item.description || "");
   const meta = galleryMetaText(item);
   const total = galleryState.items.length;
-  const index = String(i + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
   const aria = credT("ui.credentials.highlightsOpen", "Open highlight");
   return (
     '<div class="gallery-stage">' +
@@ -1892,15 +1919,14 @@ function galleryStageHtml(item, i) {
         ' aria-label="' + esc(aria + ": " + title) + '">' +
         '<span class="gallery-stage-media">' +
           '<img alt="" decoding="async">' +
+          galleryFallbackSvg(title) +
         "</span>" +
-        galleryFallbackSvg(title) +
         '<span class="gallery-stage-caption">' +
           (label ? '<span class="gallery-card-label">' + esc(label) + "</span>" : "") +
           "<strong>" + esc(title) + "</strong>" +
           (meta ? '<span class="gallery-card-meta">' + esc(meta) + "</span>" : "") +
           (description ? '<span class="gallery-card-desc">' + esc(description) + "</span>" : "") +
         "</span>" +
-        '<span class="gallery-stage-index" aria-hidden="true">' + index + "</span>" +
       "</button>" +
       '<div class="gallery-stage-controls">' +
         '<button type="button" class="gallery-stage-nav gallery-stage-prev" data-gallery-prev aria-label="' + esc(credT("ui.credentials.lbPrev", "Previous")) + '">' +
@@ -1925,8 +1951,8 @@ function galleryThumbHtml(item, i) {
       ' aria-label="' + esc(aria + ": " + title) + '"' + (active ? ' aria-current="true"' : "") + '>' +
       '<span class="gallery-thumb-media">' +
         '<img alt="" loading="lazy" decoding="async">' +
+        galleryFallbackSvg(title) +
       "</span>" +
-      galleryFallbackSvg(title) +
       '<span class="gallery-thumb-caption">' +
         (label ? '<span class="gallery-card-label">' + esc(label) + "</span>" : "") +
         "<strong>" + esc(title) + "</strong>" +
@@ -2032,8 +2058,6 @@ function setGalleryActive(index, opts) {
       const descEl = cap.querySelector(".gallery-card-desc");
       if (descEl) descEl.textContent = description;
     }
-    const idxEl = open.querySelector(".gallery-stage-index");
-    if (idxEl) idxEl.textContent = String(index + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
     open.setAttribute("aria-label", credT("ui.credentials.highlightsOpen", "Open highlight") + ": " + title);
   }
   loadStageImage(item);
