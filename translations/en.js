@@ -23,8 +23,9 @@ window.MAA_I18N.en = {
       home: "Home",
       services: "Services",
       credentials: "Credentials",
+      highlights: "Highlights",
       contact: "Contact",
-      hire: "Hire Me"
+      hire: "Schedule a Strategic Briefing"
     },
 
     themeBtnTitle: "Toggle Theme (Dark / Light / System)",
@@ -46,16 +47,32 @@ window.MAA_I18N.en = {
       metricEngagements: "Engagements",
       statusTitle: "Available for advisory engagements",
       scrollAria: "Scroll down to market coverage",
-      scroll: "Scroll"
+      scroll: "Scroll",
+      profileHdr: "Executive Profile",
+      profileAria: "Executive profile at a glance",
+      q1Lbl: "Base",
+      profileLocationVal: "Saudi Arabia",
+      profileRoleLbl: "Role",
+      profileRoleVal: "Cybersecurity & Governance, Risk & Compliance Consultant",
+      q3Lbl: "Education",
+      q3Val: "MSc Communication & Electronic Engineering",
+      profileSectorsLbl: "Sectors",
+      profileSectorsVal: "Banks · Enterprises · Critical Infrastructure",
+      profileTenureLbl: "Experience",
+      profileTenureVal: "More than 10 years",
+      profileBgLbl: "Background",
+      profileBgVal: "National Bank of Egypt & Ministry of Civil Aviation · EC-Council Certified Instructor"
     },
 
     eyebrows: {
-      projects: "Proven Outcomes",
-      services: "Executive Advisory",
-      contact: "Contact",
-      why: "The Differentiator",
-      techStack: "Tooling",
-      career: "Journey"
+      projects: "05 / ENGAGEMENTS",
+      services: "01 / ADVISORY",
+      credentials: "02 / CREDENTIALS",
+      highlights: "03 / HIGHLIGHTS",
+      contact: "04 / CONTACT",
+      why: "00 / PROFILE",
+      techStack: "06 / STACK",
+      career: "07 / JOURNEY"
     },
 
     credentialsHdr: {
@@ -143,7 +160,13 @@ window.MAA_I18N.en = {
 
     advisory: {
       capabilityHdr: "Framework & Technical Expertise",
-      serviceHdr: "Consulting Services"
+      serviceHdr: "Consulting Services",
+      cat: {
+        governance: "Compliance",
+        architecture: "Architecture",
+        consulting: "Advisory",
+        automation: "Automation"
+      }
     },
 
     contactHdr: {

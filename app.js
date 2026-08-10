@@ -139,7 +139,7 @@ function setupThemeSystem() {
 
     const themeColor = document.getElementById("theme-color");
     if (themeColor) {
-      themeColor.setAttribute("content", theme === "light" ? "#F6F8FC" : "#0D1424");
+      themeColor.setAttribute("content", theme === "light" ? "#F6F8FC" : "#0B1020");
     }
 
     if (theme === 'light') {
@@ -204,6 +204,7 @@ function setupScrollSpy() {
     { id: "hero", linkId: "nav-home-link" },
     { id: "services", linkId: "nav-services-link" },
     { id: "credentials", linkId: "nav-credentials-link" },
+    { id: "highlights", linkId: "nav-highlights-link" },
     { id: "contact", linkId: "nav-contact-link" }
   ];
   const links = new Map();
@@ -685,11 +686,11 @@ const advisoryGroups = [
     title: "Governance & Compliance",
     intro: "Turning regulatory mandates into certifiable, board-visible control.",
     items: [
-      { id: "pci", icon: "creditcard", title: "PCI DSS", desc: "Hardens cardholder environments to meet PCI DSS requirements and pass qualifying assessments with confidence." },
-      { id: "iso", icon: "book", title: "ISO/IEC 27001", desc: "Builds and certifies ISMS programs that make information security an auditable, repeatable business process." },
-      { id: "soc2", icon: "audit", title: "SOC 2", desc: "Prepares service organizations for SOC 2 reports that unlock enterprise sales and vendor due diligence." },
-      { id: "nist", icon: "landmark", title: "NIST CSF", desc: "Applies NIST CSF as a practical lens to prioritize, measure, and continuously improve security maturity." },
-      { id: "nca", icon: "globe", title: "NCA ECC", desc: "Guides Saudi entities through NCA ECC compliance for essential cyber-infrastructure protection." }
+      { id: "pci", icon: "creditcard", title: "PCI DSS", desc: "Hardens cardholder environments to meet PCI DSS requirements and pass qualifying assessments with confidence.", tags: ["CDE", "Segmentation", "Audit"] },
+      { id: "iso", icon: "book", title: "ISO/IEC 27001", desc: "Builds and certifies ISMS programs that make information security an auditable, repeatable business process.", tags: ["ISMS", "Controls", "Certification"] },
+      { id: "soc2", icon: "audit", title: "SOC 2", desc: "Prepares service organizations for SOC 2 reports that unlock enterprise sales and vendor due diligence.", tags: ["Trust Services", "Controls", "Reporting"] },
+      { id: "nist", icon: "landmark", title: "NIST CSF", desc: "Applies NIST CSF as a practical lens to prioritize, measure, and continuously improve security maturity.", tags: ["CSF", "Maturity", "Prioritize"] },
+      { id: "nca", icon: "globe", title: "NCA ECC", desc: "Guides Saudi entities through NCA ECC compliance for essential cyber-infrastructure protection.", tags: ["ECC", "Essential Services", "Compliance"] }
     ]
   },
   {
@@ -699,7 +700,7 @@ const advisoryGroups = [
     intro: "Designing security that protects business-critical environments without slowing them down.",
     items: [
       { id: "segmentation", icon: "network", title: "Network Segmentation", desc: "Reduces blast radius by isolating critical systems and payment flows into tightly governed zones." },
-      { id: "cloud", icon: "cloud", title: "Cloud Security", desc: "Secures cloud boundaries, workloads, and identities so innovation does not outpace control." },
+      { id: "cloud", icon: "cloud", title: "Cloud Security", desc: "Secures cloud boundaries, workloads, and identities so innovation does not outpace control.", tags: ["Cloud", "Workloads", "Identity"] },
       { id: "iam", icon: "key", title: "Identity & Access Management", desc: "Centers access decisions on least-privilege identity so the right people reach only the right systems." },
       { id: "zerotrust", icon: "lock", title: "Zero Trust", desc: "Replaces perimeter trust with continuous verification across users, devices, and applications." },
       { id: "reviews", icon: "compass", title: "Secure Architecture Reviews", desc: "Catches exploitable design gaps before they reach production at a fraction of remediation cost." }
@@ -713,7 +714,7 @@ const advisoryGroups = [
     items: [
       { id: "gap", icon: "checkcircle", title: "Gap Assessments", desc: "Maps current state against target frameworks to expose exactly where and what to fix." },
       { id: "audit", icon: "list", title: "Audit Readiness", desc: "Prepares evidence and processes so third-party audits close clean on the first pass." },
-      { id: "vciso", icon: "users", title: "Virtual CISO", desc: "Provides senior security leadership on demand — executive direction without the full-time cost." },
+      { id: "vciso", icon: "users", title: "Virtual CISO", desc: "Provides senior security leadership on demand — executive direction without the full-time cost.", tags: ["Leadership", "Strategy", "Governance"] },
       { id: "risk", icon: "gauge", title: "Risk Assessments", desc: "Quantifies exposure in business terms so leadership can act on what matters most." },
       { id: "policy", icon: "file", title: "Policy Development", desc: "Converts regulatory requirements into practical, enforceable policy teams actually follow." },
       { id: "awareness", icon: "eye", title: "Security Awareness", desc: "Turns employees into a first line of defense with focused, measurable awareness programs." }
@@ -725,7 +726,7 @@ const advisoryGroups = [
     title: "Compliance Automation",
     intro: "Making compliance continuous, evidence-driven, and operationally light.",
     items: [
-      { id: "evidence", icon: "box", title: "Audit Evidence & Readiness", desc: "Centralizes controls and evidence so compliance becomes a by-product of daily work." },
+      { id: "evidence", icon: "box", title: "Audit Evidence & Readiness", desc: "Centralizes controls and evidence so compliance becomes a by-product of daily work.", tags: ["Evidence", "Controls", "Automation"] },
       { id: "grc", icon: "layers", title: "GRC Platforms", desc: "Configures GRC tooling to consolidate risk, control, and audit data into one governed view." },
       { id: "continuous", icon: "refreshcircle", title: "Continuous Compliance", desc: "Keeps posture continuously aligned with frameworks instead of sprinting before each audit." },
       { id: "auditauto", icon: "audit", title: "Audit Automation", desc: "Automates evidence collection and reporting to cut audit effort and accelerate close-out." }
@@ -755,14 +756,18 @@ function renderAdvisoryGroups() {
     if (!item) return "";
     const title = pickOr(`advisoryGroups:${ref.group}:${ref.id}:title`, item.title);
     const desc = pickOr(`advisoryGroups:${ref.group}:${ref.id}:desc`, item.desc);
+    const cat = (window.I18n ? I18n.get(`ui.advisory.cat.${ref.group}`) : null) || (group ? group.title : "");
+    const tags = (item.tags || []).map((t) => `<span class="advisory-tag">${esc(t)}</span>`).join("");
     return `
     <article class="advisory-card reveal d${i % 4}">
       <span class="advisory-idx" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
       <div class="advisory-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ADVISORY_ICONS[item.icon] || ADVISORY_ICONS.shield}</svg>
       </div>
+      <span class="advisory-cat">${esc(cat)}</span>
       <h4>${esc(title)}</h4>
       <p>${esc(desc)}</p>
+      ${tags ? `<div class="advisory-tags">${tags}</div>` : ""}
     </article>`;
   }).join("");
 }
@@ -974,16 +979,22 @@ function setupFormValidation() {
   });
 }
 
-// 8. Header Scroll Shadows
+// 8. Header Scroll Shadows + Reading Progress
 function setupScrollEffects() {
   const header = document.querySelector("header");
+  const progress = document.getElementById("scroll-progress");
   window.addEventListener("scroll", () => {
     if (window.scrollY > 50) {
       header.classList.add("scrolled");
     } else {
       header.classList.remove("scrolled");
     }
-  });
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min((window.scrollY / max) * 100, 100) : 0;
+      progress.style.width = pct + "%";
+    }
+  }, { passive: true });
 }
 
 // 10. Language / RTL Toggle (EN / AR)
@@ -1834,7 +1845,7 @@ function initHighlightsGallery() {
       console.warn("Gallery fetch failed — using embedded gallery data:", err);
       galleryState.items = Array.isArray(GALLERY_ITEMS_FALLBACK) ? GALLERY_ITEMS_FALLBACK.filter((g) => g && g.id && g.file) : [];
       if (!galleryState.items.length) {
-        const col = document.getElementById("highlights-col");
+        const col = document.getElementById("highlights");
         if (col) col.hidden = true;
         return;
       }
@@ -1927,7 +1938,7 @@ function galleryThumbHtml(item, i) {
 
 function renderGalleryCards() {
   const grid = document.getElementById("highlights-gallery");
-  const col = document.getElementById("highlights-col");
+  const col = document.getElementById("highlights");
   if (!grid) return;
   if (!galleryState.items.length) {
     if (col) col.hidden = true;
