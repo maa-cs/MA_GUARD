@@ -1,0 +1,164 @@
+[
+  {
+    "id": "iso27001-la",
+    "title": "ISO/IEC 27001 Lead Auditor",
+    "issuer": "IRCA / PECB",
+    "badge": "img/cert-badges/iso-iec-27001-lead-auditor.1.png",
+    "certificateImage": "img/certs/iso27001-la.svg",
+    "logo": "img/logos/pecb.svg",
+    "verifyUrl": "https://www.pecb.com/en/verify",
+    "featured": true
+  },
+  {
+    "id": "iso27001-sli",
+    "title": "ISO/IEC 27001 Senior Lead Implementer",
+    "issuer": "PECB",
+    "badge": "img/cert-badges/iso-iec-27001-senior-lead-implementer.png",
+    "certificateImage": "img/certs/iso27001.jpg",
+    "logo": "img/logos/pecb.svg",
+    "verifyUrl": "https://www.pecb.com/en/verify",
+    "featured": true
+  },
+  {
+    "id": "ceh",
+    "title": "Certified Ethical Hacker (CEH)",
+    "issuer": "EC-Council",
+    "badge": "img/cert-badges/CEH_2E345519D3F7.png",
+    "certificateImage": "img/certs/ceh.jpg",
+    "logo": "img/logos/ec-council.svg",
+    "verifyUrl": "https://aspen.eccouncil.org/verify",
+    "featured": true
+  },
+  {
+    "id": "comptia-secplus",
+    "title": "CompTIA Security+",
+    "issuer": "CompTIA",
+    "badge": "img/cert-badges/comptia-security-ce-certification.png",
+    "certificateImage": "img/certs/secplus.jpg",
+    "logo": "img/logos/comptia.svg",
+    "verifyUrl": "https://verify.comptia.org",
+    "featured": true
+  },
+  {
+    "id": "gcih",
+    "title": "GIAC Certified Incident Handler (GCIH)",
+    "issuer": "SANS SEC504: Hacker Tools, Techniques, Exploits & Incident Handling",
+    "badge": "img/cert-badges/giac-certified-incident-handler-gcih.png",
+    "certificateImage": "img/certs/gcih.svg",
+    "verifyUrl": "https://www.giac.org/verify",
+    "featured": true
+  },
+  {
+    "id": "gcia",
+    "title": "GIAC Certified Intrusion Analyst (GCIA)",
+    "issuer": "SANS SEC503: Intrusion Detection In-Depth",
+    "badge": "img/cert-badges/giac-certified-intrusion-analyst-gcia.png",
+    "certificateImage": "img/certs/gcia.svg",
+    "verifyUrl": "https://www.giac.org/verify",
+    "featured": true
+  },
+  {
+    "id": "mandiant-windows",
+    "title": "Windows Enterprise Incident Response",
+    "issuer": "Mandiant (Google Cloud)",
+    "badge": "img/cert-badges/mandiant-windows.svg",
+    "certificateImage": "img/certs/mandiant-windows.svg",
+    "verifyUrl": "https://www.mandiant.com/",
+    "featured": false
+  },
+  {
+    "id": "mandiant-nta",
+    "title": "Network Traffic Analysis",
+    "issuer": "Mandiant (Google Cloud)",
+    "badge": "img/cert-badges/mandiant-nta.svg",
+    "certificateImage": "img/certs/mandiant-nta.svg",
+    "verifyUrl": "https://www.mandiant.com/",
+    "featured": false
+  },
+  {
+    "id": "cbe-ir",
+    "title": "Mastering Information Security — Incident Handling Track",
+    "issuer": "Central Bank of Egypt (CBE)",
+    "badge": "img/cert-badges/cbe-ir.svg",
+    "certificateImage": "img/certs/cbe-ir.svg",
+    "verifyUrl": "https://www.cbe.org.eg/",
+    "featured": false
+  },
+  {
+    "id": "ccna",
+    "title": "Cisco Certified Network Associate (CCNA)",
+    "issuer": "Cisco",
+    "badge": "img/cert-badges/ccna.png",
+    "certificateImage": "img/certs/ccna.svg",
+    "verifyUrl": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html",
+    "featured": false
+  },
+  {
+    "id": "chfi",
+    "title": "Computer Hacking Forensic Investigator (CHFI)",
+    "issuer": "EC-Council",
+    "badge": "img/cert-badges/CHFI_EC3C17017B4E.png",
+    "certificateImage": "img/certs/chfi.svg",
+    "logo": "img/logos/ec-council.svg",
+    "verifyUrl": "https://aspen.eccouncil.org/verify",
+    "featured": false
+  },
+  {
+    "id": "iso27001-la-isla",
+    "title": "Certified ISO/IEC 27001 Lead Auditor",
+    "issuer": "IRCA / PECB",
+    "badge": "img/cert-badges/iso27001-la-isla.svg",
+    "certificateImage": "img/certs/iso27001-la-isla.svg",
+    "logo": "img/logos/pecb.svg",
+    "verifyUrl": "https://www.pecb.com/en/verify",
+    "credentialId": "ISLA1063759-2020-09",
+    "year": "2020",
+    "featured": false
+  },
+  {
+    "id": "itil-v3",
+    "title": "ITIL V3 Foundation",
+    "issuer": "AXELOS / ITIL",
+    "badge": "img/cert-badges/itil-v3.svg",
+    "certificateImage": "img/certs/itil-v3.svg",
+    "verifyUrl": "https://www.axelos.com/certifications",
+    "credentialId": "5698142.20539559",
+    "featured": false
+  },
+  {
+    "id": "coursera-ir",
+    "title": "Cyber Incident Response Specialization",
+    "issuer": "Coursera (Infosec)",
+    "badge": "img/cert-badges/coursera-ir.svg",
+    "certificateImage": "img/certs/coursera-ir.svg",
+    "verifyUrl": "https://www.coursera.org/",
+    "featured": false
+  },
+  {
+    "id": "fortinet-nse",
+    "title": "The Threat Landscape",
+    "issuer": "Fortinet NSE Institute",
+    "badge": "img/cert-badges/fortinet-nse.svg",
+    "certificateImage": "img/certs/fortinet-nse.svg",
+    "verifyUrl": "https://training.fortinet.com/",
+    "featured": false
+  },
+  {
+    "id": "cbe-ept",
+    "title": "Electronic Payment Technology (EPT)",
+    "issuer": "Central Bank of Egypt (CBE)",
+    "badge": "img/cert-badges/cbe-ept.svg",
+    "certificateImage": "img/certs/cbe-ept.svg",
+    "verifyUrl": "https://www.cbe.org.eg/",
+    "featured": false
+  },
+  {
+    "id": "pmp-ca",
+    "title": "Project Management Professional (PMP)",
+    "issuer": "Canadian Academy",
+    "badge": "img/cert-badges/pmp-ca.svg",
+    "certificateImage": "img/certs/pmp-ca.svg",
+    "verifyUrl": "#",
+    "featured": false
+  }
+]

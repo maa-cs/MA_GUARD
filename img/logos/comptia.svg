@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#131F36"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="152" height="152" rx="30" fill="url(#bg)" stroke="#4ADE80" stroke-width="4"/>
+  <circle cx="80" cy="62" r="34" fill="none" stroke="#4ADE80" stroke-width="3" opacity="0.35"/>
+  <text x="80" y="78" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#6EE7A0">CT</text>
+  <text x="80" y="126" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="2" fill="#E2E8F0">CompTIA</text>
+</svg>
