@@ -466,12 +466,23 @@ window.MAA_I18N.en = {
   },
 
   certifications: [
-    { id: "cert-1", monogram: "CEI", title: "Certified EC-Council Instructor", issuer: "EC-Council" },
-    { id: "cert-2", monogram: "CEH", title: "Certified Ethical Hacker", issuer: "EC-Council (Placeholder)" },
-    { id: "cert-3", monogram: "27001", title: "ISO/IEC 27001 Lead Implementer", issuer: "IRCA / PECB (Placeholder)" },
-    { id: "cert-4", monogram: "AWS", title: "Cloud Security & Architecture", issuer: "AWS / Microsoft (Placeholder)" },
-    { id: "cert-5", monogram: "SEC+", title: "Network & Security Fundamentals", issuer: "CompTIA (Placeholder)" },
-    { id: "cert-6", monogram: "GRC", title: "Governance, Risk & Compliance", issuer: "ISACA (Placeholder)" }
+    { id: "iso27001-la", title: "ISO/IEC 27001 Lead Auditor", issuer: "IRCA / PECB" },
+    { id: "iso27001-sli", title: "ISO/IEC 27001 Senior Lead Implementer", issuer: "PECB" },
+    { id: "ceh", title: "Certified Ethical Hacker (CEH)", issuer: "EC-Council" },
+    { id: "comptia-secplus", title: "CompTIA Security+", issuer: "CompTIA" },
+    { id: "gcih", title: "GIAC Certified Incident Handler (GCIH)", issuer: "SANS SEC504" },
+    { id: "gcia", title: "GIAC Certified Intrusion Analyst (GCIA)", issuer: "SANS SEC503" },
+    { id: "mandiant-windows", title: "Windows Enterprise Incident Response", issuer: "Mandiant (Google Cloud)" },
+    { id: "mandiant-nta", title: "Network Traffic Analysis", issuer: "Mandiant (Google Cloud)" },
+    { id: "cbe-ir", title: "Mastering Information Security — Incident Handling Track", issuer: "Central Bank of Egypt (CBE)" },
+    { id: "ccna", title: "Cisco Certified Network Associate (CCNA)", issuer: "Cisco" },
+    { id: "chfi", title: "Computer Hacking Forensic Investigator (CHFI)", issuer: "EC-Council" },
+    { id: "iso27001-la-isla", title: "Certified ISO/IEC 27001 Lead Auditor", issuer: "IRCA / PECB" },
+    { id: "itil-v3", title: "ITIL V3 Foundation", issuer: "AXELOS / ITIL" },
+    { id: "coursera-ir", title: "Cyber Incident Response Specialization", issuer: "Coursera (Infosec)" },
+    { id: "fortinet-nse", title: "The Threat Landscape", issuer: "Fortinet NSE Institute" },
+    { id: "cbe-ept", title: "Electronic Payment Technology (EPT)", issuer: "Central Bank of Egypt (CBE)" },
+    { id: "pmp-ca", title: "Project Management Professional (PMP)", issuer: "Canadian Academy" }
   ],
 
   caseStudies: [

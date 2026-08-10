@@ -1618,17 +1618,13 @@ const CRED_BADGES_FALLBACK = [
   { id: "comptia-secplus", title: "CompTIA Security+", issuer: "CompTIA", badge: "img/cert-badges/comptia-security-ce-certification.png", featured: true },
   { id: "gcih", title: "GIAC Certified Incident Handler (GCIH)", issuer: "SANS SEC504: Hacker Tools, Techniques, Exploits & Incident Handling", badge: "img/cert-badges/giac-certified-incident-handler-gcih.png", featured: true },
   { id: "gcia", title: "GIAC Certified Intrusion Analyst (GCIA)", issuer: "SANS SEC503: Intrusion Detection In-Depth", badge: "img/cert-badges/giac-certified-intrusion-analyst-gcia.png", featured: true },
-  { id: "mandiant-windows", title: "Windows Enterprise Incident Response", issuer: "Mandiant (Google Cloud)", badge: "img/cert-badges/mandiant-windows.svg", featured: false },
-  { id: "mandiant-nta", title: "Network Traffic Analysis", issuer: "Mandiant (Google Cloud)", badge: "img/cert-badges/mandiant-nta.svg", featured: false },
-  { id: "cbe-ir", title: "Mastering Information Security — Incident Handling Track", issuer: "Central Bank of Egypt (CBE)", badge: "img/cert-badges/cbe-ir.svg", featured: false },
+  { id: "mandiant-windows", title: "Windows Enterprise Incident Response", issuer: "Mandiant (Google Cloud)", badge: "img/cert-badges/Mandiant-Network-Traffic-Analysis-Badge_WEIR.png", featured: false },
+  { id: "mandiant-nta", title: "Network Traffic Analysis", issuer: "Mandiant (Google Cloud)", badge: "img/cert-badges/Mandiant-Network-Traffic-Analysis-Badge_NTA.png", featured: false },
   { id: "ccna", title: "Cisco Certified Network Associate (CCNA)", issuer: "Cisco", badge: "img/cert-badges/ccna.png", featured: false },
   { id: "chfi", title: "Computer Hacking Forensic Investigator (CHFI)", issuer: "EC-Council", badge: "img/cert-badges/CHFI_EC3C17017B4E.png", featured: false },
-  { id: "iso27001-la-isla", title: "Certified ISO/IEC 27001 Lead Auditor", issuer: "IRCA / PECB", badge: "img/cert-badges/iso27001-la-isla.svg", featured: false },
-  { id: "itil-v3", title: "ITIL V3 Foundation", issuer: "AXELOS / ITIL", badge: "img/cert-badges/itil-v3.svg", featured: false },
-  { id: "coursera-ir", title: "Cyber Incident Response Specialization", issuer: "Coursera (Infosec)", badge: "img/cert-badges/coursera-ir.svg", featured: false },
-  { id: "fortinet-nse", title: "The Threat Landscape", issuer: "Fortinet NSE Institute", badge: "img/cert-badges/fortinet-nse.svg", featured: false },
-  { id: "cbe-ept", title: "Electronic Payment Technology (EPT)", issuer: "Central Bank of Egypt (CBE)", badge: "img/cert-badges/cbe-ept.svg", featured: false },
-  { id: "pmp-ca", title: "Project Management Professional (PMP)", issuer: "Canadian Academy", badge: "img/cert-badges/pmp-ca.svg", featured: false }
+  { id: "itil-v3", title: "ITIL V3 Foundation", issuer: "AXELOS / ITIL", badge: "img/cert-badges/ITIL-4-Foundation.png", featured: false },
+  { id: "fortinet-nse", title: "The Threat Landscape", issuer: "Fortinet NSE Institute", badge: "img/cert-badges/FORTINET The Threat Landscape.png", featured: false },
+  { id: "pmp-ca", title: "Project Management Professional (PMP)", issuer: "Canadian Academy", badge: "img/cert-badges/bb_-_logo-removebg-preview.png", featured: false }
 ];
 
 // Embedded copy of data/gallery.json — same fallback purpose as the badge copy.
@@ -1737,9 +1733,11 @@ function watchCredImages() {
 // ---------- Badge wall: single-row marquee ----------
 
 function credBadgeHtml(cert) {
+  const title = pickOr("certifications:" + cert.id + ":title", cert.title);
   return (
     '<div class="cred-badge-card">' +
-      '<img class="cred-badge-img" src="' + esc(cert.badge) + '" alt="' + esc(cert.title) + '" loading="lazy" decoding="async">' +
+      '<img class="cred-badge-img" src="' + esc(cert.badge) + '" alt="' + esc(title) + '" loading="lazy" decoding="async">' +
+      '<span class="cred-badge-title">' + esc(title) + "</span>" +
     "</div>"
   );
 }

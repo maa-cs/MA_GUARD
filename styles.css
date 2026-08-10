@@ -2454,12 +2454,14 @@ body.rtl-mode .cred-badge-track {
 .cred-badge-card {
   flex: 0 0 auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 116px;
-  height: 108px;
+  gap: 0.3rem;
+  width: 132px;
+  height: 120px;
   margin-inline-end: 0.85rem;
-  padding: 0.6rem;
+  padding: 0.5rem 0.45rem;
   border-radius: var(--radius-md);
   background:
     linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
@@ -2467,7 +2469,6 @@ body.rtl-mode .cred-badge-track {
   border: 1px solid transparent;
   box-shadow: var(--shadow-sm);
   text-align: center;
-  direction: ltr;
   transition: transform 0.35s var(--transition-spring), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
@@ -2482,8 +2483,8 @@ body.rtl-mode .cred-badge-track {
 .cred-badge-img {
   display: block;
   width: auto;
-  height: 76px;
-  max-width: 96px;
+  height: 54px;
+  max-width: 108px;
   object-fit: contain;
   filter: brightness(0.96);
   transition: filter 0.3s ease;
@@ -2491,6 +2492,20 @@ body.rtl-mode .cred-badge-track {
 
 .cred-badge-card:hover .cred-badge-img {
   filter: brightness(1.12);
+}
+
+.cred-badge-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--text-white);
 }
 
 .cred-badge-card.is-missing .cred-badge-img {
@@ -2575,23 +2590,29 @@ body.rtl-mode .cred-badge-track {
 
 @media (max-width: 768px) {
   .cred-badge-card {
-    width: 96px;
-    height: 92px;
+    width: 112px;
+    height: 106px;
   }
   .cred-badge-img {
-    height: 64px;
-    max-width: 80px;
+    height: 48px;
+    max-width: 92px;
+  }
+  .cred-badge-title {
+    font-size: 0.58rem;
   }
 }
 
 @media (max-width: 480px) {
   .cred-badge-card {
-    width: 88px;
-    height: 84px;
+    width: 104px;
+    height: 100px;
   }
   .cred-badge-img {
-    height: 58px;
-    max-width: 72px;
+    height: 44px;
+    max-width: 84px;
+  }
+  .cred-badge-title {
+    font-size: 0.56rem;
   }
 }
 

@@ -61,7 +61,7 @@
     "id": "mandiant-windows",
     "title": "Windows Enterprise Incident Response",
     "issuer": "Mandiant (Google Cloud)",
-    "badge": "img/cert-badges/mandiant-windows.svg",
+    "badge": "img/cert-badges/Mandiant-Network-Traffic-Analysis-Badge_WEIR.png",
     "certificateImage": "img/certs/mandiant-windows.svg",
     "verifyUrl": "https://www.mandiant.com/",
     "featured": false
@@ -70,18 +70,9 @@
     "id": "mandiant-nta",
     "title": "Network Traffic Analysis",
     "issuer": "Mandiant (Google Cloud)",
-    "badge": "img/cert-badges/mandiant-nta.svg",
+    "badge": "img/cert-badges/Mandiant-Network-Traffic-Analysis-Badge_NTA.png",
     "certificateImage": "img/certs/mandiant-nta.svg",
     "verifyUrl": "https://www.mandiant.com/",
-    "featured": false
-  },
-  {
-    "id": "cbe-ir",
-    "title": "Mastering Information Security — Incident Handling Track",
-    "issuer": "Central Bank of Egypt (CBE)",
-    "badge": "img/cert-badges/cbe-ir.svg",
-    "certificateImage": "img/certs/cbe-ir.svg",
-    "verifyUrl": "https://www.cbe.org.eg/",
     "featured": false
   },
   {
@@ -104,59 +95,29 @@
     "featured": false
   },
   {
-    "id": "iso27001-la-isla",
-    "title": "Certified ISO/IEC 27001 Lead Auditor",
-    "issuer": "IRCA / PECB",
-    "badge": "img/cert-badges/iso27001-la-isla.svg",
-    "certificateImage": "img/certs/iso27001-la-isla.svg",
-    "logo": "img/logos/pecb.svg",
-    "verifyUrl": "https://www.pecb.com/en/verify",
-    "credentialId": "ISLA1063759-2020-09",
-    "year": "2020",
-    "featured": false
-  },
-  {
     "id": "itil-v3",
     "title": "ITIL V3 Foundation",
     "issuer": "AXELOS / ITIL",
-    "badge": "img/cert-badges/itil-v3.svg",
+    "badge": "img/cert-badges/ITIL-4-Foundation.png",
     "certificateImage": "img/certs/itil-v3.svg",
     "verifyUrl": "https://www.axelos.com/certifications",
     "credentialId": "5698142.20539559",
     "featured": false
   },
   {
-    "id": "coursera-ir",
-    "title": "Cyber Incident Response Specialization",
-    "issuer": "Coursera (Infosec)",
-    "badge": "img/cert-badges/coursera-ir.svg",
-    "certificateImage": "img/certs/coursera-ir.svg",
-    "verifyUrl": "https://www.coursera.org/",
-    "featured": false
-  },
-  {
     "id": "fortinet-nse",
     "title": "The Threat Landscape",
     "issuer": "Fortinet NSE Institute",
-    "badge": "img/cert-badges/fortinet-nse.svg",
+    "badge": "img/cert-badges/FORTINET The Threat Landscape.png",
     "certificateImage": "img/certs/fortinet-nse.svg",
     "verifyUrl": "https://training.fortinet.com/",
-    "featured": false
-  },
-  {
-    "id": "cbe-ept",
-    "title": "Electronic Payment Technology (EPT)",
-    "issuer": "Central Bank of Egypt (CBE)",
-    "badge": "img/cert-badges/cbe-ept.svg",
-    "certificateImage": "img/certs/cbe-ept.svg",
-    "verifyUrl": "https://www.cbe.org.eg/",
     "featured": false
   },
   {
     "id": "pmp-ca",
     "title": "Project Management Professional (PMP)",
     "issuer": "Canadian Academy",
-    "badge": "img/cert-badges/pmp-ca.svg",
+    "badge": "img/cert-badges/bb_-_logo-removebg-preview.png",
     "certificateImage": "img/certs/pmp-ca.svg",
     "verifyUrl": "#",
     "featured": false
