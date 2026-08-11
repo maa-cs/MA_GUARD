@@ -148,6 +148,11 @@ body.rtl-mode {
   color: var(--text-white);
 }
 
+.light-theme ::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: var(--text-white);
+}
+
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
@@ -158,13 +163,13 @@ body.rtl-mode {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-slate-light);
+  background: linear-gradient(180deg, var(--bg-slate-light), var(--border-slate));
   border-radius: var(--radius-full);
   border: 2px solid var(--bg-obsidian);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-cyan);
+  background: linear-gradient(180deg, var(--accent-cyan), var(--primary-blue));
 }
 
 /* Layout Utilities */
@@ -270,16 +275,16 @@ a {
 .section-eyebrow {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--accent-cyan);
   margin-bottom: 1.1rem;
 }
 
 .section-header .section-eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   color: var(--accent-cyan);
   margin-bottom: 1.1rem;
 }
@@ -287,7 +292,7 @@ a {
 .section-header .section-eyebrow::after {
   content: '';
   display: block;
-  width: 2.75rem;
+  width: 3rem;
   height: 2px;
   margin: 0.9rem auto 0;
   border-radius: var(--radius-full);
@@ -295,7 +300,7 @@ a {
 }
 
 .contact-info .section-eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   color: var(--accent-cyan);
   margin-bottom: 1.1rem;
 }
@@ -330,7 +335,7 @@ a {
   gap: 0.5rem;
   width: 100%;
   margin-bottom: 0.35rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
 }
 .section-eyebrow--mini::before {
   content: '';
@@ -486,6 +491,12 @@ header.scrolled .nav-wrapper {
   width: 2rem;
   height: 2rem;
   filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.3));
+  transition: filter 0.3s ease, transform 0.35s var(--transition-spring);
+}
+
+.logo:hover svg {
+  filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.55));
+  transform: scale(1.04);
 }
 
 .logo-text span {
@@ -533,6 +544,7 @@ nav a:hover::after {
 
 nav a.active-tab {
   color: var(--accent-cyan);
+  text-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
 }
 
 nav a.active-tab::after {
@@ -781,6 +793,7 @@ nav a.active-tab::after {
 .advisory-card:hover .advisory-icon {
   transform: translateY(-2px);
   border-color: var(--border-glow);
+  box-shadow: 0 0 0 3px var(--accent-cyan-glow), 0 6px 18px -6px rgba(34, 211, 238, 0.45);
 }
 
 .advisory-card h4 {
@@ -2349,6 +2362,40 @@ html[dir="rtl"] .case-fact strong {
   unicode-bidi: isolate;
 }
 
+/* Arabic/Cairo: drop display letter-spacing so the connected script stays
+   joined, and give Arabic body copy a taller line-height for readability. */
+html[dir="rtl"] .section-eyebrow,
+body.rtl-mode .section-eyebrow,
+html[dir="rtl"] .cred-col-heading,
+body.rtl-mode .cred-col-heading,
+html[dir="rtl"] .gallery-card-label,
+body.rtl-mode .gallery-card-label {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .gallery-stage-caption strong,
+body.rtl-mode .gallery-stage-caption strong,
+html[dir="rtl"] .gallery-thumb-caption strong,
+body.rtl-mode .gallery-thumb-caption strong,
+html[dir="rtl"] .gallery-lightbox-caption h3,
+body.rtl-mode .gallery-lightbox-caption h3 {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .gallery-card-meta,
+body.rtl-mode .gallery-card-meta,
+html[dir="rtl"] .gallery-lb-meta,
+body.rtl-mode .gallery-lb-meta {
+  letter-spacing: 0.02em;
+}
+
+html[dir="rtl"] .gallery-stage-caption .gallery-card-desc,
+body.rtl-mode .gallery-stage-caption .gallery-card-desc,
+html[dir="rtl"] .gallery-lb-note,
+body.rtl-mode .gallery-lb-note {
+  line-height: 1.9;
+}
+
 
 /* ============================ CREDENTIALS SECTION (PREMIUM) ============================ */
 
@@ -2356,7 +2403,7 @@ html[dir="rtl"] .case-fact strong {
   position: relative;
 }
 
-/* ============================ CREDENTIALS: BADGE WALL (MARQUEE) ============================ */
+/* ============================ CREDENTIALS: BADGE GALLERY ============================ */
 
 .cred-layout {
   display: flex;
@@ -2381,9 +2428,9 @@ html[dir="rtl"] .case-fact strong {
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-cyan);
 }
@@ -2396,124 +2443,113 @@ html[dir="rtl"] .case-fact strong {
   border-radius: 2px;
 }
 
-/* ---- Badge wall: single-row infinite marquee ---- */
+/* ---- Badge wall: static, clean single-row gallery ---- */
 
 .cred-badge-gallery {
+  position: relative;
   min-width: 0;
 }
 
-.cred-badge-marquee {
-  position: relative;
-  overflow: hidden;
-  padding: 0.35rem 0 0.5rem;
-  border-radius: var(--radius-md);
-  outline: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-
-.cred-badge-marquee:focus-visible {
-  box-shadow: 0 0 0 2px var(--accent-cyan);
-}
-
-.cred-badge-track {
+.cred-badge-strip {
   display: flex;
-  width: max-content;
-  direction: ltr;
-  animation: cred-marquee var(--cred-marquee-duration, 65s) linear infinite;
-  will-change: transform;
+  align-items: stretch;
+  gap: 1.4rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.5rem 0.25rem 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-glow) transparent;
 }
 
-@keyframes cred-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+.cred-badge-strip::-webkit-scrollbar {
+  height: 8px;
+}
+.cred-badge-strip::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cred-badge-strip::-webkit-scrollbar-thumb {
+  background: var(--border-glow);
+  border-radius: 8px;
 }
 
-/* RTL-aware direction: mirror the flow so the loop stays seamless. */
-html[dir="rtl"] .cred-badge-track,
-body.rtl-mode .cred-badge-track {
-  animation-name: cred-marquee-rtl;
+/* Fade edges hint that the row can scroll horizontally. */
+.cred-badge-gallery::before,
+.cred-badge-gallery::after {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 1.5rem;
+  width: 2.25rem;
+  z-index: 2;
+  pointer-events: none;
+}
+.cred-badge-gallery::before {
+  inset-inline-start: 0;
+  background: linear-gradient(90deg, var(--bg-obsidian), transparent);
+}
+.cred-badge-gallery::after {
+  inset-inline-end: 0;
+  background: linear-gradient(270deg, var(--bg-obsidian), transparent);
 }
 
-@keyframes cred-marquee-rtl {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
-}
-
-.cred-badge-marquee:hover .cred-badge-track,
-.cred-badge-marquee:focus-within .cred-badge-track,
-.cred-badge-track.paused {
-  animation-play-state: paused;
-}
-
-.cred-badge-set {
-  display: flex;
-  flex-shrink: 0;
-}
-
+/* Clean badge card: no box behind the artwork — the badge is the focus. */
 .cred-badge-card {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 158px;
-  height: 148px;
-  margin-inline-end: 0.85rem;
-  padding: 0.6rem 0.5rem;
-  border-radius: var(--radius-md);
-  background:
-    linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
-    linear-gradient(165deg, rgba(34, 211, 238, 0.5), rgba(255, 255, 255, 0.05) 45%, transparent 80%) border-box;
-  border: 1px solid transparent;
-  box-shadow: var(--shadow-sm);
+  justify-content: flex-start;
+  gap: 0.55rem;
+  width: 150px;
+  padding: 0.4rem 0.25rem 0.5rem;
+  background: transparent;
+  border: 0;
   text-align: center;
-  transition: transform 0.35s var(--transition-spring), box-shadow 0.35s ease, border-color 0.35s ease;
+  text-decoration: none;
+  color: inherit;
+  scroll-snap-align: start;
+  transition: transform 0.35s var(--transition-spring);
 }
 
 .cred-badge-card:hover,
 .cred-badge-card:focus-visible {
-  transform: translateY(-4px);
-  border-color: rgba(34, 211, 238, 0.5);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-3px) scale(1.06);
   outline: none;
+}
+
+.cred-badge-card:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.cred-badge-well {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 112px;
+  background: transparent;
+  border: 0;
 }
 
 .cred-badge-img {
   display: block;
   width: auto;
-  height: 78px;
-  max-width: 128px;
+  height: auto;
+  max-width: 92%;
+  max-height: 100%;
   object-fit: contain;
-  filter: brightness(0.96);
-  transition: filter 0.3s ease;
+  filter: brightness(0.98) drop-shadow(0 2px 6px rgba(2, 8, 23, 0.35));
+  transition: filter 0.3s ease, transform 0.35s var(--transition-spring);
 }
 
-.cred-badge-card:hover .cred-badge-img {
-  filter: brightness(1.12);
-}
-
-/* Fixed-position tooltip (marquee clips overflow, so this lives on <body>). */
-.cred-badge-tooltip {
-  position: fixed;
-  z-index: 1200;
-  max-width: min(21rem, calc(100vw - 1rem));
-  padding: 0.55rem 0.8rem;
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: normal;
-  text-align: center;
-  text-transform: none;
-  white-space: normal;
-  color: var(--text-white);
-  background: var(--bg-obsidian);
-  border: 1px solid var(--border-glow);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-md);
-  pointer-events: none;
+.cred-badge-card:hover .cred-badge-img,
+.cred-badge-card:focus-visible .cred-badge-img {
+  filter: brightness(1.08) drop-shadow(0 0 16px rgba(34, 211, 238, 0.35));
+  transform: scale(1.05);
 }
 
 .cred-badge-title {
@@ -2522,12 +2558,53 @@ body.rtl-mode .cred-badge-track {
   -webkit-line-clamp: 2;
   overflow: hidden;
   width: 100%;
+  /* Reserve two lines so every badge's issuer row aligns across the wall. */
+  min-height: calc(1.35em * 2);
+  margin-top: 0.25rem;
   font-family: var(--font-sans);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0.01em;
   color: var(--text-white);
+  transition: color 0.3s ease;
+}
+
+.cred-badge-issuer {
+  display: block;
+  position: relative;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+.cred-badge-issuer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  width: 1.6rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradient-accent);
+  opacity: 0.55;
+}
+
+.cred-badge-card:hover .cred-badge-title,
+.cred-badge-card:focus-visible .cred-badge-title {
+  color: var(--text-white);
+}
+
+.cred-badge-card:hover .cred-badge-issuer,
+.cred-badge-card:focus-visible .cred-badge-issuer {
+  color: var(--accent-cyan);
 }
 
 .cred-badge-card.is-missing .cred-badge-img {
@@ -2535,57 +2612,21 @@ body.rtl-mode .cred-badge-track {
 }
 .cred-badge-card.is-missing::after {
   content: "\2713";
-  font-size: 1.6rem;
+  font-size: 2rem;
   font-weight: 700;
   color: var(--accent-cyan);
 }
 
-/* ---- Marquee caption + pause control ---- */
+/* ---- Caption ---- */
 
-.cred-marquee-caption {
+.cred-badge-caption {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-top: 1.15rem;
+  margin-top: 0.25rem;
 }
 
-.cred-marquee-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  padding: 0;
-  color: var(--text-muted);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 50%;
-  cursor: pointer;
-  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-}
-
-.cred-marquee-toggle:hover,
-.cred-marquee-toggle:focus-visible {
-  color: var(--accent-cyan);
-  border-color: var(--border-glow);
-  outline: none;
-}
-
-.cred-marquee-toggle .cred-toggle-play {
-  display: none;
-}
-
-.cred-marquee-toggle[aria-pressed="true"] .cred-toggle-play {
-  display: inline;
-}
-
-.cred-marquee-toggle[aria-pressed="true"] .cred-toggle-pause {
-  display: none;
-}
-
-.cred-marquee-count {
+.cred-badge-count {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
@@ -2601,54 +2642,46 @@ body.rtl-mode .cred-badge-track {
 /* ---- Badge wall responsive ---- */
 
 @media (max-width: 768px) {
+  .cred-badge-strip {
+    gap: 1.15rem;
+  }
   .cred-badge-card {
-    width: 112px;
-    height: 106px;
+    width: 132px;
   }
-  .cred-badge-img {
-    height: 48px;
-    max-width: 92px;
-  }
-  .cred-badge-title {
-    font-size: 0.58rem;
+  .cred-badge-well {
+    height: 96px;
   }
 }
 
 @media (max-width: 480px) {
-  .cred-badge-card {
-    width: 104px;
-    height: 100px;
+  .cred-badge-strip {
+    gap: 1rem;
+    scroll-snap-type: inline mandatory;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
   }
-  .cred-badge-img {
-    height: 44px;
-    max-width: 84px;
+  .cred-badge-card {
+    width: 118px;
+  }
+  .cred-badge-well {
+    height: 88px;
   }
   .cred-badge-title {
-    font-size: 0.56rem;
+    font-size: 0.64rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cred-badge-track {
-    animation: none !important;
-  }
-  .cred-badge-marquee {
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .cred-badge-marquee::-webkit-scrollbar {
-    display: none;
-  }
   .cred-badge-card,
   .cred-badge-img {
     transition: none !important;
   }
 }
 
+
 /* ============================ HIGHLIGHTS: STUDIO SPOTLIGHT GALLERY ============================ */
 /* One large studio panel on the left (auto-rotating), the rest as a 2x2 thumb wall on the right. */
-/* Captions sit in a studio caption bar over the top of each photo. */
+/* Captions sit in a studio caption bar below each photo. */
 
 .gallery-grid {
   display: grid;
@@ -2692,52 +2725,7 @@ body.rtl-mode .cred-badge-track {
   transform: translateY(-1px);
 }
 
-/* Blueprint grid accent — faint, appears on hover/focus */
-.gallery-card::before,
-.gallery-thumb::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 22px 22px;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-.gallery-card:hover::before,
-.gallery-card:focus-visible::before,
-.gallery-thumb:hover::before,
-.gallery-thumb:focus-visible::before {
-  opacity: 1;
-}
-
-/* Technical corner brackets */
-.gallery-card::after,
-.gallery-thumb::after {
-  content: "";
-  position: absolute;
-  inset: 10px;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.5;
-  transition: opacity 0.35s ease;
-  background:
-    linear-gradient(var(--accent-cyan), var(--accent-cyan)) 0 0 / 2px 16px no-repeat,
-    linear-gradient(var(--accent-cyan), var(--accent-cyan)) 0 0 / 16px 2px no-repeat,
-    linear-gradient(var(--accent-cyan), var(--accent-cyan)) 100% 100% / 2px 16px no-repeat,
-    linear-gradient(var(--accent-cyan), var(--accent-cyan)) 100% 100% / 16px 2px no-repeat;
-}
-.gallery-card:hover::after,
-.gallery-card:focus-visible::after,
-.gallery-thumb:hover::after,
-.gallery-thumb:focus-visible::after {
-  opacity: 1;
-}
-
-/* Media surfaces */
+/* Media surfaces — clean: the photo is the focal point, no overlays. */
 .gallery-stage {
   position: relative;
 }
@@ -2763,7 +2751,7 @@ body.rtl-mode .cred-badge-track {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: var(--g-fit, cover);
   object-position: center;
   transition: transform 0.6s var(--transition-spring);
 }
@@ -2842,23 +2830,59 @@ body.rtl-mode .cred-badge-track {
   color: var(--text-muted);
 }
 
-/* Studio stage caption bar — below the photo, on a contrasting panel */
+/* Brand highlight inside highlight titles (trailing year or "— Organization") */
+.gallery-title-hl {
+  background-image: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Studio stage caption bar — premium glass panel below the photo */
 .gallery-stage-caption {
   position: relative;
   z-index: 2;
-  padding: 0.9rem 1.1rem 1.05rem;
-  background: var(--bg-slate-light);
-  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  padding: 1.15rem 1.25rem 1.3rem;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
+    var(--bg-slate-light);
+}
+.gallery-stage-caption::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 1.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), rgba(34, 211, 238, 0.15));
+}
+.gallery-stage-caption .gallery-card-label {
+  font-size: 0.66rem;
 }
 .gallery-stage-caption strong {
   display: block;
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.35;
+  margin-top: 0.15rem;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   color: var(--text-white);
 }
+.gallery-stage-caption .gallery-card-meta {
+  margin-top: 0.4rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+}
 .gallery-stage-caption .gallery-card-desc {
-  max-width: 34rem;
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  max-width: 36rem;
+  margin-top: 0.55rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--text-muted);
 }
 
 /* Stage nav arrows */
@@ -2923,14 +2947,24 @@ body.rtl-mode .gallery-stage-nav svg {
 .gallery-thumb-caption {
   position: relative;
   z-index: 2;
-  padding: 0.7rem 0.7rem 0.8rem;
-  background: var(--bg-slate-light);
-  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  padding: 0.7rem 0.75rem 0.8rem;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)),
+    var(--bg-slate-light);
+}
+.gallery-thumb-caption::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0.75rem;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), rgba(34, 211, 238, 0.15));
 }
 .gallery-thumb-caption strong {
   display: block;
-  font-size: 0.74rem;
-  font-weight: 600;
+  font-size: 0.76rem;
+  font-weight: 700;
   line-height: 1.35;
   color: var(--text-white);
 }
@@ -2970,11 +3004,7 @@ body.rtl-mode .gallery-stage-nav svg {
 @media (prefers-reduced-motion: reduce) {
   .gallery-card,
   .gallery-thumb,
-  .gallery-stage-media img,
-  .gallery-card::before,
-  .gallery-card::after,
-  .gallery-thumb::before,
-  .gallery-thumb::after {
+  .gallery-stage-media img {
     transition: none !important;
   }
   .gallery-stage-media img {
@@ -3149,9 +3179,10 @@ body.rtl-mode .gallery-stage-nav svg {
   color: var(--accent-cyan);
 }
 .gallery-lightbox-caption h3 {
-  font-size: 1.3rem;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: clamp(1.35rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
   color: var(--text-white);
 }
 .gallery-lb-meta {
@@ -3162,7 +3193,7 @@ body.rtl-mode .gallery-stage-nav svg {
   color: var(--text-muted);
 }
 .gallery-lb-note {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   line-height: 1.7;
   color: var(--text-muted);
 }
@@ -3486,8 +3517,9 @@ body.rtl-mode .gallery-lightbox-stage {
 .back-to-top:hover,
 .back-to-top:focus-visible {
   color: #fff;
-  border-color: var(--border-glow);
-  background: rgba(34, 211, 238, 0.18);
+  border-color: transparent;
+  background: var(--gradient-primary);
+  box-shadow: 0 12px 32px -10px rgba(59, 130, 246, 0.6), 0 0 22px rgba(34, 211, 238, 0.35);
   outline: 2px solid var(--accent-cyan);
   outline-offset: 3px;
   transform: translateY(-3px);
@@ -3896,37 +3928,28 @@ html[dir="rtl"] .tech-chip[data-tip]::before {
 .hv2-copy { text-align: start; }
 
 .hv2-eyebrow {
-  position: relative;
-  z-index: 0;
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: clamp(0.92rem, 2vw, 1.25rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--primary-blue);
-  border: 1px solid var(--border-glow);
-  border-radius: var(--radius-full);
-  padding: 0.5rem 1rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.12);
+  /* Primary value statement: large, balanced to exactly two lines on
+     desktop, branded gradient with a refined glow. */
+  display: block;
+  font-family: var(--font-sans);
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+  text-transform: none;
+  text-wrap: balance;
+  color: var(--text-white);
+  background-image: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.22));
+  margin-bottom: 1.4rem;
 }
-.hv2-eyebrow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background-color: var(--accent-cyan-glow);
-}
-@supports (-webkit-background-clip: text) or (background-clip: text) {
-  .hv2-eyebrow {
-    background-image: var(--gradient-accent);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-  }
+
+.light-theme .hv2-eyebrow {
+  background-image: linear-gradient(120deg, var(--primary-blue), var(--accent-cyan));
+  filter: drop-shadow(0 2px 10px rgba(8, 145, 178, 0.18));
 }
 
 .hv2-name {
@@ -4134,7 +4157,7 @@ body.rtl-mode .hv2-portrait-img { transform: none; }
   .hv2-socials { order: 6; margin-top: 1.4rem; }
   .hv2-metrics { order: 7; gap: 1rem 1.6rem; margin-top: 1.5rem; padding-top: 1.4rem; }
 
-  .hv2-eyebrow { margin-bottom: 1rem; padding: 0.45rem 0.85rem; }
+  .hv2-eyebrow { margin-bottom: 1.05rem; }
   .hv2-name { font-size: clamp(2rem, 6vw, 3.9rem); margin-bottom: 0.75rem; }
   .hv2-role { margin-bottom: 1rem; }
   .hv2-value p { font-size: 0.94rem; line-height: 1.6; margin-bottom: 0.85rem; }
@@ -4393,36 +4416,7 @@ html[dir="rtl"] body {
   opacity: 0.85;
 }
 
-/* --- 4. Gallery corner ticks on hover / focus --- */
-.gallery-card::before,
-.gallery-card::after {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.gallery-card::before {
-  top: 8px;
-  inset-inline-start: 8px;
-  border-top: 2px solid var(--corner-c);
-  border-inline-start: 2px solid var(--corner-c);
-}
-.gallery-card::after {
-  bottom: 8px;
-  inset-inline-end: 8px;
-  border-bottom: 2px solid var(--corner-c);
-  border-inline-end: 2px solid var(--corner-c);
-}
-.gallery-card:hover::before,
-.gallery-card:focus-visible::before,
-.gallery-card:hover::after,
-.gallery-card:focus-visible::after { opacity: 1; }
-
-/* --- 5. Global focus visibility + motion safety --- */
+/* --- 4. Global focus visibility + motion safety --- */
 :focus-visible {
   outline: 2px solid var(--accent-cyan);
   outline-offset: 3px;

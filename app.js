@@ -1580,7 +1580,8 @@ function setupAuthoritySections() {
 
 /* =============================================================================
    PROFESSIONAL CREDENTIALS SECTION (Premium)
-   Renders a single-row infinite badge marquee from data/certifications.json.
+   Renders a static single-row badge gallery from data/certifications.json.
+   Each card links to the issuer's verification page when verifyUrl is present.
    ============================================================================= */
 
 // Embedded copy of data/certifications.json, used ONLY when fetch() is
@@ -1606,9 +1607,9 @@ const CRED_BADGES_FALLBACK = [
 // Embedded copy of data/gallery.json — same fallback purpose as the badge copy.
 const GALLERY_ITEMS_FALLBACK = [
   { id: "conference-bali-2022", file: "img/gallery/conference-bali-2022-web.jpg", alt: "ControlCase Conference 2022 — Bali", title: "ControlCase Conference 2022", label: "Professional Conference", year: "2022", location: "Bali, Indonesia", description: "Focused on emerging best practices and frameworks for data security, data privacy, compliance, and secure implementation.", value: "Expanded my perspective on practical compliance implementation and evolving approaches to enterprise data security and privacy.", category: "professional", ratio: "4 / 3" },
-  { id: "mcit-minister", file: "img/gallery/mcit-minister-web.jpg", alt: "Recognition at the Ministry of Communications and Information Technology (MCIT)", title: "Recognition — Ministry of Communications & Information Technology (MCIT)", label: "Professional Recognition", location: "Egypt", description: "Official recognition hosted by the Ministry of Communications and Information Technology (MCIT), Egypt.", value: "Recognition from Egypt's Ministry of Communications and Information Technology, reflecting professional standing in the national technology sector.", category: "professional", ratio: "3 / 4" },
+  { id: "mcit-minister", file: "img/gallery/mcit-minister-web.jpg", alt: "Recognition at the Ministry of Communications and Information Technology (MCIT)", title: "Recognition — Ministry of Communications & Information Technology (MCIT)", label: "Professional Recognition", location: "Egypt", description: "Official recognition hosted by the Ministry of Communications and Information Technology (MCIT), Egypt.", value: "Recognition from Egypt's Ministry of Communications and Information Technology, reflecting professional standing in the national technology sector.", category: "professional", fit: "contain", ratio: "3 / 4" },
   { id: "icatas-2019", file: "img/gallery/icatas-2019-web.jpg", alt: "4th ICaTAS 2019 — International Conference on Advanced Technology and Applied Sciences", title: "4th International Conference on Advanced Technology and Applied Sciences (ICaTAS)", label: "Academic Conference", year: "2019", description: "Presented research on MANET's Energy Consumption using proposed Ant-Colony Optimization and Integer Linear Programming Algorithms.", value: "Demonstrates the engineering and research foundation behind my cybersecurity and infrastructure advisory work.", category: "academic", ratio: "3 / 2" },
-  { id: "nbe-pcidss-certificate", file: "img/gallery/nbe-pcidss-certificate-web.jpg", alt: "PCI DSS Certification — National Bank of Egypt", title: "PCI DSS Certification — National Bank of Egypt", label: "Professional Recognition", location: "Egypt", description: "Payment Card Industry Data Security Standard (PCI DSS) certification achieved during banking cybersecurity tenure at the National Bank of Egypt.", value: "Hands-on experience implementing and sustaining payment card security controls in a regulated banking environment.", category: "professional", ratio: "3 / 2" }
+  { id: "nbe-pcidss-certificate", file: "img/gallery/nbe-pcidss-certificate-web.jpg", alt: "PCI DSS Certification — National Bank of Egypt", title: "PCI DSS Certification — National Bank of Egypt", label: "Professional Recognition", location: "Egypt", description: "Payment Card Industry Data Security Standard (PCI DSS) certification achieved during banking cybersecurity tenure at the National Bank of Egypt.", value: "Hands-on experience implementing and sustaining payment card security controls in a regulated banking environment.", category: "professional", fit: "contain", ratio: "3 / 2" }
 ];
 
 const credState = {
@@ -1627,9 +1628,8 @@ function credT(key, fallback) {
 
 // Kick off data load and wire UI once.
 function initCredentials() {
-  initCredMarqueeToggle();
-  const track = document.getElementById("credentials-marquee-track");
-  if (!track) {
+  const strip = document.getElementById("credentials-badge-strip");
+  if (!strip) {
     showCredFallback();
     return;
   }
@@ -1660,7 +1660,6 @@ function initCredentials() {
 function applyCredentialData() {
   renderCredentialCards(credState.items);
   watchCredImages();
-  initCredBadgeTooltip();
   updateHeroMetrics(credState.items);
   if (window.I18n && !credState.revealed) {
     credState.revealed = true;
@@ -1694,11 +1693,11 @@ function showCredFallback() {
 }
 
 // If a single badge image fails to load, mark only that card so the rest of
-// the wall stays intact. Delegated on the track so re-renders keep working.
+// the wall stays intact. Delegated on the strip so re-renders keep working.
 function watchCredImages() {
-  const track = document.getElementById("credentials-marquee-track");
-  if (!track) return;
-  track.addEventListener("error", (e) => {
+  const strip = document.getElementById("credentials-badge-strip");
+  if (!strip) return;
+  strip.addEventListener("error", (e) => {
     const t = e.target;
     if (t && t.classList && t.classList.contains("cred-badge-img")) {
       const card = t.closest(".cred-badge-card");
@@ -1707,119 +1706,42 @@ function watchCredImages() {
   }, true);
 }
 
-// ---------- Badge wall: single-row marquee ----------
+// ---------- Badge wall: static single-row gallery ----------
 
-function credBadgeHtml(cert, hiddenSet) {
+function credBadgeHtml(cert) {
   const title = pickOr("certifications:" + cert.id + ":title", cert.title);
-  const tabIndex = hiddenSet ? "-1" : "0";
+  const issuer = pickOr("certifications:" + cert.id + ":issuer", cert.issuer || "");
+  const verifyUrl = cert.verifyUrl && cert.verifyUrl !== "#" ? cert.verifyUrl : "";
+  const verifySuffix = verifyUrl ? ". " + credT("ui.credentials.verifyCred", "Verify credential") : "";
+  const ariaLabel = issuer ? title + " - " + issuer : title;
+  const inner =
+    '<span class="cred-badge-well">' +
+      '<img class="cred-badge-img" src="' + esc(cert.badge) + '" alt="' + esc(title) + '" width="600" height="600" loading="lazy" decoding="async">' +
+    "</span>" +
+    '<span class="cred-badge-title">' + esc(title) + "</span>" +
+    '<span class="cred-badge-issuer">' + esc(issuer) + "</span>";
+  if (verifyUrl) {
+    return (
+      '<a class="cred-badge-card" href="' + esc(verifyUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ariaLabel + verifySuffix) + '">' +
+        inner +
+      "</a>"
+    );
+  }
   return (
-    '<div class="cred-badge-card" data-tip="' + esc(title) + '" tabindex="' + tabIndex + '">' +
-      '<img class="cred-badge-img" src="' + esc(cert.badge) + '" alt="" loading="lazy" decoding="async">' +
-      '<span class="cred-badge-title">' + esc(title) + "</span>" +
+    '<div class="cred-badge-card" role="img" aria-label="' + esc(ariaLabel) + '">' +
+      inner +
     "</div>"
   );
 }
 
-// Duplicate the set internally so the -50% translate loop never shows a gap.
 function renderCredentialCards(items) {
-  const track = document.getElementById("credentials-marquee-track");
-  if (!track) return;
-  const cards = items.map((c) => credBadgeHtml(c, false)).join("");
-  const hiddenCards = items.map((c) => credBadgeHtml(c, true)).join("");
-  track.innerHTML =
-    '<div class="cred-badge-set" id="credentials-marquee-set-a">' + cards + "</div>" +
-    '<div class="cred-badge-set" id="credentials-marquee-set-b" aria-hidden="true">' + hiddenCards + "</div>";
+  const strip = document.getElementById("credentials-badge-strip");
+  if (!strip) return;
+  strip.innerHTML = items.map((c) => credBadgeHtml(c)).join("");
 
-  const count = document.getElementById("credentials-marquee-count");
+  const count = document.getElementById("credentials-badge-count");
   const certWord = credT("ui.credentials.certWord", "certifications");
   if (count) count.textContent = items.length + " " + certWord;
-  syncMarqueePause();
-}
-
-// Hover/focus tooltip for the badge wall. The marquee clips overflow, so the
-// tooltip is rendered as a fixed-position layer on <body> instead of a CSS
-// ::after, and the marquee is paused while it is visible.
-function initCredBadgeTooltip() {
-  const track = document.getElementById("credentials-marquee-track");
-  if (!track || track.getAttribute("data-cred-tip-wired") === "true") return;
-  track.setAttribute("data-cred-tip-wired", "true");
-
-  let tip = null;
-
-  function ensureTip() {
-    if (tip) return tip;
-    tip = document.createElement("div");
-    tip.className = "cred-badge-tooltip";
-    tip.setAttribute("role", "tooltip");
-    document.body.appendChild(tip);
-    return tip;
-  }
-
-  function show(card) {
-    const text = card.getAttribute("data-tip");
-    if (!text) return;
-    const el = ensureTip();
-    el.textContent = text;
-    el.hidden = false;
-    const rect = card.getBoundingClientRect();
-    const elRect = el.getBoundingClientRect();
-    let top = rect.top - elRect.height - 10;
-    if (top < 8) top = rect.bottom + 10;
-    let left = rect.left + rect.width / 2 - elRect.width / 2;
-    left = Math.min(Math.max(8, left), window.innerWidth - elRect.width - 8);
-    el.style.top = top + "px";
-    el.style.left = left + "px";
-    track.classList.add("paused");
-  }
-
-  function hide() {
-    if (tip) {
-      tip.hidden = true;
-      tip.textContent = "";
-    }
-    syncMarqueePause();
-  }
-
-  track.addEventListener("mouseover", (e) => {
-    const card = e.target.closest(".cred-badge-card");
-    if (card) show(card);
-  });
-  track.addEventListener("mouseleave", hide);
-  track.addEventListener("focusin", (e) => {
-    const card = e.target.closest(".cred-badge-card");
-    if (card) show(card);
-  });
-  track.addEventListener("focusout", (e) => {
-    const next = e.relatedTarget;
-    if (next && track.contains(next)) return;
-    hide();
-  });
-}
-
-// Keep the pause state across re-renders (language switch re-renders the wall).
-function syncMarqueePause() {
-  const toggle = document.getElementById("credentials-marquee-toggle");
-  const track = document.getElementById("credentials-marquee-track");
-  if (!toggle || !track) return;
-  track.classList.toggle("paused", toggle.getAttribute("aria-pressed") === "true");
-}
-
-// Accessible pause/play control for the marquee.
-function initCredMarqueeToggle() {
-  const toggle = document.getElementById("credentials-marquee-toggle");
-  if (!toggle || toggle.getAttribute("data-cred-toggle-wired") === "true") return;
-  toggle.setAttribute("data-cred-toggle-wired", "true");
-
-  const pauseLabel = credT("ui.credentials.marqueePause", "Pause animation");
-  const playLabel = credT("ui.credentials.marqueePlay", "Play animation");
-
-  toggle.addEventListener("click", () => {
-    const paused = toggle.getAttribute("aria-pressed") === "true";
-    toggle.setAttribute("aria-pressed", String(!paused));
-    toggle.setAttribute("aria-label", paused ? playLabel : pauseLabel);
-    toggle.setAttribute("title", paused ? playLabel : pauseLabel);
-    syncMarqueePause();
-  });
 }
 
 // Re-localize dynamic text when the language changes.
@@ -1900,6 +1822,22 @@ function galleryFallbackSvg(title) {
   );
 }
 
+// Highlight the most distinctive segment of a highlight title with the brand
+// gradient: the trailing "— Organization" (em dash) or a trailing year.
+// All input is escaped; the wrapped segment is then styled via CSS.
+function galleryTitleHighlight(title) {
+  const t = String(title || "");
+  const dash = t.match(/^(.*?\S)(\s*[\u2014-]\s*.+)$/);
+  if (dash) {
+    return esc(dash[1]) + '<span class="gallery-title-hl">' + esc(dash[2]) + "</span>";
+  }
+  const year = t.match(/^(.*?\S)(\s*\d{4})$/);
+  if (year) {
+    return esc(year[1]) + '<span class="gallery-title-hl">' + esc(year[2]) + "</span>";
+  }
+  return esc(t);
+}
+
 function galleryMetaText(item) {
   const year = pickOr("gallery:" + item.id + ":year", item.year || "");
   const location = pickOr("gallery:" + item.id + ":location", item.location || "");
@@ -1913,17 +1851,18 @@ function galleryStageHtml(item, i) {
   const meta = galleryMetaText(item);
   const total = galleryState.items.length;
   const aria = credT("ui.credentials.highlightsOpen", "Open highlight");
+  const fit = item.fit === "contain" ? ' style="--g-fit: contain"' : "";
   return (
     '<div class="gallery-stage">' +
       '<button type="button" class="gallery-card gallery-stage-open" data-gallery-index="' + i + '"' +
         ' aria-label="' + esc(aria + ": " + title) + '">' +
-        '<span class="gallery-stage-media">' +
-          '<img alt="" decoding="async">' +
+        '<span class="gallery-stage-media"' + fit + '>' +
+          '<img alt="" width="1200" height="900" loading="lazy" decoding="async">' +
           galleryFallbackSvg(title) +
         "</span>" +
         '<span class="gallery-stage-caption">' +
           (label ? '<span class="gallery-card-label">' + esc(label) + "</span>" : "") +
-          "<strong>" + esc(title) + "</strong>" +
+          "<strong>" + galleryTitleHighlight(title) + "</strong>" +
           (meta ? '<span class="gallery-card-meta">' + esc(meta) + "</span>" : "") +
           (description ? '<span class="gallery-card-desc">' + esc(description) + "</span>" : "") +
         "</span>" +
@@ -1946,16 +1885,17 @@ function galleryThumbHtml(item, i) {
   const meta = galleryMetaText(item);
   const aria = credT("ui.credentials.highlightsOpen", "Open highlight");
   const active = i === galleryState.active;
+  const fit = item.fit === "contain" ? ' style="--g-fit: contain"' : "";
   return (
     '<button type="button" class="gallery-thumb' + (active ? " is-active" : "") + '" data-gallery-index="' + i + '"' +
       ' aria-label="' + esc(aria + ": " + title) + '"' + (active ? ' aria-current="true"' : "") + '>' +
-      '<span class="gallery-thumb-media">' +
-        '<img alt="" loading="lazy" decoding="async">' +
+      '<span class="gallery-thumb-media"' + fit + '>' +
+        '<img alt="" width="900" height="600" loading="lazy" decoding="async">' +
         galleryFallbackSvg(title) +
       "</span>" +
       '<span class="gallery-thumb-caption">' +
         (label ? '<span class="gallery-card-label">' + esc(label) + "</span>" : "") +
-        "<strong>" + esc(title) + "</strong>" +
+        "<strong>" + galleryTitleHighlight(title) + "</strong>" +
         (meta ? '<span class="gallery-card-meta">' + esc(meta) + "</span>" : "") +
       "</span>" +
     "</button>"
@@ -1992,6 +1932,7 @@ function probeGalleryThumbs() {
     if (!thumb || !img) return;
     const probe = new Image();
     probe.onload = () => {
+      img.alt = item.alt || pickOr("gallery:" + item.id + ":title", item.title);
       img.src = item.file;
       thumb.classList.remove("is-missing");
     };
@@ -2012,6 +1953,7 @@ function loadStageImage(item) {
   if (fallback) fallback.hidden = false;
   const probe = new Image();
   probe.onload = () => {
+    img.alt = item.alt || pickOr("gallery:" + item.id + ":title", item.title);
     img.src = item.file;
     img.style.animation = "none";
     void img.offsetWidth;
@@ -2052,7 +1994,7 @@ function setGalleryActive(index, opts) {
       const labelEl = cap.querySelector(".gallery-card-label");
       if (labelEl) labelEl.textContent = label;
       const titleEl = cap.querySelector("strong");
-      if (titleEl) titleEl.textContent = title;
+      if (titleEl) titleEl.innerHTML = galleryTitleHighlight(title);
       const metaEl = cap.querySelector(".gallery-card-meta");
       if (metaEl) metaEl.textContent = meta;
       const descEl = cap.querySelector(".gallery-card-desc");
@@ -2214,7 +2156,7 @@ function populateGalleryLightbox(item, index, items) {
   const image = document.getElementById("gallery-lb-image");
   const count = document.getElementById("gallery-lb-count");
 
-  if (title) title.textContent = pickOr("gallery:" + item.id + ":title", item.title);
+  if (title) title.innerHTML = galleryTitleHighlight(pickOr("gallery:" + item.id + ":title", item.title));
   if (label) label.textContent = pickOr("gallery:" + item.id + ":label", item.label || "");
   if (note) note.textContent = pickOr("gallery:" + item.id + ":description", item.description || item.caption || "");
   if (value) value.textContent = pickOr("gallery:" + item.id + ":value", item.value || "");

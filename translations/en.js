@@ -15,8 +15,10 @@ window.MAA_I18N.en = {
   },
 
   ui: {
-    documentTitle: "Mohamed Ashraf Abdelaziz | Cybersecurity & GRC Consultant",
-    metaDescription: "Executive cybersecurity, governance, risk and compliance (GRC) consultant for banks, enterprises, and critical infrastructure. PCI DSS, ISO/IEC 27001, SOC 2, NIST CSF, and NCA ECC advisory.",
+    documentTitle: "Mohamed Ashraf Abdelaziz | Cybersecurity & GRC Consultant in Saudi Arabia & the GCC",
+    metaDescription: "Cybersecurity & GRC consultant in Saudi Arabia and the GCC. PCI DSS, ISO/IEC 27001, SOC 2, NIST CSF, and NCA ECC advisory for banks and enterprises.",
+    ogTitle: "Mohamed Ashraf Abdelaziz | Cybersecurity & GRC Consultant in Saudi Arabia & the GCC",
+    ogDescription: "Cybersecurity & GRC consultant in Saudi Arabia and the GCC. PCI DSS, ISO/IEC 27001, SOC 2, NIST CSF, and NCA ECC advisory for banks and enterprises.",
 
     nav: {
       skip: "Skip to content",
@@ -37,8 +39,8 @@ window.MAA_I18N.en = {
     hero: {
       name: "Mohamed Ashraf Abdelaziz",
       role: "Cybersecurity & Governance, Risk & Compliance Consultant",
-      valueEyebrow: "Secure Your Business. Strengthen Your Security.",
-      valueP1: "For more than a decade, Mohamed Abdelaziz has guided banks, enterprises, and technology organizations through high-stakes security audits and network hardening programs. With a dual background in high-availability network systems and corporate risk management, he designs governance and architecture programs that reduce audit risk and accelerate compliance — while enabling operational growth.",
+      valueEyebrow: "Secure, Compliant, and Resilient Organizations",
+      valueP1: "Helping financial institutions, SaaS companies, healthcare providers, government agencies, and enterprises strengthen cybersecurity, reduce cyber risk, and achieve compliance through practical consulting, technical security assessments, and executive advisory services.",
       ctaPrimary: "Schedule a Strategic Briefing",
       ctaSecondary: "Download Resume",
       ctaTertiary: "Verified Credentials",

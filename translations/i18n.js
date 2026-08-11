@@ -63,6 +63,9 @@
       var id = parts[1];
       var sub = parts.slice(2).join(".");
       var val = cat[section];
+      // Some id-keyed stores live under the ui branch (e.g. ui.gallery);
+      // resolve those too so the store is readable wherever it sits.
+      if (val == null && cat.ui != null) val = cat.ui[section];
       if (val == null) return undefined;
       if (Array.isArray(val)) {
         var found = null;
@@ -118,6 +121,16 @@
         if (cat.ui.documentTitle) document.title = cat.ui.documentTitle;
         var meta = document.querySelector('meta[name="description"]');
         if (meta && cat.ui.metaDescription) meta.setAttribute("content", cat.ui.metaDescription);
+        var ogLocale = document.querySelector('meta[property="og:locale"]');
+        if (ogLocale) ogLocale.setAttribute("content", this.currentLang === "ar" ? "ar_SA" : "en_US");
+        var setContent = function (selector, value) {
+          var el = document.querySelector(selector);
+          if (el && value) el.setAttribute("content", value);
+        };
+        setContent('meta[property="og:title"]', cat.ui.ogTitle);
+        setContent('meta[property="og:description"]', cat.ui.ogDescription);
+        setContent('meta[name="twitter:title"]', cat.ui.ogTitle);
+        setContent('meta[name="twitter:description"]', cat.ui.ogDescription);
       } catch (e) { /* noop */ }
     },
 
@@ -176,6 +189,10 @@
       var saved = null;
       try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* noop */ }
       if (saved === "rtl") saved = "ar"; // migrate legacy RTL flag
+      // Honor explicit ?lang=en|ar (used by hreflang alternates).
+      var qs = null;
+      try { qs = new URLSearchParams(window.location.search).get("lang"); } catch (e) { /* noop */ }
+      if (qs && this.catalog[qs]) saved = qs;
       var code = this.catalog[saved] ? saved : DEFAULT_LANG;
       this.setLanguage(code, { persist: false });
     }

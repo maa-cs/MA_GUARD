@@ -22,6 +22,7 @@
     "description": "Official recognition hosted by the Ministry of Communications and Information Technology (MCIT), Egypt.",
     "value": "Recognition from Egypt's Ministry of Communications and Information Technology, reflecting professional standing in the national technology sector.",
     "category": "professional",
+    "fit": "contain",
     "ratio": "3 / 4"
   },
   {
@@ -46,6 +47,7 @@
     "description": "Payment Card Industry Data Security Standard (PCI DSS) certification achieved during banking cybersecurity tenure at the National Bank of Egypt.",
     "value": "Hands-on experience implementing and sustaining payment card security controls in a regulated banking environment.",
     "category": "professional",
+    "fit": "contain",
     "ratio": "3 / 2"
   }
 ]
