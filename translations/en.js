@@ -43,7 +43,7 @@ window.MAA_I18N.en = {
       valueP1: "Helping financial institutions, SaaS companies, healthcare providers, government agencies, and enterprises strengthen cybersecurity, reduce cyber risk, and achieve compliance through practical consulting, technical security assessments, and executive advisory services.",
       ctaPrimary: "Schedule a Strategic Briefing",
       ctaSecondary: "Download Resume",
-      ctaTertiary: "Verified Credentials",
+      ctaTertiary: "View Credentials",
       metricsAria: "Years of experience, certifications, frameworks, and engagements at a glance",
       metricYears: "Years of Experience",
       metricCerts: "Professional Certifications",
@@ -90,24 +90,25 @@ window.MAA_I18N.en = {
       featuredHdr: "Flagship Certifications",
       catalogHdr: "Complete Certification Catalog",
       certWord: "certifications",
-      verifyCred: "Verify credential",
       marqueePause: "Pause animation",
       marqueePlay: "Play animation",
       highlightsHdr: "Professional & Academic Highlights",
       highlightsOpen: "Open highlight",
       highlightsPrev: "Previous highlight",
       highlightsNext: "Next highlight",
-      lbMissing: "Image not available"
+      lbMissing: "Image not available",
+      credsPrev: "Previous certifications",
+      credsNext: "Next certifications"
     },
 
     gallery: [
       {
-        id: "mcit-minister",
-        title: "Recognition — Ministry of Communications & Information Technology (MCIT)",
+        id: "nbe-pcidss-certificate",
+        title: "PCI DSS Compliance — National Bank of Egypt",
         label: "Professional Recognition",
         location: "Egypt",
-        description: "Official recognition hosted by the Ministry of Communications and Information Technology (MCIT), Egypt.",
-        value: "Recognition from Egypt's Ministry of Communications and Information Technology, reflecting professional standing in the national technology sector."
+        description: "Contributed to the implementation and sustained operation of PCI DSS security controls during my cybersecurity and GRC tenure at the National Bank of Egypt.",
+        value: "Hands-on experience supporting payment card security, compliance assessments, control implementation, remediation, and audit readiness within a regulated banking environment."
       },
       {
         id: "conference-bali-2022",
@@ -115,24 +116,27 @@ window.MAA_I18N.en = {
         label: "Professional Conference",
         year: "2022",
         location: "Bali, Indonesia",
-        description: "Focused on emerging best practices and frameworks for data security, data privacy, compliance, and secure implementation.",
-        value: "Expanded my perspective on practical compliance implementation and evolving approaches to enterprise data security and privacy."
+        description: "Represented the National Bank of Egypt at the ControlCase Conference 2022, where I participated in discussions on emerging practices in data security, data privacy, compliance, and secure implementation.",
+        value: "Recognized during the conference while representing the National Bank of Egypt.",
+        value2: "The conference strengthened my exposure to international approaches to compliance implementation, data protection, and enterprise security.",
+        emphasis: ["Represented the National Bank of Egypt", "Recognized during the conference while representing the National Bank of Egypt."]
+      },
+      {
+        id: "arab-security-2018",
+        title: "Arab Security Conference & Exhibition — 2018",
+        label: "Professional Conference",
+        year: "2018",
+        location: "Cairo, Egypt",
+        description: "Participated in the Arab Security Conference & Exhibition, engaging with cybersecurity professionals and industry leaders on emerging security trends and practices.",
+        value: "The conference provided an opportunity to connect with cybersecurity professionals and meet H.E. Eng. Amr Talaat, Minister of Communications and Information Technology of Egypt."
       },
       {
         id: "icatas-2019",
         title: "4th International Conference on Advanced Technology and Applied Sciences (ICaTAS)",
         label: "Academic Conference",
         year: "2019",
-        description: "Presented research on MANET's Energy Consumption using proposed Ant-Colony Optimization and Integer Linear Programming Algorithms.",
-        value: "Demonstrates the engineering and research foundation behind my cybersecurity and infrastructure advisory work."
-      },
-      {
-        id: "nbe-pcidss-certificate",
-        title: "PCI DSS Certification — National Bank of Egypt",
-        label: "Professional Recognition",
-        location: "Egypt",
-        description: "Payment Card Industry Data Security Standard (PCI DSS) certification achieved during banking cybersecurity tenure at the National Bank of Egypt.",
-        value: "Hands-on experience implementing and sustaining payment card security controls in a regulated banking environment."
+        description: "Presented my research on MANET Energy Consumption using proposed Ant Colony Optimization and Integer Linear Programming Algorithms.",
+        value: "Demonstrates the engineering, analytical, and research foundation underlying my approach to cybersecurity, infrastructure, and technology risk."
       }
     ],
 
@@ -274,6 +278,7 @@ window.MAA_I18N.en = {
       errSendFailed: "Sorry, your message could not be sent. Please try again or email m.ashraf_1990@hotmail.com directly.",
       successTitle: "Check Your Email App",
       successDesc: "Your email draft is ready in your mail client, addressed to Mohamed Ashraf. Press send there and expect a reply within one business day.",
+      successNoMailClient: "No email app? Email me directly at",
       successAgain: "Send Another Message"
     },
 

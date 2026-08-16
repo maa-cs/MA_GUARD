@@ -16,6 +16,13 @@ let activeCaseId = null;
 // ---------------------------------------------------------------------------
 const CONTACT_EMAIL = "m.ashraf_1990@hotmail.com";
 
+// Future lead-capture endpoint (e.g., Formspree form ID or a serverless
+// function). Set to a full URL to submit leads server-side instead of opening
+// the visitor's mail client. Leave empty "" to keep the privacy-friendly
+// mailto flow. This is the single value to change when a backend goes live;
+// no API keys or secrets live in this repository.
+const CONTACT_FORM_ENDPOINT = "";
+
 // Feature flags. Featured Engagements, the Career Timeline, the Technology &
 // Security Stack, and the "Why Work With Me" section are hidden by default.
 // Enable any of them for previews with ?projects=true / ?career=true /
@@ -64,6 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupBackToTop();
   initCredentials();
   initHighlightsGallery();
+  initCarousels();
 });
 
 // Re-render every dynamic, translated section when the language changes.
@@ -777,6 +785,11 @@ function setupFormValidation() {
   const formError = document.getElementById("contact-form-error");
   if (!contactForm) return;
 
+  // Keep the "no email app" fallback link pointed at the configured inbox so
+  // the address is defined in exactly one place.
+  const successMailto = document.getElementById("contact-success-mailto");
+  if (successMailto) successMailto.href = "mailto:" + CONTACT_EMAIL;
+
   const fields = [
     {
       input: document.getElementById("client-name"),
@@ -908,16 +921,52 @@ function setupFormValidation() {
       "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(body);
 
-    // Opening the visitor's mail client is handled by the browser; the form
-    // keeps its content and a confirmation panel explains what happened.
-    window.location.href = mailtoUrl;
+    const showSuccess = () => {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("is-sending");
+      }
+      contactForm.hidden = true;
+      if (successPanel) successPanel.hidden = false;
+    };
 
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.classList.remove("is-sending");
+    // Server-side lead capture when a backend endpoint is configured. When the
+    // endpoint is empty, submissions fall back to the privacy-friendly mailto
+    // flow below, so leads are never lost and no secrets are required.
+    if (CONTACT_FORM_ENDPOINT) {
+      fetch(CONTACT_FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ name: name, company: company, email: email, message: message })
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          showSuccess();
+        })
+        .catch(() => {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove("is-sending");
+          }
+          if (formError) formError.hidden = false;
+        });
+      return;
     }
-    contactForm.hidden = true;
-    if (successPanel) successPanel.hidden = false;
+
+    // Mailto fallback: a synthetic anchor click is the most reliable way to
+    // open the visitor's mail client across desktop and mobile browsers.
+    try {
+      const a = document.createElement("a");
+      a.href = mailtoUrl;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch (err) {
+      window.location.href = mailtoUrl;
+    }
+
+    showSuccess();
   });
 
   if (successAgainBtn) {
@@ -1580,8 +1629,8 @@ function setupAuthoritySections() {
 
 /* =============================================================================
    PROFESSIONAL CREDENTIALS SECTION (Premium)
-   Renders a static single-row badge gallery from data/certifications.json.
-   Each card links to the issuer's verification page when verifyUrl is present.
+   Renders a clean professional credential wall from data/certifications.json.
+   Badges are a visual showcase only — no verification links or labels.
    ============================================================================= */
 
 // Embedded copy of data/certifications.json, used ONLY when fetch() is
@@ -1591,25 +1640,50 @@ function setupAuthoritySections() {
 const CRED_BADGES_FALLBACK = [
   { id: "iso27001-la", title: "ISO/IEC 27001 Lead Auditor", issuer: "IRCA / PECB", badge: "img/cert-badges/iso-iec-27001-lead-auditor.1.png", featured: true },
   { id: "iso27001-sli", title: "ISO/IEC 27001 Senior Lead Implementer", issuer: "PECB", badge: "img/cert-badges/iso-iec-27001-senior-lead-implementer.png", featured: true },
-  { id: "ceh", title: "Certified Ethical Hacker (CEH)", issuer: "EC-Council", badge: "img/cert-badges/CEH_2E345519D3F7.png", featured: true },
-  { id: "comptia-secplus", title: "CompTIA Security+", issuer: "CompTIA", badge: "img/cert-badges/comptia-security-ce-certification.png", featured: true },
   { id: "gcih", title: "GIAC Certified Incident Handler (GCIH)", issuer: "SANS SEC504: Hacker Tools, Techniques, Exploits & Incident Handling", badge: "img/cert-badges/giac-certified-incident-handler-gcih.png", featured: true },
   { id: "gcia", title: "GIAC Certified Intrusion Analyst (GCIA)", issuer: "SANS SEC503: Intrusion Detection In-Depth", badge: "img/cert-badges/giac-certified-intrusion-analyst-gcia.png", featured: true },
+  { id: "ceh", title: "Certified Ethical Hacker (CEH)", issuer: "EC-Council", badge: "img/cert-badges/CEH_2E345519D3F7.png", featured: true },
+  { id: "chfi", title: "Computer Hacking Forensic Investigator (CHFI)", issuer: "EC-Council", badge: "img/cert-badges/CHFI_EC3C17017B4E.png", featured: true },
+  { id: "comptia-secplus", title: "CompTIA Security+", issuer: "CompTIA", badge: "img/cert-badges/comptia-security-ce-certification.png", featured: false },
+  { id: "ccna", title: "Cisco Certified Network Associate (CCNA)", issuer: "Cisco", badge: "img/cert-badges/ccna.png", featured: false },
+  { id: "itil-v3", title: "ITIL V3 Foundation", issuer: "AXELOS / ITIL", badge: "img/cert-badges/ITIL-4-Foundation.png", featured: false },
+  { id: "pmp-ca", title: "Project Management Professional (PMP)", issuer: "Canadian Academy", badge: "img/cert-badges/bb_-_logo-removebg-preview.png", featured: false },
   { id: "mandiant-windows", title: "Windows Enterprise Incident Response", issuer: "Mandiant (Google Cloud)", badge: "img/cert-badges/Mandiant-Network-Traffic-Analysis-Badge_WEIR.png", featured: false },
   { id: "mandiant-nta", title: "Network Traffic Analysis", issuer: "Mandiant (Google Cloud)", badge: "img/cert-badges/Mandiant-Network-Traffic-Analysis-Badge_NTA.png", featured: false },
-  { id: "ccna", title: "Cisco Certified Network Associate (CCNA)", issuer: "Cisco", badge: "img/cert-badges/ccna.png", featured: false },
-  { id: "chfi", title: "Computer Hacking Forensic Investigator (CHFI)", issuer: "EC-Council", badge: "img/cert-badges/CHFI_EC3C17017B4E.png", featured: false },
-  { id: "itil-v3", title: "ITIL V3 Foundation", issuer: "AXELOS / ITIL", badge: "img/cert-badges/ITIL-4-Foundation.png", featured: false },
-  { id: "fortinet-nse", title: "The Threat Landscape", issuer: "Fortinet NSE Institute", badge: "img/cert-badges/FORTINET The Threat Landscape.png", featured: false },
-  { id: "pmp-ca", title: "Project Management Professional (PMP)", issuer: "Canadian Academy", badge: "img/cert-badges/bb_-_logo-removebg-preview.png", featured: false }
+  { id: "fortinet-nse", title: "The Threat Landscape", issuer: "Fortinet NSE Institute", badge: "img/cert-badges/FORTINET The Threat Landscape.png", featured: false }
 ];
+
+// Deterministic badge display order: ISO group, then GIAC, then EC-Council,
+// then the remaining certifications. Any certification id not listed here (or
+// without an explicit priority) renders after the known order, preserving its
+// incoming relative position. This keeps the wall stable across refresh,
+// language switch, live data, and the embedded fallback.
+const CRED_ORDER = [
+  "iso27001-la", "iso27001-sli",
+  "gcih", "gcia",
+  "ceh", "chfi",
+  "comptia-secplus", "ccna", "itil-v3", "pmp-ca",
+  "mandiant-windows", "mandiant-nta", "fortinet-nse"
+];
+const CRED_PRIORITY = {};
+CRED_ORDER.forEach((id, i) => {
+  CRED_PRIORITY[id] = i + 1;
+});
+
+function sortCreds(items) {
+  return items.slice().sort((a, b) => {
+    const pa = a && a.priority != null ? Number(a.priority) : (CRED_PRIORITY[a && a.id] || Number.MAX_SAFE_INTEGER);
+    const pb = b && b.priority != null ? Number(b.priority) : (CRED_PRIORITY[b && b.id] || Number.MAX_SAFE_INTEGER);
+    return pa - pb;
+  });
+}
 
 // Embedded copy of data/gallery.json — same fallback purpose as the badge copy.
 const GALLERY_ITEMS_FALLBACK = [
-  { id: "conference-bali-2022", file: "img/gallery/conference-bali-2022-web.jpg", alt: "ControlCase Conference 2022 — Bali", title: "ControlCase Conference 2022", label: "Professional Conference", year: "2022", location: "Bali, Indonesia", description: "Focused on emerging best practices and frameworks for data security, data privacy, compliance, and secure implementation.", value: "Expanded my perspective on practical compliance implementation and evolving approaches to enterprise data security and privacy.", category: "professional", ratio: "4 / 3" },
-  { id: "mcit-minister", file: "img/gallery/mcit-minister-web.jpg", alt: "Recognition at the Ministry of Communications and Information Technology (MCIT)", title: "Recognition — Ministry of Communications & Information Technology (MCIT)", label: "Professional Recognition", location: "Egypt", description: "Official recognition hosted by the Ministry of Communications and Information Technology (MCIT), Egypt.", value: "Recognition from Egypt's Ministry of Communications and Information Technology, reflecting professional standing in the national technology sector.", category: "professional", fit: "contain", ratio: "3 / 4" },
-  { id: "icatas-2019", file: "img/gallery/icatas-2019-web.jpg", alt: "4th ICaTAS 2019 — International Conference on Advanced Technology and Applied Sciences", title: "4th International Conference on Advanced Technology and Applied Sciences (ICaTAS)", label: "Academic Conference", year: "2019", description: "Presented research on MANET's Energy Consumption using proposed Ant-Colony Optimization and Integer Linear Programming Algorithms.", value: "Demonstrates the engineering and research foundation behind my cybersecurity and infrastructure advisory work.", category: "academic", ratio: "3 / 2" },
-  { id: "nbe-pcidss-certificate", file: "img/gallery/nbe-pcidss-certificate-web.jpg", alt: "PCI DSS Certification — National Bank of Egypt", title: "PCI DSS Certification — National Bank of Egypt", label: "Professional Recognition", location: "Egypt", description: "Payment Card Industry Data Security Standard (PCI DSS) certification achieved during banking cybersecurity tenure at the National Bank of Egypt.", value: "Hands-on experience implementing and sustaining payment card security controls in a regulated banking environment.", category: "professional", fit: "contain", ratio: "3 / 2" }
+  { id: "nbe-pcidss-certificate", file: "img/gallery/nbe-pcidss-certificate-web.jpg", alt: "PCI DSS Compliance — National Bank of Egypt", title: "PCI DSS Compliance — National Bank of Egypt", label: "Professional Recognition", location: "Egypt", description: "Contributed to the implementation and sustained operation of PCI DSS security controls during my cybersecurity and GRC tenure at the National Bank of Egypt.", value: "Hands-on experience supporting payment card security, compliance assessments, control implementation, remediation, and audit readiness within a regulated banking environment.", category: "professional", fit: "contain", ratio: "4 / 3" },
+  { id: "conference-bali-2022", file: "img/gallery/conference-bali-2022-web.jpg", alt: "ControlCase Conference 2022 — Bali", title: "ControlCase Conference 2022", label: "Professional Conference", year: "2022", location: "Bali, Indonesia", description: "Represented the National Bank of Egypt at the ControlCase Conference 2022, where I participated in discussions on emerging practices in data security, data privacy, compliance, and secure implementation.", value: "Recognized during the conference while representing the National Bank of Egypt.", value2: "The conference strengthened my exposure to international approaches to compliance implementation, data protection, and enterprise security.", emphasis: ["Represented the National Bank of Egypt", "Recognized during the conference while representing the National Bank of Egypt."], category: "professional", featured: true, ratio: "4 / 3" },
+  { id: "arab-security-2018", file: "img/gallery/mcit-minister-web.jpg", alt: "Arab Security Conference & Exhibition 2018 — Cairo", title: "Arab Security Conference & Exhibition — 2018", label: "Professional Conference", year: "2018", location: "Cairo, Egypt", description: "Participated in the Arab Security Conference & Exhibition, engaging with cybersecurity professionals and industry leaders on emerging security trends and practices.", value: "The conference provided an opportunity to connect with cybersecurity professionals and meet H.E. Eng. Amr Talaat, Minister of Communications and Information Technology of Egypt.", category: "professional", fit: "contain", ratio: "4 / 3" },
+  { id: "icatas-2019", file: "img/gallery/icatas-2019-web.jpg", alt: "4th ICaTAS 2019 — International Conference on Advanced Technology and Applied Sciences", title: "4th International Conference on Advanced Technology and Applied Sciences (ICaTAS)", label: "Academic Conference", year: "2019", description: "Presented my research on MANET Energy Consumption using proposed Ant Colony Optimization and Integer Linear Programming Algorithms.", value: "Demonstrates the engineering, analytical, and research foundation underlying my approach to cybersecurity, infrastructure, and technology risk.", category: "academic", ratio: "4 / 3" }
 ];
 
 const credState = {
@@ -1660,6 +1734,7 @@ function initCredentials() {
 function applyCredentialData() {
   renderCredentialCards(credState.items);
   watchCredImages();
+  updateCarousels();
   updateHeroMetrics(credState.items);
   if (window.I18n && !credState.revealed) {
     credState.revealed = true;
@@ -1711,22 +1786,13 @@ function watchCredImages() {
 function credBadgeHtml(cert) {
   const title = pickOr("certifications:" + cert.id + ":title", cert.title);
   const issuer = pickOr("certifications:" + cert.id + ":issuer", cert.issuer || "");
-  const verifyUrl = cert.verifyUrl && cert.verifyUrl !== "#" ? cert.verifyUrl : "";
-  const verifySuffix = verifyUrl ? ". " + credT("ui.credentials.verifyCred", "Verify credential") : "";
   const ariaLabel = issuer ? title + " - " + issuer : title;
   const inner =
-    '<span class="cred-badge-well">' +
+    '<span class="badge-stage" data-badge-id="' + esc(cert.id) + '">' +
       '<img class="cred-badge-img" src="' + esc(cert.badge) + '" alt="' + esc(title) + '" width="600" height="600" loading="lazy" decoding="async">' +
     "</span>" +
     '<span class="cred-badge-title">' + esc(title) + "</span>" +
     '<span class="cred-badge-issuer">' + esc(issuer) + "</span>";
-  if (verifyUrl) {
-    return (
-      '<a class="cred-badge-card" href="' + esc(verifyUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ariaLabel + verifySuffix) + '">' +
-        inner +
-      "</a>"
-    );
-  }
   return (
     '<div class="cred-badge-card" role="img" aria-label="' + esc(ariaLabel) + '">' +
       inner +
@@ -1737,7 +1803,7 @@ function credBadgeHtml(cert) {
 function renderCredentialCards(items) {
   const strip = document.getElementById("credentials-badge-strip");
   if (!strip) return;
-  strip.innerHTML = items.map((c) => credBadgeHtml(c)).join("");
+  strip.innerHTML = sortCreds(items).map((c) => credBadgeHtml(c)).join("");
 
   const count = document.getElementById("credentials-badge-count");
   const certWord = credT("ui.credentials.certWord", "certifications");
@@ -1806,7 +1872,7 @@ function initHighlightsGallery() {
 function applyGalleryData() {
   renderGalleryCards();
   wireGalleryLightbox();
-  wireGalleryAutoRotate();
+  updateCarousels();
   if (window.I18n && !galleryState.localized) {
     galleryState.localized = true;
     I18n.onChange(localizeGallery);
@@ -1844,61 +1910,53 @@ function galleryMetaText(item) {
   return [location, year].filter(Boolean).join(" \u00b7 ");
 }
 
-function galleryStageHtml(item, i) {
+// Emphasize key achievement phrases (wrapped by the i18n store's "emphasis"
+// list) with a styled accent. Input is escaped first; phrases are matched
+// against the escaped output, so they must not contain HTML-special chars.
+function galleryEmphasize(text, phrases) {
+  let out = esc(text);
+  (Array.isArray(phrases) ? phrases : []).forEach((p) => {
+    if (!p) return;
+    try {
+      const re = new RegExp(escRegExp(p), "g");
+      out = out.replace(re, '<em class="gallery-em">$&</em>');
+    } catch (e) { /* skip unmatched phrase */ }
+  });
+  return out;
+}
+
+function escRegExp(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function galleryCardHtml(item, i) {
   const title = pickOr("gallery:" + item.id + ":title", item.title);
   const label = pickOr("gallery:" + item.id + ":label", item.label || "");
   const description = pickOr("gallery:" + item.id + ":description", item.description || "");
+  const value = pickOr("gallery:" + item.id + ":value", item.value || "");
+  const value2 = pickOr("gallery:" + item.id + ":value2", item.value2 || "");
+  const emphasis = pickOr("gallery:" + item.id + ":emphasis", item.emphasis || []);
   const meta = galleryMetaText(item);
-  const total = galleryState.items.length;
   const aria = credT("ui.credentials.highlightsOpen", "Open highlight");
   const fit = item.fit === "contain" ? ' style="--g-fit: contain"' : "";
+  const featured = item.featured === true ? " is-featured" : "";
   return (
-    '<div class="gallery-stage">' +
-      '<button type="button" class="gallery-card gallery-stage-open" data-gallery-index="' + i + '"' +
+    '<div class="gallery-card-wrap">' +
+      '<button type="button" class="gallery-card' + featured + '" data-gallery-index="' + i + '"' +
         ' aria-label="' + esc(aria + ": " + title) + '">' +
-        '<span class="gallery-stage-media"' + fit + '>' +
-          '<img alt="" width="1200" height="900" loading="lazy" decoding="async">' +
+        '<span class="gallery-card-media"' + fit + '>' +
           galleryFallbackSvg(title) +
         "</span>" +
-        '<span class="gallery-stage-caption">' +
+        '<span class="gallery-card-caption">' +
           (label ? '<span class="gallery-card-label">' + esc(label) + "</span>" : "") +
           "<strong>" + galleryTitleHighlight(title) + "</strong>" +
           (meta ? '<span class="gallery-card-meta">' + esc(meta) + "</span>" : "") +
-          (description ? '<span class="gallery-card-desc">' + esc(description) + "</span>" : "") +
+          (description ? '<span class="gallery-card-desc">' + galleryEmphasize(description, emphasis) + "</span>" : "") +
+          (value ? '<span class="gallery-card-value">' + galleryEmphasize(value, emphasis) + "</span>" : "") +
+          (value2 ? '<span class="gallery-card-value gallery-card-value--secondary">' + esc(value2) + "</span>" : "") +
         "</span>" +
       "</button>" +
-      '<div class="gallery-stage-controls">' +
-        '<button type="button" class="gallery-stage-nav gallery-stage-prev" data-gallery-prev aria-label="' + esc(credT("ui.credentials.lbPrev", "Previous")) + '">' +
-          '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>' +
-        "</button>" +
-        '<button type="button" class="gallery-stage-nav gallery-stage-next" data-gallery-next aria-label="' + esc(credT("ui.credentials.lbNext", "Next")) + '">' +
-          '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>' +
-        "</button>" +
-      "</div>" +
     "</div>"
-  );
-}
-
-function galleryThumbHtml(item, i) {
-  const title = pickOr("gallery:" + item.id + ":title", item.title);
-  const label = pickOr("gallery:" + item.id + ":label", item.label || "");
-  const meta = galleryMetaText(item);
-  const aria = credT("ui.credentials.highlightsOpen", "Open highlight");
-  const active = i === galleryState.active;
-  const fit = item.fit === "contain" ? ' style="--g-fit: contain"' : "";
-  return (
-    '<button type="button" class="gallery-thumb' + (active ? " is-active" : "") + '" data-gallery-index="' + i + '"' +
-      ' aria-label="' + esc(aria + ": " + title) + '"' + (active ? ' aria-current="true"' : "") + '>' +
-      '<span class="gallery-thumb-media"' + fit + '>' +
-        '<img alt="" width="900" height="600" loading="lazy" decoding="async">' +
-        galleryFallbackSvg(title) +
-      "</span>" +
-      '<span class="gallery-thumb-caption">' +
-        (label ? '<span class="gallery-card-label">' + esc(label) + "</span>" : "") +
-        "<strong>" + galleryTitleHighlight(title) + "</strong>" +
-        (meta ? '<span class="gallery-card-meta">' + esc(meta) + "</span>" : "") +
-      "</span>" +
-    "</button>"
   );
 }
 
@@ -1912,144 +1970,35 @@ function renderGalleryCards() {
     return;
   }
   if (col) col.hidden = false;
-  const active = galleryState.active >= 0 && galleryState.active < galleryState.items.length ? galleryState.active : 0;
-  galleryState.active = active;
-  grid.innerHTML =
-    galleryStageHtml(galleryState.items[active], active) +
-    '<div class="gallery-thumbs">' +
-    galleryState.items.map(galleryThumbHtml).join("") +
-    "</div>";
-  loadStageImage(galleryState.items[active]);
-  probeGalleryThumbs();
+  grid.innerHTML = galleryState.items.map(galleryCardHtml).join("");
+  probeGalleryImages();
 }
 
-function probeGalleryThumbs() {
+function probeGalleryImages() {
   const grid = document.getElementById("highlights-gallery");
   if (!grid) return;
   galleryState.items.forEach((item, i) => {
-    const thumb = grid.querySelector('.gallery-thumb[data-gallery-index="' + i + '"]');
-    const img = thumb && thumb.querySelector("img");
-    if (!thumb || !img) return;
+    const card = grid.querySelector('.gallery-card[data-gallery-index="' + i + '"]');
+    if (!card) return;
+    const media = card.querySelector(".gallery-card-media");
     const probe = new Image();
     probe.onload = () => {
+      if (!media) return;
+      const img = document.createElement("img");
       img.alt = item.alt || pickOr("gallery:" + item.id + ":title", item.title);
+      img.width = "1200";
+      img.height = "900";
+      img.loading = "lazy";
+      img.decoding = "async";
       img.src = item.file;
-      thumb.classList.remove("is-missing");
+      media.insertBefore(img, media.firstChild);
+      card.classList.remove("is-missing");
     };
     probe.onerror = () => {
-      thumb.classList.add("is-missing");
+      card.classList.add("is-missing");
     };
     probe.src = item.file;
   });
-}
-
-function loadStageImage(item) {
-  const grid = document.getElementById("highlights-gallery");
-  const stage = grid && grid.querySelector(".gallery-stage-open");
-  if (!stage) return;
-  const img = stage.querySelector(".gallery-stage-media img");
-  const fallback = stage.querySelector(".gallery-card-fallback");
-  if (!img) return;
-  if (fallback) fallback.hidden = false;
-  const probe = new Image();
-  probe.onload = () => {
-    img.alt = item.alt || pickOr("gallery:" + item.id + ":title", item.title);
-    img.src = item.file;
-    img.style.animation = "none";
-    void img.offsetWidth;
-    img.style.animation = "";
-    if (fallback) fallback.hidden = true;
-    stage.classList.remove("is-missing");
-  };
-  probe.onerror = () => {
-    if (fallback) fallback.hidden = false;
-    stage.classList.add("is-missing");
-  };
-  probe.src = item.file;
-}
-
-function setGalleryActive(index, opts) {
-  const items = galleryState.items;
-  if (!items.length) return;
-  const o = opts || {};
-  if (index < 0) index = items.length - 1;
-  if (index >= items.length) index = 0;
-  if (index === galleryState.active && !o.force) {
-    if (!o.silent) scheduleGalleryRotate();
-    return;
-  }
-  galleryState.active = index;
-  const item = items[index];
-  const grid = document.getElementById("highlights-gallery");
-  if (!grid) return;
-  const open = grid.querySelector(".gallery-stage-open");
-  if (open) {
-    open.dataset.galleryIndex = String(index);
-    const title = pickOr("gallery:" + item.id + ":title", item.title);
-    const label = pickOr("gallery:" + item.id + ":label", item.label || "");
-    const description = pickOr("gallery:" + item.id + ":description", item.description || "");
-    const meta = galleryMetaText(item);
-    const cap = open.querySelector(".gallery-stage-caption");
-    if (cap) {
-      const labelEl = cap.querySelector(".gallery-card-label");
-      if (labelEl) labelEl.textContent = label;
-      const titleEl = cap.querySelector("strong");
-      if (titleEl) titleEl.innerHTML = galleryTitleHighlight(title);
-      const metaEl = cap.querySelector(".gallery-card-meta");
-      if (metaEl) metaEl.textContent = meta;
-      const descEl = cap.querySelector(".gallery-card-desc");
-      if (descEl) descEl.textContent = description;
-    }
-    open.setAttribute("aria-label", credT("ui.credentials.highlightsOpen", "Open highlight") + ": " + title);
-  }
-  loadStageImage(item);
-  grid.querySelectorAll(".gallery-thumb").forEach((th) => {
-    const idx = Number(th.dataset.galleryIndex);
-    const active = idx === index;
-    th.classList.toggle("is-active", active);
-    if (active) th.setAttribute("aria-current", "true");
-    else th.removeAttribute("aria-current");
-  });
-  if (!o.silent) scheduleGalleryRotate();
-}
-
-/* ---- Studio auto-rotation ---- */
-const GALLERY_ROTATE_MS = 5000;
-let galleryRotateTimer = null;
-let galleryRotatePaused = false;
-
-function reducedMotion() {
-  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function scheduleGalleryRotate() {
-  if (galleryRotateTimer) {
-    clearTimeout(galleryRotateTimer);
-    galleryRotateTimer = null;
-  }
-  if (reducedMotion()) return;
-  galleryRotateTimer = setTimeout(() => {
-    galleryRotateTimer = null;
-    if (!galleryRotatePaused && !document.hidden && !galleryState.lightboxOpen) {
-      setGalleryActive(galleryState.active + 1, { silent: true });
-    }
-    scheduleGalleryRotate();
-  }, GALLERY_ROTATE_MS);
-}
-
-function wireGalleryAutoRotate() {
-  const grid = document.getElementById("highlights-gallery");
-  if (!grid) return;
-  grid.addEventListener("mouseenter", () => { galleryRotatePaused = true; });
-  grid.addEventListener("mouseleave", () => { galleryRotatePaused = false; });
-  grid.addEventListener("focusin", () => { galleryRotatePaused = true; });
-  grid.addEventListener("focusout", (e) => {
-    if (!grid.contains(e.relatedTarget)) galleryRotatePaused = false;
-  });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) scheduleGalleryRotate();
-  });
-  scheduleGalleryRotate();
 }
 
 // ---------- Highlights lightbox ----------
@@ -2060,31 +2009,8 @@ function wireGalleryLightbox() {
   if (!lb || !grid) return;
 
   grid.addEventListener("click", (e) => {
-    if (e.target.closest("[data-gallery-prev]")) {
-      setGalleryActive(galleryState.active - 1);
-      return;
-    }
-    if (e.target.closest("[data-gallery-next]")) {
-      setGalleryActive(galleryState.active + 1);
-      return;
-    }
-    const thumb = e.target.closest(".gallery-thumb");
-    if (thumb) {
-      setGalleryActive(Number(thumb.dataset.galleryIndex));
-      return;
-    }
     const card = e.target.closest(".gallery-card");
     if (card) {
-      galleryState.lastTrigger = card;
-      openGalleryLightbox(Number(card.dataset.galleryIndex));
-    }
-  });
-
-  grid.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    const card = e.target.closest(".gallery-card");
-    if (card) {
-      e.preventDefault();
       galleryState.lastTrigger = card;
       openGalleryLightbox(Number(card.dataset.galleryIndex));
     }
@@ -2178,7 +2104,6 @@ function openGalleryLightbox(index) {
   if (index >= items.length) index = 0;
   galleryState.current = index;
   galleryState.lightboxOpen = true;
-  galleryRotatePaused = true;
 
   const item = items[index];
   const stage = document.getElementById("gallery-lb-stage");
@@ -2205,13 +2130,11 @@ function closeGalleryLightbox() {
   lb.hidden = true;
   galleryState.zoomed = false;
   galleryState.lightboxOpen = false;
-  galleryRotatePaused = false;
   const stage = document.getElementById("gallery-lb-stage");
   if (stage) stage.classList.remove("zoomed", "is-missing");
   if (galleryState.lastTrigger && document.contains(galleryState.lastTrigger)) {
     galleryState.lastTrigger.focus({ preventScroll: true });
   }
-  scheduleGalleryRotate();
 }
 
 function galleryNav(delta) {
@@ -2371,5 +2294,102 @@ function setupBackToTop() {
   window.addEventListener("scroll", toggle, { passive: true });
   btn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+}
+
+// ---------- Horizontal carousels (credentials + highlights) ----------
+// Thin controller for the two scroll-snap tracks. The tracks themselves scroll
+// and snap natively; this wires the prev/next arrows, keeps their disabled
+// state in sync with the scroll position, and re-measures after renders,
+// image loads, language changes and window resizes.
+
+const carouselControllers = [];
+
+function initCarousels() {
+  wireCarousel("cred", "credentials-badge-strip");
+  wireCarousel("highlight", "highlights-gallery");
+  if (window.I18n) I18n.onChange(updateCarousels);
+}
+
+function wireCarousel(kind, trackId) {
+  const track = document.getElementById(trackId);
+  if (!track) return;
+  const prev = document.getElementById(kind + "-carousel-prev");
+  const next = document.getElementById(kind + "-carousel-next");
+  if (!prev && !next) return;
+
+  const isRtl = () =>
+    document.documentElement.dir === "rtl" || document.body.classList.contains("rtl-mode");
+
+  const cards = () => Array.prototype.slice.call(track.children);
+
+  // Card advance distance (card width + gap), derived from the live layout so
+  // it always matches the current breakpoint. Measured as an absolute
+  // magnitude: in RTL, offsetLeft runs right-to-left, so consecutive cards
+  // are laid out in reverse and the raw difference is negative.
+  const step = () => {
+    const els = cards();
+    if (!els.length) return 0;
+    if (els.length === 1) return els[0].getBoundingClientRect().width;
+    return Math.abs(els[1].offsetLeft - els[0].offsetLeft);
+  };
+
+  const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+
+  // Geometric distance (>= 0) from the reading-start card to the given card,
+  // so the target scroll position is computed from the actual layout instead
+  // of trusting engine-specific RTL scrollLeft reporting.
+  const cardOffset = (el) => Math.abs(el.offsetLeft - cards()[0].offsetLeft);
+
+  // Direction-aware movement: advance to the previous/next card by its
+  // geometry and scroll to that absolute position. LTR and RTL are true
+  // mirrors — "previous"/"next" always refer to the reading order, and the
+  // scrollLeft sign follows the track's real direction.
+  const moveByCard = (dir) => {
+    const els = cards();
+    const s = step();
+    if (!s || !els.length) return;
+    const max = maxScroll();
+    if (max <= 0) return;
+    const current = Math.round(Math.abs(track.scrollLeft) / s);
+    const target = Math.min(els.length - 1, Math.max(0, current + dir));
+    const offset = Math.min(cardOffset(els[target]), max);
+    const reduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollTo({
+      left: isRtl() ? -offset : offset,
+      behavior: reduced ? "auto" : "smooth"
+    });
+  };
+
+  const update = () => {
+    if (!prev && !next) return;
+    const max = maxScroll();
+    if (max <= 0) {
+      if (prev) prev.disabled = true;
+      if (next) next.disabled = true;
+      return;
+    }
+    // Magnitude-based end detection: |scrollLeft| ≈ 0 at the start and ≈ max
+    // at the end. Holds for both RTL scrollLeft conventions (negative in
+    // modern engines, positive in legacy ones), so no engine assumptions.
+    const mag = Math.abs(track.scrollLeft);
+    if (prev) prev.disabled = mag <= 1;
+    if (next) next.disabled = mag >= max - 1;
+  };
+
+  if (prev) prev.addEventListener("click", () => moveByCard(-1));
+  if (next) next.addEventListener("click", () => moveByCard(1));
+
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+
+  carouselControllers.push({ update });
+  requestAnimationFrame(update);
+}
+
+function updateCarousels() {
+  requestAnimationFrame(() => {
+    carouselControllers.forEach((c) => c.update());
   });
 }

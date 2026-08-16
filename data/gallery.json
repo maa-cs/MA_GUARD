@@ -1,5 +1,18 @@
 [
   {
+    "id": "nbe-pcidss-certificate",
+    "file": "img/gallery/nbe-pcidss-certificate-web.jpg",
+    "alt": "PCI DSS Compliance — National Bank of Egypt",
+    "title": "PCI DSS Compliance — National Bank of Egypt",
+    "label": "Professional Recognition",
+    "location": "Egypt",
+    "description": "Contributed to the implementation and sustained operation of PCI DSS security controls during my cybersecurity and GRC tenure at the National Bank of Egypt.",
+    "value": "Hands-on experience supporting payment card security, compliance assessments, control implementation, remediation, and audit readiness within a regulated banking environment.",
+    "category": "professional",
+    "fit": "contain",
+    "ratio": "4 / 3"
+  },
+  {
     "id": "conference-bali-2022",
     "file": "img/gallery/conference-bali-2022-web.jpg",
     "alt": "ControlCase Conference 2022 — Bali",
@@ -7,23 +20,27 @@
     "label": "Professional Conference",
     "year": "2022",
     "location": "Bali, Indonesia",
-    "description": "Focused on emerging best practices and frameworks for data security, data privacy, compliance, and secure implementation.",
-    "value": "Expanded my perspective on practical compliance implementation and evolving approaches to enterprise data security and privacy.",
+    "description": "Represented the National Bank of Egypt at the ControlCase Conference 2022, where I participated in discussions on emerging practices in data security, data privacy, compliance, and secure implementation.",
+    "value": "Recognized during the conference while representing the National Bank of Egypt.",
+    "value2": "The conference strengthened my exposure to international approaches to compliance implementation, data protection, and enterprise security.",
+    "emphasis": ["Represented the National Bank of Egypt", "Recognized during the conference while representing the National Bank of Egypt."],
     "category": "professional",
+    "featured": true,
     "ratio": "4 / 3"
   },
   {
-    "id": "mcit-minister",
+    "id": "arab-security-2018",
     "file": "img/gallery/mcit-minister-web.jpg",
-    "alt": "Recognition at the Ministry of Communications and Information Technology (MCIT)",
-    "title": "Recognition — Ministry of Communications & Information Technology (MCIT)",
-    "label": "Professional Recognition",
-    "location": "Egypt",
-    "description": "Official recognition hosted by the Ministry of Communications and Information Technology (MCIT), Egypt.",
-    "value": "Recognition from Egypt's Ministry of Communications and Information Technology, reflecting professional standing in the national technology sector.",
+    "alt": "Arab Security Conference & Exhibition 2018 — Cairo",
+    "title": "Arab Security Conference & Exhibition — 2018",
+    "label": "Professional Conference",
+    "year": "2018",
+    "location": "Cairo, Egypt",
+    "description": "Participated in the Arab Security Conference & Exhibition, engaging with cybersecurity professionals and industry leaders on emerging security trends and practices.",
+    "value": "The conference provided an opportunity to connect with cybersecurity professionals and meet H.E. Eng. Amr Talaat, Minister of Communications and Information Technology of Egypt.",
     "category": "professional",
     "fit": "contain",
-    "ratio": "3 / 4"
+    "ratio": "4 / 3"
   },
   {
     "id": "icatas-2019",
@@ -32,22 +49,9 @@
     "title": "4th International Conference on Advanced Technology and Applied Sciences (ICaTAS)",
     "label": "Academic Conference",
     "year": "2019",
-    "description": "Presented research on MANET's Energy Consumption using proposed Ant-Colony Optimization and Integer Linear Programming Algorithms.",
-    "value": "Demonstrates the engineering and research foundation behind my cybersecurity and infrastructure advisory work.",
+    "description": "Presented my research on MANET Energy Consumption using proposed Ant Colony Optimization and Integer Linear Programming Algorithms.",
+    "value": "Demonstrates the engineering, analytical, and research foundation underlying my approach to cybersecurity, infrastructure, and technology risk.",
     "category": "academic",
-    "ratio": "3 / 2"
-  },
-  {
-    "id": "nbe-pcidss-certificate",
-    "file": "img/gallery/nbe-pcidss-certificate-web.jpg",
-    "alt": "PCI DSS Certification — National Bank of Egypt",
-    "title": "PCI DSS Certification — National Bank of Egypt",
-    "label": "Professional Recognition",
-    "location": "Egypt",
-    "description": "Payment Card Industry Data Security Standard (PCI DSS) certification achieved during banking cybersecurity tenure at the National Bank of Egypt.",
-    "value": "Hands-on experience implementing and sustaining payment card security controls in a regulated banking environment.",
-    "category": "professional",
-    "fit": "contain",
-    "ratio": "3 / 2"
+    "ratio": "4 / 3"
   }
 ]

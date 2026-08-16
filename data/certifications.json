@@ -7,7 +7,8 @@
     "certificateImage": "img/certs/iso27001-la.svg",
     "logo": "img/logos/pecb.svg",
     "verifyUrl": "https://www.pecb.com/en/verify",
-    "featured": true
+    "featured": true,
+    "priority": 1
   },
   {
     "id": "iso27001-sli",
@@ -17,7 +18,28 @@
     "certificateImage": "img/certs/iso27001.jpg",
     "logo": "img/logos/pecb.svg",
     "verifyUrl": "https://www.pecb.com/en/verify",
-    "featured": true
+    "featured": true,
+    "priority": 2
+  },
+  {
+    "id": "gcih",
+    "title": "GIAC Certified Incident Handler (GCIH)",
+    "issuer": "SANS SEC504: Hacker Tools, Techniques, Exploits & Incident Handling",
+    "badge": "img/cert-badges/giac-certified-incident-handler-gcih.png",
+    "certificateImage": "img/certs/gcih.svg",
+    "verifyUrl": "https://www.giac.org/verify",
+    "featured": true,
+    "priority": 3
+  },
+  {
+    "id": "gcia",
+    "title": "GIAC Certified Intrusion Analyst (GCIA)",
+    "issuer": "SANS SEC503: Intrusion Detection In-Depth",
+    "badge": "img/cert-badges/giac-certified-intrusion-analyst-gcia.png",
+    "certificateImage": "img/certs/gcia.svg",
+    "verifyUrl": "https://www.giac.org/verify",
+    "featured": true,
+    "priority": 4
   },
   {
     "id": "ceh",
@@ -27,62 +49,8 @@
     "certificateImage": "img/certs/ceh.jpg",
     "logo": "img/logos/ec-council.svg",
     "verifyUrl": "https://aspen.eccouncil.org/verify",
-    "featured": true
-  },
-  {
-    "id": "comptia-secplus",
-    "title": "CompTIA Security+",
-    "issuer": "CompTIA",
-    "badge": "img/cert-badges/comptia-security-ce-certification.png",
-    "certificateImage": "img/certs/secplus.jpg",
-    "logo": "img/logos/comptia.svg",
-    "verifyUrl": "https://verify.comptia.org",
-    "featured": true
-  },
-  {
-    "id": "gcih",
-    "title": "GIAC Certified Incident Handler (GCIH)",
-    "issuer": "SANS SEC504: Hacker Tools, Techniques, Exploits & Incident Handling",
-    "badge": "img/cert-badges/giac-certified-incident-handler-gcih.png",
-    "certificateImage": "img/certs/gcih.svg",
-    "verifyUrl": "https://www.giac.org/verify",
-    "featured": true
-  },
-  {
-    "id": "gcia",
-    "title": "GIAC Certified Intrusion Analyst (GCIA)",
-    "issuer": "SANS SEC503: Intrusion Detection In-Depth",
-    "badge": "img/cert-badges/giac-certified-intrusion-analyst-gcia.png",
-    "certificateImage": "img/certs/gcia.svg",
-    "verifyUrl": "https://www.giac.org/verify",
-    "featured": true
-  },
-  {
-    "id": "mandiant-windows",
-    "title": "Windows Enterprise Incident Response",
-    "issuer": "Mandiant (Google Cloud)",
-    "badge": "img/cert-badges/Mandiant-Network-Traffic-Analysis-Badge_WEIR.png",
-    "certificateImage": "img/certs/mandiant-windows.svg",
-    "verifyUrl": "https://www.mandiant.com/",
-    "featured": false
-  },
-  {
-    "id": "mandiant-nta",
-    "title": "Network Traffic Analysis",
-    "issuer": "Mandiant (Google Cloud)",
-    "badge": "img/cert-badges/Mandiant-Network-Traffic-Analysis-Badge_NTA.png",
-    "certificateImage": "img/certs/mandiant-nta.svg",
-    "verifyUrl": "https://www.mandiant.com/",
-    "featured": false
-  },
-  {
-    "id": "ccna",
-    "title": "Cisco Certified Network Associate (CCNA)",
-    "issuer": "Cisco",
-    "badge": "img/cert-badges/ccna.png",
-    "certificateImage": "img/certs/ccna.svg",
-    "verifyUrl": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html",
-    "featured": false
+    "featured": true,
+    "priority": 5
   },
   {
     "id": "chfi",
@@ -92,7 +60,29 @@
     "certificateImage": "img/certs/chfi.svg",
     "logo": "img/logos/ec-council.svg",
     "verifyUrl": "https://aspen.eccouncil.org/verify",
-    "featured": false
+    "featured": true,
+    "priority": 6
+  },
+  {
+    "id": "comptia-secplus",
+    "title": "CompTIA Security+",
+    "issuer": "CompTIA",
+    "badge": "img/cert-badges/comptia-security-ce-certification.png",
+    "certificateImage": "img/certs/secplus.jpg",
+    "logo": "img/logos/comptia.svg",
+    "verifyUrl": "https://verify.comptia.org",
+    "featured": false,
+    "priority": 7
+  },
+  {
+    "id": "ccna",
+    "title": "Cisco Certified Network Associate (CCNA)",
+    "issuer": "Cisco",
+    "badge": "img/cert-badges/ccna.png",
+    "certificateImage": "img/certs/ccna.svg",
+    "verifyUrl": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html",
+    "featured": false,
+    "priority": 8
   },
   {
     "id": "itil-v3",
@@ -102,7 +92,37 @@
     "certificateImage": "img/certs/itil-v3.svg",
     "verifyUrl": "https://www.axelos.com/certifications",
     "credentialId": "5698142.20539559",
-    "featured": false
+    "featured": false,
+    "priority": 9
+  },
+  {
+    "id": "pmp-ca",
+    "title": "Project Management Professional (PMP)",
+    "issuer": "Canadian Academy",
+    "badge": "img/cert-badges/bb_-_logo-removebg-preview.png",
+    "certificateImage": "img/certs/pmp-ca.svg",
+    "featured": false,
+    "priority": 10
+  },
+  {
+    "id": "mandiant-windows",
+    "title": "Windows Enterprise Incident Response",
+    "issuer": "Mandiant (Google Cloud)",
+    "badge": "img/cert-badges/Mandiant-Network-Traffic-Analysis-Badge_WEIR.png",
+    "certificateImage": "img/certs/mandiant-windows.svg",
+    "verifyUrl": "https://www.mandiant.com/",
+    "featured": false,
+    "priority": 11
+  },
+  {
+    "id": "mandiant-nta",
+    "title": "Network Traffic Analysis",
+    "issuer": "Mandiant (Google Cloud)",
+    "badge": "img/cert-badges/Mandiant-Network-Traffic-Analysis-Badge_NTA.png",
+    "certificateImage": "img/certs/mandiant-nta.svg",
+    "verifyUrl": "https://www.mandiant.com/",
+    "featured": false,
+    "priority": 12
   },
   {
     "id": "fortinet-nse",
@@ -111,15 +131,7 @@
     "badge": "img/cert-badges/FORTINET The Threat Landscape.png",
     "certificateImage": "img/certs/fortinet-nse.svg",
     "verifyUrl": "https://training.fortinet.com/",
-    "featured": false
-  },
-  {
-    "id": "pmp-ca",
-    "title": "Project Management Professional (PMP)",
-    "issuer": "Canadian Academy",
-    "badge": "img/cert-badges/bb_-_logo-removebg-preview.png",
-    "certificateImage": "img/certs/pmp-ca.svg",
-    "verifyUrl": "#",
-    "featured": false
+    "featured": false,
+    "priority": 13
   }
 ]
