@@ -9,7 +9,8 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#F7F8FA">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-0YCVcTqEZcg2+ICbR8MwJ+gm93NJF26U0vYhvmeGxUc='; object-src 'none'; base-uri 'self'">
+  <script>(()=>{let lang=new URLSearchParams(location.search).get("lang");if(lang!=="ar"&&lang!=="en"){try{lang=localStorage.getItem("maa-lang")}catch{}}if(lang==="ar"||lang==="rtl"){const root=document.documentElement;root.classList.add("awaiting-arabic");document.addEventListener("DOMContentLoaded",()=>root.classList.remove("awaiting-arabic"));}})();</script>
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://maa-cs.github.io/MA_GUARD/">
   <link rel="alternate" hreflang="en" href="https://maa-cs.github.io/MA_GUARD/">
@@ -20,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=executive-final-1">
+  <link rel="stylesheet" href="styles.css?v=quality-1">
 
   <!-- LCP: preload the hero portrait so the largest above-the-fold image fetches early -->
   <link rel="preload" as="image" type="image/webp" href="img/about/ma-photo-672.webp" imagesrcset="img/about/ma-photo-448.webp 448w, img/about/ma-photo-672.webp 672w, img/about/ma-photo-896.webp 896w" imagesizes="(min-width: 1025px) 400px, (min-width: 769px) 320px, 78vw">
@@ -234,7 +235,7 @@
   <header>
     <div class="container nav-wrapper">
       <a href="#hero" class="logo" id="header-logo" aria-label="MA Guard — back to top">
-        <img class="site-brand-image" src="img/ma-guard-logo.webp?v=2" width="540" height="180" alt="">
+        <img class="site-brand-image" src="img/ma-guard-logo.webp?v=2" srcset="img/ma-guard-logo-336.webp 336w, img/ma-guard-logo.webp?v=2 540w" sizes="(max-width: 768px) 9rem, 10.4rem" width="540" height="180" alt="">
       </a>
       <nav id="site-nav" aria-label="Main navigation" data-i18n-aria-label="ui.executive.sectionNav">
         <ul>
@@ -263,7 +264,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
   <!-- ==================== HOMEPAGE SECTIONS ==================== -->
 
@@ -327,7 +328,7 @@
       </div>
 
       <h3 id="capabilities-title" data-i18n="ui.executive.capabilities">Professional Capabilities</h3>
-      <div class="executive-grid" aria-labelledby="capabilities-title">
+      <div class="executive-grid">
         <article>
           <h4 data-i18n="ui.executive.strategy">Cybersecurity Strategy &amp; Leadership</h4>
           <p data-i18n="ui.executive.strategyDesc">Security strategy, governance models, transformation roadmaps and stakeholder engagement.</p>
@@ -363,7 +364,7 @@
           <li><a href="https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001" data-i18n="ui.executive.referencepecb">PECB ISO/IEC 27001</a></li>
         </ul>
       </details>
-      <div class="executive-record" id="experience" aria-labelledby="experience-title">
+      <div class="executive-record" id="experience">
         <h3 id="experience-title" data-i18n="ui.executive.career">Professional Experience</h3>
         <ol>
           <li>
@@ -471,7 +472,7 @@
       </div>
 
       <!-- Credentials showcase: single-row badge wall + highlights -->
-      <div class="credential-focus" aria-labelledby="credential-focus-title">
+      <div class="credential-focus">
         <h3 id="credential-focus-title" data-i18n="ui.executive.credentialFocus">Featured credentials</h3>
         <ul>
           <li><span data-i18n="ui.executive.credentialIncident">GIAC Certified Incident Handler (GCIH)</span><span class="credential-focus-detail" data-i18n="ui.executive.credentialIncidentFocus">Incident handling and response</span></li>
@@ -554,7 +555,7 @@
           <p class="gallery-lb-note" id="gallery-lb-note"></p>
           <p class="gallery-lb-value" id="gallery-lb-value"></p>
         </div>
-        <button type="button" class="gallery-lightbox-close" data-gallery-lb-close aria-label="Close" data-i18n-aria-label="ui.credentials.lbClose">&times;</button>
+        <button type="button" class="gallery-lightbox-close" data-gallery-lb-close aria-label="Close" data-i18n-aria-label="ui.credentials.lbClose"><span aria-hidden="true">&times;</span></button>
       </div>
     </div>
   </section>
@@ -704,7 +705,7 @@
           <p class="form-error" id="contact-form-error" role="alert" hidden data-i18n="ui.form.errSendFailed"></p>
         </form>
 
-        <div class="contact-success" id="contact-success" tabindex="-1" aria-labelledby="contact-draft-title" hidden>
+        <div class="contact-success" id="contact-success" role="region" tabindex="-1" aria-labelledby="contact-draft-title" hidden>
           <div class="success-check">
             <svg viewBox="0 0 52 52" aria-hidden="true">
               <circle cx="26" cy="26" r="24" fill="none"/>
@@ -758,8 +759,8 @@
 
   <script defer src="translations/en.js?v=executive-final-1"></script>
   <script defer src="translations/ar.js?v=executive-final-1"></script>
-  <script defer src="translations/i18n.js"></script>
-  <script defer src="app.js?v=executive-final-1"></script>
+  <script defer src="translations/i18n.js?v=quality-1"></script>
+  <script defer src="app.js?v=quality-1"></script>
 
 </body>
 </html>

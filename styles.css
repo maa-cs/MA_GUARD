@@ -4901,3 +4901,6 @@ body.light-theme { --logo-backing: transparent; }
 .credential-focus li > span:first-child { font-weight: 650; }
 .credential-focus-detail { display: block; color: var(--text-muted); font-size: 0.875rem; }
 .innovation-layout .innovation-status { font-weight: 700; }
+
+/* Prevent a first-paint language flip while Arabic text is being applied. */
+html.awaiting-arabic body { visibility: hidden; }

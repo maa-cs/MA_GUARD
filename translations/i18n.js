@@ -174,10 +174,9 @@
       if (meta) {
         if (meta.buttonTitle) {
           btn.setAttribute("title", meta.buttonTitle);
-          btn.setAttribute("aria-label", meta.buttonTitle);
+          btn.setAttribute("aria-label", btn.textContent + " — " + meta.buttonTitle);
         }
       }
-      btn.setAttribute("aria-pressed", this.currentLang === "ar" ? "true" : "false");
     },
 
     onChange: function (fn) {
@@ -199,4 +198,8 @@
   };
 
   window.I18n = I18n;
+  if (document.documentElement.classList.contains("awaiting-arabic")) {
+    I18n.init();
+    document.documentElement.classList.remove("awaiting-arabic");
+  }
 })();

@@ -2,6 +2,7 @@
   {
     "id": "nbe-pcidss-certificate",
     "file": "img/gallery/nbe-pcidss-certificate-web.jpg",
+    "thumbnail": "img/gallery/nbe-pcidss-certificate-web-640.webp",
     "alt": "PCI DSS Compliance — National Bank of Egypt",
     "title": "PCI DSS Compliance — National Bank of Egypt",
     "label": "Professional Recognition",
@@ -15,6 +16,7 @@
   {
     "id": "conference-bali-2022",
     "file": "img/gallery/conference-bali-2022-web.jpg",
+    "thumbnail": "img/gallery/conference-bali-2022-web-640.webp",
     "alt": "ControlCase Conference 2022 — Bali",
     "title": "ControlCase Conference 2022",
     "label": "Professional Conference",
@@ -31,6 +33,7 @@
   {
     "id": "arab-security-2018",
     "file": "img/gallery/mcit-minister-web.jpg",
+    "thumbnail": "img/gallery/mcit-minister-web-640.webp",
     "alt": "Arab Security Conference & Exhibition 2018 — Cairo",
     "title": "Arab Security Conference & Exhibition — 2018",
     "label": "Professional Conference",
@@ -45,6 +48,7 @@
   {
     "id": "icatas-2019",
     "file": "img/gallery/icatas-2019-web.jpg",
+    "thumbnail": "img/gallery/icatas-2019-web-640.webp",
     "alt": "4th ICaTAS 2019 — International Conference on Advanced Technology and Applied Sciences",
     "title": "4th International Conference on Advanced Technology and Applied Sciences (ICaTAS)",
     "label": "Academic Conference",

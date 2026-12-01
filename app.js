@@ -43,7 +43,7 @@ window.SITE_FLAGS = (function () {
 
 document.addEventListener("DOMContentLoaded", () => {
   if (window.I18n) {
-    I18n.init();
+    if (I18n.currentLang === "en") I18n.init();
     I18n.onChange(refreshAll);
   }
   setupLanguageToggle();
@@ -162,10 +162,24 @@ function setupMobileNav() {
   }
 
   toggle.addEventListener("click", () => {
-    setMenu(!nav.classList.contains("menu-open"));
+    const open = !nav.classList.contains("menu-open");
+    setMenu(open);
+    if (open) window.setTimeout(() => {
+      if (nav.classList.contains("menu-open") && document.activeElement === toggle) {
+        nav.querySelector("a[href]")?.focus({ preventScroll: true });
+      }
+    }, 50);
   });
 
-  toggle.setAttribute("aria-label", menuLabel(false));
+  toggle.addEventListener("keydown", event => {
+    if (event.key !== "Tab" || event.shiftKey || !nav.classList.contains("menu-open")) return;
+    event.preventDefault();
+    nav.querySelector("a[href]")?.focus();
+  });
+
+  const updateMenuLabel = () => toggle.setAttribute("aria-label", menuLabel(nav.classList.contains("menu-open")));
+  updateMenuLabel();
+  window.I18n?.onChange(updateMenuLabel);
 
   nav.querySelectorAll("a").forEach((a) => {
     a.addEventListener("click", () => setMenu(false));
@@ -1289,10 +1303,10 @@ function sortCreds(items) {
 
 // Embedded copy of data/gallery.json — same fallback purpose as the badge copy.
 const GALLERY_ITEMS_FALLBACK = [
-  { id: "nbe-pcidss-certificate", file: "img/gallery/nbe-pcidss-certificate-web.jpg", alt: "PCI DSS Compliance — National Bank of Egypt", title: "PCI DSS Compliance — National Bank of Egypt", label: "Professional Recognition", location: "Egypt", description: "Contributed to the implementation and sustained operation of PCI DSS security controls during my cybersecurity and GRC tenure at the National Bank of Egypt.", value: "Hands-on experience supporting payment card security, compliance assessments, control implementation, remediation, and audit readiness within a regulated banking environment.", category: "professional", fit: "contain", ratio: "4 / 3" },
-  { id: "conference-bali-2022", file: "img/gallery/conference-bali-2022-web.jpg", alt: "ControlCase Conference 2022 — Bali", title: "ControlCase Conference 2022", label: "Professional Conference", year: "2022", location: "Bali, Indonesia", description: "Represented the National Bank of Egypt at the ControlCase Conference 2022, where I participated in discussions on emerging practices in data security, data privacy, compliance, and secure implementation.", value: "Recognized during the conference while representing the National Bank of Egypt.", value2: "The conference strengthened my exposure to international approaches to compliance implementation, data protection, and enterprise security.", emphasis: ["Represented the National Bank of Egypt", "Recognized during the conference while representing the National Bank of Egypt."], category: "professional", featured: true, ratio: "4 / 3" },
-  { id: "arab-security-2018", file: "img/gallery/mcit-minister-web.jpg", alt: "Arab Security Conference & Exhibition 2018 — Cairo", title: "Arab Security Conference & Exhibition — 2018", label: "Professional Conference", year: "2018", location: "Cairo, Egypt", description: "Participated in the Arab Security Conference & Exhibition, engaging with cybersecurity professionals and industry leaders on emerging security trends and practices.", value: "The conference provided an opportunity to connect with cybersecurity professionals and meet H.E. Eng. Amr Talaat, Minister of Communications and Information Technology of Egypt.", category: "professional", fit: "contain", ratio: "4 / 3" },
-  { id: "icatas-2019", file: "img/gallery/icatas-2019-web.jpg", alt: "4th ICaTAS 2019 — International Conference on Advanced Technology and Applied Sciences", title: "4th International Conference on Advanced Technology and Applied Sciences (ICaTAS)", label: "Academic Conference", year: "2019", description: "Presented my research on MANET Energy Consumption using proposed Ant Colony Optimization and Integer Linear Programming Algorithms.", value: "Demonstrates the engineering, analytical, and research foundation underlying my approach to cybersecurity, infrastructure, and technology risk.", category: "academic", ratio: "4 / 3" }
+  { id: "nbe-pcidss-certificate", file: "img/gallery/nbe-pcidss-certificate-web.jpg", thumbnail: "img/gallery/nbe-pcidss-certificate-web-640.webp", alt: "PCI DSS Compliance — National Bank of Egypt", title: "PCI DSS Compliance — National Bank of Egypt", label: "Professional Recognition", location: "Egypt", description: "Contributed to the implementation and sustained operation of PCI DSS security controls during my cybersecurity and GRC tenure at the National Bank of Egypt.", value: "Hands-on experience supporting payment card security, compliance assessments, control implementation, remediation, and audit readiness within a regulated banking environment.", category: "professional", fit: "contain", ratio: "4 / 3" },
+  { id: "conference-bali-2022", file: "img/gallery/conference-bali-2022-web.jpg", thumbnail: "img/gallery/conference-bali-2022-web-640.webp", alt: "ControlCase Conference 2022 — Bali", title: "ControlCase Conference 2022", label: "Professional Conference", year: "2022", location: "Bali, Indonesia", description: "Represented the National Bank of Egypt at the ControlCase Conference 2022, where I participated in discussions on emerging practices in data security, data privacy, compliance, and secure implementation.", value: "Recognized during the conference while representing the National Bank of Egypt.", value2: "The conference strengthened my exposure to international approaches to compliance implementation, data protection, and enterprise security.", emphasis: ["Represented the National Bank of Egypt", "Recognized during the conference while representing the National Bank of Egypt."], category: "professional", featured: true, ratio: "4 / 3" },
+  { id: "arab-security-2018", file: "img/gallery/mcit-minister-web.jpg", thumbnail: "img/gallery/mcit-minister-web-640.webp", alt: "Arab Security Conference & Exhibition 2018 — Cairo", title: "Arab Security Conference & Exhibition — 2018", label: "Professional Conference", year: "2018", location: "Cairo, Egypt", description: "Participated in the Arab Security Conference & Exhibition, engaging with cybersecurity professionals and industry leaders on emerging security trends and practices.", value: "The conference provided an opportunity to connect with cybersecurity professionals and meet H.E. Eng. Amr Talaat, Minister of Communications and Information Technology of Egypt.", category: "professional", fit: "contain", ratio: "4 / 3" },
+  { id: "icatas-2019", file: "img/gallery/icatas-2019-web.jpg", thumbnail: "img/gallery/icatas-2019-web-640.webp", alt: "4th ICaTAS 2019 — International Conference on Advanced Technology and Applied Sciences", title: "4th International Conference on Advanced Technology and Applied Sciences (ICaTAS)", label: "Academic Conference", year: "2019", description: "Presented my research on MANET Energy Consumption using proposed Ant Colony Optimization and Integer Linear Programming Algorithms.", value: "Demonstrates the engineering, analytical, and research foundation underlying my approach to cybersecurity, infrastructure, and technology risk.", category: "academic", ratio: "4 / 3" }
 ];
 
 const credState = {
@@ -1531,13 +1545,11 @@ function galleryCardHtml(item, i) {
   const value2 = pickOr("gallery:" + item.id + ":value2", item.value2 || "");
   const emphasis = pickOr("gallery:" + item.id + ":emphasis", item.emphasis || []);
   const meta = galleryMetaText(item);
-  const aria = credT("ui.credentials.highlightsOpen", "Open highlight");
   const fit = item.fit === "contain" ? ' style="--g-fit: contain"' : "";
   const featured = item.featured === true ? " is-featured" : "";
   return (
     '<div class="gallery-card-wrap">' +
-      '<button type="button" class="gallery-card' + featured + '" data-gallery-index="' + i + '"' +
-        ' aria-label="' + esc(aria + ": " + title) + '">' +
+      '<button type="button" class="gallery-card' + featured + '" data-gallery-index="' + i + '">' +
         '<span class="gallery-card-media"' + fit + '>' +
           galleryFallbackSvg(title) +
         "</span>" +
@@ -1565,33 +1577,25 @@ function renderGalleryCards() {
   }
   if (col) col.hidden = false;
   grid.innerHTML = galleryState.items.map(galleryCardHtml).join("");
-  probeGalleryImages();
+  attachGalleryImages();
 }
 
-function probeGalleryImages() {
-  const grid = document.getElementById("highlights-gallery");
-  if (!grid) return;
+function attachGalleryImages() {
+  const cards = document.querySelectorAll("#highlights-gallery .gallery-card");
   galleryState.items.forEach((item, i) => {
-    const card = grid.querySelector('.gallery-card[data-gallery-index="' + i + '"]');
-    if (!card) return;
-    const media = card.querySelector(".gallery-card-media");
-    const probe = new Image();
-    probe.onload = () => {
-      if (!media) return;
-      const img = document.createElement("img");
-      img.alt = item.alt || pickOr("gallery:" + item.id + ":title", item.title);
-      img.width = "1200";
-      img.height = "900";
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.src = item.file;
-      media.insertBefore(img, media.firstChild);
-      card.classList.remove("is-missing");
-    };
-    probe.onerror = () => {
-      card.classList.add("is-missing");
-    };
-    probe.src = item.file;
+    const card = cards[i];
+    const media = card?.querySelector(".gallery-card-media");
+    if (!media) return;
+    const img = document.createElement("img");
+    img.alt = "";
+    img.width = 1200;
+    img.height = 900;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.fetchPriority = "low";
+    img.addEventListener("error", () => card.classList.add("is-missing"), { once: true });
+    img.src = item.thumbnail || item.file;
+    media.prepend(img);
   });
 }
 
@@ -1646,7 +1650,10 @@ function wireGalleryLightbox() {
   const image = document.getElementById("gallery-lb-image");
   if (image) {
     image.addEventListener("error", () => {
-      if (lb) lb.classList.add("is-missing");
+      image.closest(".gallery-lightbox-stage")?.classList.add("is-missing");
+    });
+    image.addEventListener("load", () => {
+      image.closest(".gallery-lightbox-stage")?.classList.remove("is-missing");
     });
   }
 
@@ -1764,16 +1771,13 @@ function preloadGalleryNeighbors(index) {
 function trapGalleryFocus(e) {
   const lb = document.getElementById("gallery-lightbox");
   if (!lb || lb.hidden) return;
-  const focusables = lb.querySelectorAll("a[href], button, [tabindex]:not([tabindex='-1']), img[tabindex], [role='button']");
-  if (!focusables.length) return;
-  const first = focusables[0];
-  const last = focusables[focusables.length - 1];
-  if (e.shiftKey && document.activeElement === first) {
+  const controls = Array.from(lb.querySelectorAll("a[href], button, [tabindex]:not([tabindex='-1'])"))
+    .filter(control => !control.disabled && control.getClientRects().length);
+  if (!controls.length) return;
+  const index = controls.indexOf(document.activeElement);
+  if (e.shiftKey ? index <= 0 : index < 0 || index === controls.length - 1) {
     e.preventDefault();
-    last.focus();
-  } else if (!e.shiftKey && document.activeElement === last) {
-    e.preventDefault();
-    first.focus();
+    (e.shiftKey ? controls.at(-1) : controls[0]).focus();
   }
 }
 
