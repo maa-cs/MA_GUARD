@@ -223,7 +223,7 @@ function renderCaseCard(c, i) {
   const country = pickOr(`caseStudies:${id}:country`, c.country || c.region);
   const industry = pickOr(`caseStudies:${id}:industry`, c.industry);
   const year = pickOr(`caseStudies:${id}:year`, c.year);
-  const status = pickOr(`caseStudies:${id}:status`, c.status || (window.I18n ? I18n.get("ui.caseModal.statusDelivered") : undefined) || "Delivered");
+  const status = pickOr(`caseStudies:${id}:status`, c.status || "");
   const metrics = (c.metrics || []).slice(0, 3);
   const tags = (c.tags || []).slice(0, 4);
   const logo = c.logo && c.logo.src
@@ -233,15 +233,9 @@ function renderCaseCard(c, i) {
   <article class="case-card" data-case-id="${esc(c.id)}" data-frameworks="${esc(fwSlugs)}" data-industries="${esc(indSlug)}">
     <div class="case-card-top">
       <span class="case-logo" aria-hidden="true">${logo}</span>
-      <span class="case-status">${esc(status)}</span>
+      ${status ? `<span class="case-status">${esc(status)}</span>` : ""}
     </div>
-    <div class="case-meta-line">
-      <span>${esc(industry)}</span>
-      <span class="case-meta-dot" aria-hidden="true"></span>
-      <span>${esc(country)}</span>
-      <span class="case-meta-dot" aria-hidden="true"></span>
-      <span>${esc(year)}</span>
-    </div>
+    <div class="case-meta-line">${[industry, country, year].filter(Boolean).map(value => `<span>${esc(value)}</span>`).join('<span class="case-meta-dot" aria-hidden="true"></span>')}</div>
     <div class="case-card-body">
       <h3>${esc(title)}</h3>
       <p>${esc(pickOr(`caseStudies:${id}:summary`, c.summary))}</p>
@@ -249,13 +243,13 @@ function renderCaseCard(c, i) {
     <div class="case-chip-row">
       ${(c.frameworks || []).map(fw => `<span class="case-chip">${esc(fw)}</span>`).join("")}
     </div>
-    <div class="case-card-stats">
+    ${metrics.length ? `<div class="case-card-stats">
       ${metrics.map((m, mi) => `
         <div class="case-card-stat">
           <span class="case-stat-value">${esc(pickOr(`caseStudies:${id}:metrics.${mi}.value`, m.value))}</span>
           <span class="case-stat-label">${esc(pickOr(`caseStudies:${id}:metrics.${mi}.label`, m.label))}</span>
         </div>`).join("")}
-    </div>
+    </div>` : ""}
     ${tags.length ? `<div class="case-tag-row">${tags.map(tag => `<span class="case-tag">${esc(tag)}</span>`).join("")}</div>` : ""}
     <div class="case-card-foot">
       <button type="button" class="case-open-btn" aria-label="${esc(window.I18n ? I18n.get("ui.caseModal.viewAria", { title: title }) : ("View case study: " + title))}">
@@ -289,17 +283,17 @@ function renderCaseModalBody(c, i) {
 
   return `
   <header class="case-modal-head">
-    <span class="case-meta">${esc(pickOr(`caseStudies:${id}:industry`, c.industry))} · ${esc(pickOr(`caseStudies:${id}:country`, c.country || c.region))} · ${esc(pickOr(`caseStudies:${id}:year`, c.year))}</span>
+    <span class="case-meta">${[f("industry", c.industry), f("country", c.country || c.region), f("year", c.year)].filter(Boolean).join(" · ")}</span>
     <h2 id="case-modal-title" tabindex="-1">${f("title", c.title, `caseStudies:${i}:title`)}</h2>
     <p class="case-modal-summary">${f("summary", c.summary, `caseStudies:${i}:summary`)}</p>
     ${(c.tags || []).length ? `<div class="case-tag-row case-modal-tags">${(c.tags || []).map((tag) => `<span class="case-tag">${esc(pickOr(`caseStudies:${id}:tags.${tag}`, tag))}</span>`).join("")}</div>` : ""}
     <div class="case-modal-facts">
-      <div class="case-fact"><span>${esc(t("ui.caseModal.client", "Client"))}</span><strong>${f("client", c.client, `caseStudies:${i}:client`)}</strong></div>
-      <div class="case-fact"><span>${esc(t("ui.caseModal.industry", "Industry"))}</span><strong>${f("industry", c.industry, `caseStudies:${i}:industry`)}</strong></div>
-      <div class="case-fact"><span>${esc(t("ui.caseModal.country", "Country"))}</span><strong>${f("country", c.country || c.region, `caseStudies:${i}:country`, `caseStudies:${id}:country`)}</strong></div>
-      <div class="case-fact"><span>${esc(t("ui.caseModal.duration", "Duration"))}</span><strong>${f("duration", c.duration, `caseStudies:${i}:duration`)}</strong></div>
-      <div class="case-fact"><span>${esc(t("ui.caseModal.year", "Year"))}</span><strong>${f("year", c.year, `caseStudies:${i}:year`)}</strong></div>
-      <div class="case-fact"><span>${esc(t("ui.caseModal.frameworks", "Frameworks"))}</span><strong>${esc((c.frameworks || []).join(", "))}</strong></div>
+      ${c.client ? `<div class="case-fact"><span>${esc(t("ui.caseModal.client", "Client"))}</span><strong>${f("client", c.client, `caseStudies:${i}:client`)}</strong></div>` : ""}
+      ${c.industry ? `<div class="case-fact"><span>${esc(t("ui.caseModal.industry", "Industry"))}</span><strong>${f("industry", c.industry, `caseStudies:${i}:industry`)}</strong></div>` : ""}
+      ${(c.country || c.region) ? `<div class="case-fact"><span>${esc(t("ui.caseModal.country", "Country"))}</span><strong>${f("country", c.country || c.region, `caseStudies:${i}:country`, `caseStudies:${id}:country`)}</strong></div>` : ""}
+      ${c.duration ? `<div class="case-fact"><span>${esc(t("ui.caseModal.duration", "Duration"))}</span><strong>${f("duration", c.duration, `caseStudies:${i}:duration`)}</strong></div>` : ""}
+      ${c.year ? `<div class="case-fact"><span>${esc(t("ui.caseModal.year", "Year"))}</span><strong>${f("year", c.year, `caseStudies:${i}:year`)}</strong></div>` : ""}
+      ${c.frameworks?.length ? `<div class="case-fact"><span>${esc(t("ui.caseModal.frameworks", "Frameworks"))}</span><strong>${esc((c.frameworks || []).join(", "))}</strong></div>` : ""}
     </div>
   </header>
 
@@ -312,35 +306,19 @@ function renderCaseModalBody(c, i) {
   </div>
 
   <div class="case-modal-sections">
-    ${acc(t("ui.caseModal.challenge", "Challenge"), `<p>${f("challenge", c.challenge, `caseStudies:${i}:challenge`)}</p>`, true)}
-    ${acc(t("ui.caseModal.solution", "Solution"), `<p>${f("solution", c.solution || "", `caseStudies:${i}:solution`)}</p>`)}
-    ${acc(t("ui.caseModal.businessImpact", "Business Impact"), `<p>${f("businessImpact", c.businessImpact || "", `caseStudies:${i}:businessImpact`)}</p>`)}
-    ${acc(t("ui.caseModal.assessment", "Assessment"), `<p>${f("assessment", c.assessment, `caseStudies:${i}:assessment`)}</p>`)}
-    ${acc(t("ui.caseModal.approach", "Approach"), ol(c.approach, "approach"))}
-    ${acc(t("ui.caseModal.implementation", "Implementation"), ol(c.implementation, "implementation"))}
-    ${acc(t("ui.caseModal.outcomes", "Business Outcomes"), ul(c.outcomes, "outcomes"))}
-    ${acc(t("ui.caseModal.technologies", "Technologies"), chips(c.technologies, "technologies"))}
-    ${acc(t("ui.caseModal.timeline", "Timeline"), tl(c.timeline))}
-    ${acc(t("ui.caseModal.lessons", "Lessons Learned"), ul(c.lessons, "lessons"))}
+    ${c.challenge ? acc(t("ui.caseModal.challenge", "Challenge"), `<p>${f("challenge", c.challenge, `caseStudies:${i}:challenge`)}</p>`, true) : ""}
+    ${c.solution ? acc(t("ui.caseModal.contribution", "My Contribution"), `<p>${f("solution", c.solution || "", `caseStudies:${i}:solution`)}</p>`, !c.challenge) : ""}
+    ${c.businessImpact ? acc(t("ui.caseModal.documentedOutcome", "Documented Outcome"), `<p>${f("businessImpact", c.businessImpact || "", `caseStudies:${i}:businessImpact`)}</p>`) : ""}
+    ${c.assessment ? acc(t("ui.caseModal.assessment", "Assessment"), `<p>${f("assessment", c.assessment, `caseStudies:${i}:assessment`)}</p>`) : ""}
+    ${c.approach?.length ? acc(t("ui.caseModal.approach", "Approach"), ol(c.approach, "approach")) : ""}
+    ${c.implementation?.length ? acc(t("ui.caseModal.implementation", "Implementation"), ol(c.implementation, "implementation")) : ""}
+    ${c.outcomes?.length ? acc(t("ui.caseModal.outcomes", "Business Outcomes"), ul(c.outcomes, "outcomes")) : ""}
+    ${c.technologies?.length ? acc(t("ui.caseModal.technologies", "Technologies"), chips(c.technologies, "technologies")) : ""}
+    ${c.timeline?.length ? acc(t("ui.caseModal.timeline", "Timeline"), tl(c.timeline)) : ""}
+    ${c.lessons?.length ? acc(t("ui.caseModal.lessons", "Lessons Learned"), ul(c.lessons, "lessons")) : ""}
   </div>
 
-  <div class="case-modal-attachments">
-    <div class="case-placeholder">
-      <span class="placeholder-icon" aria-hidden="true">▦</span>
-      <strong>${esc(t("ui.caseModal.archTitle", "Architecture Diagram"))}</strong>
-      <p>${esc(t("ui.caseModal.archDesc", "Upload the engagement architecture diagram here (CMS asset)."))}</p>
-    </div>
-    <div class="case-placeholder">
-      <span class="placeholder-icon" aria-hidden="true">◉</span>
-      <strong>${esc(t("ui.caseModal.evidenceTitle", "Evidence"))}</strong>
-      <p>${esc(t("ui.caseModal.evidenceDesc", "Attach sanitized evidence — control test results, audit excerpts, and sign-offs."))}</p>
-    </div>
-    <div class="case-placeholder">
-      <span class="placeholder-icon" aria-hidden="true">↓</span>
-      <strong>${esc(t("ui.caseModal.downloadsTitle", "Downloads"))}</strong>
-      <p>${esc(t("ui.caseModal.downloadsDesc", "Add a downloadable case-study brief or PDF deck."))}</p>
-    </div>
-  </div>`;
+`;
 }
 
 function openCaseModal(id) {
@@ -397,7 +375,7 @@ function caseSearchText(c, localized = false) {
 function caseMatchesFilter(c, filterId) {
   const filter = (authorityData.caseFilters || []).find(item => item.id === filterId);
   if (!filter) return true;
-  const haystack = " " + caseSearchText(c) + " ";
+  const haystack = " " + caseSearchText(c).replace(/iso iec 27001/g, "iso 27001") + " ";
   return filter.match.some(term => haystack.includes(" " + normalizeCaseText(term) + " "));
 }
 
@@ -418,7 +396,7 @@ function getFilteredCases() {
 function renderCaseFilters() {
   const wrap = document.getElementById("case-filters");
   if (!wrap) return;
-  wrap.innerHTML = (authorityData.caseFilters || []).map((f) => {
+  wrap.innerHTML = (authorityData.caseFilters || []).filter(f => authorityData.caseStudies.some(c => caseMatchesFilter(c, f.id))).map((f) => {
     const label = window.I18n ? I18n.get("ui.caseFilters." + f.id) : undefined;
     return `
     <button type="button" class="case-filter${caseState.filter === f.id ? " active" : ""}"
@@ -564,6 +542,8 @@ window.MAACaseStudies = {
   setData: (items) => {
     if (!Array.isArray(items)) return;
     authorityData.caseStudies = items;
+    if (caseState.filter && !items.some(item => caseMatchesFilter(item, caseState.filter))) caseState.filter = null;
+    renderCaseFilters();
     caseState.visible = CASE_PAGE_SIZE;
     renderCaseGrid();
     updateCaseUI();
@@ -647,6 +627,12 @@ const advisoryGroups = [
     title: "Consulting & Advisory",
     intro: "Executive security advisory that moves from assessment to measurable outcome.",
     items: [
+      {"id":"strategy","icon":"gauge","title":"Security Strategy & Risk Advisory","desc":"Assess current capabilities, prioritize security investments, and build a roadmap that leadership can use to track progress.","tags":["Strategy","Risk Prioritization"]},
+      {"id":"assurance","icon":"audit","title":"Regulatory & Audit Readiness","desc":"Map controls across PCI DSS, SAMA CSF, NCA ECC, ISO/IEC 27001, and SOC 2. Prepare evidence and a remediation plan for assessment.","tags":["Control Mapping","Audit Readiness"]},
+      {"id":"resilience","icon":"shield","title":"Incident Response Readiness","desc":"Review incident roles, escalation paths, and response procedures. Identify gaps in coordination and recovery planning.","tags":["Response Readiness","Resilience"]},
+      {"id":"operations","icon":"eye","title":"Security Operations & Monitoring","desc":"Review monitoring coverage, triage workflows, and intrusion-analysis practices. Prioritize improvements for security operations teams.","tags":["Monitoring","Intrusion Analysis"]},
+      {"id":"architecture-review","icon":"compass","title":"Security Architecture Review","desc":"Assess network boundaries, identity controls, and infrastructure designs. Document findings and prioritize remediation with technical teams.","tags":["Architecture","Identity","Networks"]},
+      {"id":"training","icon":"users","title":"Security Awareness & Training","desc":"Develop role-specific security awareness and practitioner training around the risks and responsibilities your teams face.","tags":["Awareness","Capability Development"]},
       { id: "gap", icon: "checkcircle", title: "Gap Assessments", desc: "Maps current state against target frameworks to expose exactly where and what to fix." },
       { id: "audit", icon: "list", title: "Audit Readiness", desc: "Prepares evidence and processes so third-party audits close clean on the first pass." },
       { id: "vciso", icon: "users", title: "Virtual CISO", desc: "Provides senior security leadership on demand — executive direction without the full-time cost.", tags: ["Leadership", "Strategy", "Governance"] },
@@ -672,14 +658,30 @@ const advisoryGroups = [
 // Curated homepage capability set (single flat grid, max 8 cards).
 // Each reference resolves against advisoryGroups for titles/descriptions.
 const ADVISORY_FEATURED = [
-  { group: "governance", id: "pci" },
-  { group: "governance", id: "iso" },
-  { group: "governance", id: "soc2" },
-  { group: "governance", id: "nist" },
-  { group: "governance", id: "nca" },
-  { group: "architecture", id: "cloud" },
-  { group: "consulting", id: "vciso" },
-  { group: "automation", id: "evidence" }
+  {
+    "group": "consulting",
+    "id": "strategy"
+  },
+  {
+    "group": "consulting",
+    "id": "assurance"
+  },
+  {
+    "group": "consulting",
+    "id": "resilience"
+  },
+  {
+    "group": "consulting",
+    "id": "operations"
+  },
+  {
+    "group": "consulting",
+    "id": "architecture-review"
+  },
+  {
+    "group": "consulting",
+    "id": "training"
+  }
 ];
 
 function renderAdvisoryGroups() {
@@ -1089,429 +1091,104 @@ const authorityData = {
   ],
   caseStudies: [
     {
-      id: "cs-snb",
-      title: "PCI DSS v4.0.1 Alignment for Hybrid Banking",
-      client: "Saudi National Bank",
-      industry: "Banking",
-      region: "Saudi Arabia",
-      year: "2024",
-      duration: "18 weeks",
-      status: "Delivered",
-      frameworks: ["PCI DSS"],
-      tags: ["Banking", "Payment Security"],
-      summary: "Aligned a hybrid banking network with PCI DSS v4.0.1 baselines, shrinking the cardholder data environment and closing the program audit-ready with zero critical findings.",
-      challenge: "A hybrid banking estate spanning branches, online channels, and corporate networks operated a fragmented and poorly isolated cardholder data environment (CDE), driving audit-scope creep and repeated QSA findings.",
-      assessment: "Mapped cardholder data flows end to end, reviewed firewall rule sets and access lists, and validated the true CDE boundary across every transaction channel before designing remediation.",
-      approach: [
-        "Mapped cardholder data flows across channels to define the exact CDE boundary.",
-        "Designed network segmentation and firewall rule sets to isolate the CDE.",
-        "Implemented least-privilege access and MFA for all CDE administrators.",
-        "Built a continuous evidence folder mapped to every applicable PCI DSS requirement.",
-        "Ran a mock QSA assessment to prove readiness before the official window."
+      "id": "cs-snb",
+      "title": "PCI DSS Compliance and Audit Readiness",
+      "client": "Saudi National Bank",
+      "industry": "Banking",
+      "country": "Saudi Arabia",
+      "frameworks": [
+        "PCI DSS"
       ],
-      implementation: [
-        "Deployed segmentation and firewall policy changes across the core transaction channels.",
-        "Hardened CDE access with role-based control and multi-factor authentication.",
-        "Enabled centralized logging and SIEM correlation for cardholder data access.",
-        "Updated policies and operating procedures to reflect the new boundary."
+      "tags": [
+        "Payment Security"
       ],
-      technologies: ["Cisco ASA", "Palo Alto Firewalls", "Splunk SIEM", "Active Directory", "MFA / SSO"],
-      outcomes: [
-        "Reduced audit scope by containing the cardholder data environment.",
-        "Closed pre-audit with zero critical findings for the payment channels.",
-        "Left a repeatable evidence model that makes each future cycle faster."
-      ],
-      metrics: [
-        { value: "65%", label: "Gap reduction pre-audit" },
-        { value: "Zero", label: "Critical findings" },
-        { value: "18 wks", label: "To audit readiness" }
-      ],
-      country: "Saudi Arabia",
-      solution: "Contained the cardholder data environment through network segmentation and least-privilege access, then automated a continuous evidence model mapped to every applicable PCI DSS requirement — proving readiness with a mock QSA assessment.",
-      businessImpact: "Audit scope shrank to a defensible boundary, payment channels closed the pre-audit window with zero critical findings, and the evidence model cuts the cost of every future assessment cycle.",
-      lessons: [
-        "Segmentation outperforms policy: shrinking the boundary shrinks the risk.",
-        "Involve network operations early — remediation speed depends on their runway.",
-        "Continuous evidence beats a frantic pre-audit collection exercise."
-      ],
-      timeline: [
-        { phase: "Weeks 1–2", desc: "Regulatory boundary mapping and CDE discovery." },
-        { phase: "Weeks 3–6", desc: "Gap assessment, firewall audit, and remediation roadmap." },
-        { phase: "Weeks 7–14", desc: "Segmentation, access controls, and evidence build." },
-        { phase: "Weeks 15–18", desc: "Mock audit, remediation sign-off, and readiness." }
-      ]
+      "summary": "Led and supported payment-security compliance work for a major financial institution.",
+      "solution": "Supported PCI DSS compliance and audit activities to prepare for assessment.",
+      "businessImpact": "Supported audit readiness and certification processes."
     },
     {
-      id: "cs-diriyah",
-      title: "Enterprise Security Architecture Review — Giga-Project",
-      client: "Diriyah Giga-Project",
-      industry: "Giga-Project",
-      region: "Saudi Arabia",
-      year: "2024",
-      duration: "12 weeks",
-      status: "Delivered",
-      frameworks: ["NCA ECC"],
-      tags: ["Smart City", "IoT / OT", "Critical Infrastructure"],
-      summary: "Secured smart-city corporate and IoT network designs against NCA ECC controls, delivering a secure-by-design blueprint for critical infrastructure at national scale.",
-      challenge: "A giga-project with corporate, IoT, and OT networks operating under advanced threat exposure had no secure-connection baselines and an unclear mapping of NCA ECC obligations to the physical architecture.",
-      assessment: "Analyzed routing architectures, cloud boundaries, and vendor integrations against NCA ECC controls, and threat-modeled the highest-value attack paths across the smart-city estate.",
-      approach: [
-        "Threat-modeled corporate, IoT, and OT zones to identify the highest-value attack paths.",
-        "Mapped every NCA ECC control to the relevant architectural domain.",
-        "Designed zoning and secure-connection baselines between corporate, cloud, and IoT networks.",
-        "Produced a secure-by-design blueprint for infrastructure teams to build against."
+      "id": "cs-diriyah",
+      "title": "Cybersecurity Architecture Review",
+      "client": "Diriyah project",
+      "industry": "Large-scale development",
+      "country": "Saudi Arabia",
+      "frameworks": [],
+      "tags": [
+        "Government",
+        "Security Architecture"
       ],
-      implementation: [
-        "Established secure-connection baselines for corporate and IoT network segments.",
-        "Defined cloud boundary controls and vendor integration security requirements.",
-        "Aligned infrastructure designs with 100% of applicable NCA ECC rules.",
-        "Delivered architectural guardrails to procurement and engineering."
-      ],
-      technologies: ["Zero Trust Architecture", "Network Segmentation", "Cloud Boundaries (AWS / Azure)", "IoT / OT Zones", "SIEM / SOAR"],
-      outcomes: [
-        "A secure-by-design blueprint adopted as the build baseline.",
-        "Critical infrastructure protected against advanced threat profiles from day one.",
-        "A clear, defensible NCA ECC alignment story for regulators."
-      ],
-      metrics: [
-        { value: "100%", label: "Applicable NCA ECC rules addressed" },
-        { value: "4", label: "Architectural domains reviewed" },
-        { value: "Secure-by-Design", label: "Blueprint delivered" }
-      ],
-      country: "Saudi Arabia",
-      solution: "Threat-modeled corporate, IoT, and OT zones, then produced a secure-by-design blueprint that maps every applicable NCA ECC control to a concrete architectural deliverable.",
-      businessImpact: "Infrastructure is now built against a defensible security baseline from day one, with a regulator-ready NCA ECC alignment story and no costly retrofit after the fact.",
-      lessons: [
-        "For giga-projects, architecture-first beats control-by-control remediation.",
-        "Map controls to design deliverables, not to finished systems.",
-        "Plan for scale and vendor diversity before the first connection is built."
-      ],
-      timeline: [
-        { phase: "Weeks 1–3", desc: "Architecture discovery and control applicability mapping." },
-        { phase: "Weeks 4–6", desc: "Threat modeling and NCA ECC gap analysis." },
-        { phase: "Weeks 7–10", desc: "Secure-by-design blueprint and zoning design." },
-        { phase: "Weeks 11–12", desc: "Baseline sign-off and engineering handover." }
-      ]
+      "summary": "Conducted a cybersecurity architecture review in a large-scale development environment.",
+      "solution": "Reviewed security architecture and assessed controls for the project.",
+      "businessImpact": "Delivered an enterprise-level cybersecurity architecture assessment."
     },
     {
-      id: "cs-nvits",
-      title: "SOC 2 Type II Readiness for a Cloud Infrastructure Provider",
-      client: "NVITS (USA)",
-      industry: "Cloud Infrastructure",
-      region: "North America",
-      year: "2023",
-      duration: "16 weeks",
-      status: "Delivered",
-      frameworks: ["SOC 2"],
-      tags: ["Cloud", "Managed Services"],
-      summary: "Built the policies, access controls, and evidence machinery a cloud infrastructure provider needed to open enterprise deals and pass a SOC 2 Type II examination.",
-      challenge: "A cloud infrastructure provider had no formal security policies or audit evidence and was losing enterprise deals that required a SOC 2 Type II report.",
-      assessment: "Ran a gap analysis against the Trust Services Criteria, scored readiness across the five trust areas, and sequenced a remediation plan that prioritized revenue-critical controls.",
-      approach: [
-        "Scoped the Trust Services Criteria to the services enterprises actually consume.",
-        "Established change management and access review workflows.",
-        "Automated logging and evidence collection instead of manual capture.",
-        "Mapped every control to a durable, auditor-ready evidence folder.",
-        "Ran pre-audit reviews to close the examination window clean."
+      "id": "cs-sama",
+      "title": "SAMA CSF Implementation",
+      "client": "Insurance sector engagement",
+      "industry": "Insurance",
+      "country": "Saudi Arabia",
+      "frameworks": [
+        "SAMA CSF"
       ],
-      implementation: [
-        "Developed the information security policy set and operational procedures.",
-        "Implemented access controls, review cycles, and least privilege across the platform.",
-        "Configured automated logging and monitoring aligned to control evidence.",
-        "Compiled and socialized the audit evidence library with the audit firm."
+      "tags": [
+        "Regulatory Readiness"
       ],
-      technologies: ["AWS", "Microsoft Azure", "Entra ID", "SIEM", "ITSM / CMDB", "GRC Tooling"],
-      outcomes: [
-        "Opened enterprise sales conversations previously blocked by compliance gaps.",
-        "Verified readiness for the Type II observation period.",
-        "Left an automated evidence engine that sustains future cycles."
-      ],
-      metrics: [
-        { value: "75%", label: "Gap reduction vs. baseline" },
-        { value: "100%", label: "Evidence mapped to controls" },
-        { value: "16 wks", label: "Baseline to audit-ready" }
-      ],
-      country: "United States",
-      solution: "Established the policy set, access controls, and automated evidence engine required to pass a SOC 2 Type II examination, sequenced by what enterprise buyers actually consume.",
-      businessImpact: "Enterprise sales conversations previously blocked by compliance gaps reopened, and an automated evidence engine sustains future examination cycles at scale.",
-      lessons: [
-        "Automation is the multiplier — manual evidence does not scale.",
-        "Start evidence collection on day one, not the month before the audit.",
-        "Scope to what your buyers ask for; do not over-engineer the boundary."
-      ],
-      timeline: [
-        { phase: "Weeks 1–4", desc: "TSC scoping, gap analysis, and readiness scoring." },
-        { phase: "Weeks 5–9", desc: "Policies, access controls, and logging configuration." },
-        { phase: "Weeks 10–13", desc: "Evidence automation and control mapping." },
-        { phase: "Weeks 14–16", desc: "Pre-audit and readiness verification." }
-      ]
+      "summary": "Supported implementation of the Saudi Central Bank cybersecurity framework in the insurance sector.",
+      "solution": "Contributed to gap assessment and implementation against SAMA CSF requirements."
     },
     {
-      id: "cs-parentapp",
-      title: "SOC 2 Compliance Lifecycle for a B2B SaaS",
-      client: "Parent.app",
-      industry: "B2B SaaS",
-      region: "North America",
-      year: "2023",
-      duration: "16 weeks",
-      status: "Delivered",
-      frameworks: ["SOC 2"],
-      tags: ["SaaS", "Cloud Security"],
-      summary: "Implemented SOC 2 controls for a fast-growing SaaS without slowing product delivery, unlocking enterprise onboarding and a clean compliance lifecycle.",
-      challenge: "A high-velocity B2B SaaS needed SOC 2 controls and evidence to win enterprise deals, but heavy process would have throttled product velocity and innovation.",
-      assessment: "Scoped the Trust Services Criteria to the product surface, prioritized controls by customer-facing risk, and designed the compliance program around engineering workflows.",
-      approach: [
-        "Scoped TSC to the actual product and customer data flows.",
-        "Embedded security checks into the existing CI/CD and delivery rhythm.",
-        "Drafted policies that read like engineering playbooks, not bureaucracy.",
-        "Configured access controls, monitoring, and vendor review workflows.",
-        "Prepared audit evidence as a continuous by-product of daily work."
+      "id": "cs-nbe",
+      "title": "Payment Security and Biometric MFA",
+      "client": "National Bank of Egypt",
+      "industry": "Banking",
+      "country": "Egypt",
+      "frameworks": [
+        "PCI DSS",
+        "CBE Cybersecurity Framework"
       ],
-      implementation: [
-        "Implemented RBAC, SSO, and least privilege across the platform.",
-        "Configured cloud access controls and security monitoring.",
-        "Built vendor and third-party review workflows.",
-        "Created incident response runbooks and prepared evidence for the audit."
+      "tags": [
+        "Identity Security"
       ],
-      technologies: ["AWS", "GitHub / CI-CD", "SSO / MFA", "RBAC", "Monitoring & Alerting", "GRC Tooling"],
-      outcomes: [
-        "Reached full compliance readiness without blocking the delivery roadmap.",
-        "Enabled secure onboarding of enterprise customers.",
-        "Established a compliance lifecycle that runs with product growth."
-      ],
-      metrics: [
-        { value: "100%", label: "Compliance readiness" },
-        { value: "4 mo", label: "Program delivery" },
-        { value: "Zero", label: "Product-velocity impact" }
-      ],
-      country: "United States",
-      solution: "Embedded security controls into the existing engineering rhythm — RBAC, SSO, monitoring, and vendor review — so compliance becomes a by-product of product delivery.",
-      businessImpact: "Full compliance readiness with zero impact on product velocity, enabling enterprise onboarding and a compliance lifecycle that scales with growth.",
-      lessons: [
-        "Treat compliance as code — embed it where engineering already lives.",
-        "Partner with product teams; they are your strongest auditors.",
-        "Policies that teams actually read are the ones that get implemented."
-      ],
-      timeline: [
-        { phase: "Weeks 1–4", desc: "TSC scoping and control prioritization." },
-        { phase: "Weeks 5–10", desc: "Policy drafting, RBAC, and monitoring rollout." },
-        { phase: "Weeks 11–14", desc: "Evidence workflows and vendor reviews." },
-        { phase: "Weeks 15–16", desc: "Readiness check and audit preparation." }
-      ]
+      "summary": "Supervised banking security work spanning payment compliance, monitoring, and identity controls.",
+      "solution": "Led and supported PCI DSS compliance programs and helped implement biometric multi-factor authentication.",
+      "businessImpact": "Maintained PCI DSS compliance across audit cycles from 2018 to 2024 and strengthened identity security through MFA."
     },
     {
-      id: "cs-health",
-      title: "HIPAA-Aligned Cloud Security for a Healthcare SaaS",
-      client: "Healthcare Platform",
-      industry: "HealthTech",
-      region: "North America",
-      year: "2023",
-      duration: "10 weeks",
-      status: "Delivered",
-      frameworks: ["HIPAA"],
-      tags: ["HealthTech", "PHI Protection"],
-      summary: "Hardened a cloud healthcare application handling protected health information — closing critical API risks and securing the PHI boundary ahead of external review.",
-      challenge: "A cloud-based physiotherapy platform stored patient health records with exposed APIs, inconsistent cloud boundary configurations, and no documented HIPAA-aligned controls.",
-      assessment: "Mapped PHI data flows across the platform, reviewed cloud boundary configurations, and penetration-tested the API attack surface to surface where patient data could actually leak.",
-      approach: [
-        "Mapped protected health information flows across the full data lifecycle.",
-        "Reviewed and hardened cloud boundary and encryption configurations.",
-        "Closed the highest-risk API attack surface with a gateway and WAF.",
-        "Implemented role-based access controls for clinical and admin users.",
-        "Completed a security risk analysis and BAA review for readiness."
+      "id": "cs-controls",
+      "title": "Multi-framework Control Mapping",
+      "client": "Enterprise advisory work",
+      "industry": "Enterprise",
+      "frameworks": [
+        "PCI DSS",
+        "ISO/IEC 27001",
+        "SOC 2"
       ],
-      implementation: [
-        "Deployed API gateway and web application firewall protections.",
-        "Enabled encryption at rest and in transit across the data lifecycle.",
-        "Implemented RBAC and access review for PHI-capable roles.",
-        "Configured logging and alerting for PHI access events."
+      "tags": [
+        "Control Mapping"
       ],
-      technologies: ["AWS", "API Gateway", "WAF", "Encryption (AES / TLS)", "RBAC", "SIEM"],
-      outcomes: [
-        "Closed critical API risks that exposed patient data.",
-        "Secured the PHI boundary with verifiable, auditable controls.",
-        "Prepared the platform for HIPAA-aligned external review and BAA flow-downs."
-      ],
-      metrics: [
-        { value: "Critical", label: "API risks closed" },
-        { value: "PHI", label: "Boundary secured" },
-        { value: "10 wks", label: "To remediation" }
-      ],
-      country: "United States",
-      solution: "Hardened the cloud boundary, closed the API attack surface behind a gateway and WAF, and wrapped protected health information flows in encryption and role-based access.",
-      businessImpact: "Critical patient-data exposure was closed, the PHI boundary became auditable, and the platform cleared the path to HIPAA-aligned external review and BAA flow-downs.",
-      lessons: [
-        "The API attack surface is where health data leaks most often.",
-        "Encrypt everywhere — the boundary is a posture, not a perimeter.",
-        "BAA reviews catch obligations your platform did not plan for."
-      ],
-      timeline: [
-        { phase: "Weeks 1–3", desc: "PHI flow mapping and cloud boundary review." },
-        { phase: "Weeks 4–6", desc: "API hardening and encryption rollout." },
-        { phase: "Weeks 7–9", desc: "RBAC, monitoring, and policy updates." },
-        { phase: "Week 10", desc: "Risk analysis, BAA review, and sign-off." }
-      ]
+      "summary": "Mapped common control requirements across PCI DSS, ISO/IEC 27001, and SOC 2.",
+      "solution": "Developed multi-framework control mapping and conducted gap assessments."
     },
     {
-      id: "cs-sama",
-      title: "SAMA CSF Implementation for a Regional Insurance Leader",
-      client: "Regional Insurance Leader",
-      industry: "Insurance",
-      region: "Saudi Arabia",
-      year: "2023",
-      duration: "14 weeks",
-      status: "Delivered",
-      frameworks: ["SAMA CSF"],
-      tags: ["Insurance", "Regulated", "Governance"],
-      summary: "Designed and implemented a SAMA CSF-aligned governance program for a regional insurer, establishing risk management and closing central-bank compliance gaps by 70%.",
-      challenge: "A regional insurance provider had no cybersecurity governance structure, no risk registers, and no evidence trail for SAMA CSF — leaving central-bank examinations a high-risk event.",
-      assessment: "Assessed the control environment against SAMA CSF, baselined maturity across governance domains, and sequenced a program that built the missing management foundations first.",
-      approach: [
-        "Established the cybersecurity governance charter and reporting lines.",
-        "Built risk registers aligned to SAMA CSF risk requirements.",
-        "Drafted the policy framework and operational procedures for review.",
-        "Implemented incident management and business continuity workflows.",
-        "Compiled regulator-facing evidence and ran a pre-examination review."
+      "id": "cs-awareness",
+      "title": "Security Awareness for a Technology Startup",
+      "client": "Technology startup",
+      "industry": "Technology",
+      "country": "Saudi Arabia",
+      "frameworks": [],
+      "tags": [
+        "Security Awareness",
+        "Training"
       ],
-      implementation: [
-        "Delivered a structured cybersecurity governance program.",
-        "Activated board-level risk reporting and management oversight.",
-        "Implemented the policy and procedure framework end to end.",
-        "Prepared the evidence file for central-bank examination."
-      ],
-      technologies: ["GRC Tooling", "Risk Registers", "SharePoint", "SIEM", "Policy Management"],
-      outcomes: [
-        "Reduced SAMA CSF compliance gaps by 70%.",
-        "Gave leadership a defensible, exam-ready governance posture.",
-        "Left a sustainability model that keeps the program current between exams."
-      ],
-      metrics: [
-        { value: "70%", label: "Compliance gap reduction" },
-        { value: "SAMA CSF", label: "Alignment delivered" },
-        { value: "Exam-Ready", label: "Governance posture" }
-      ],
-      country: "Saudi Arabia",
-      solution: "Built the missing governance foundation — charter, risk registers, policy framework, and incident management — aligned end to end with SAMA CSF requirements.",
-      businessImpact: "SAMA compliance gaps dropped by 70%, leadership gained an exam-ready governance posture, and a sustainable model keeps the program current between examinations.",
-      lessons: [
-        "Governance is the foundation — controls fail without management structure.",
-        "Regulators reward a coherent narrative, not a pile of policies.",
-        "Board reporting turns compliance into a leadership program."
-      ],
-      timeline: [
-        { phase: "Weeks 1\u20133", desc: "SAMA CSF assessment and maturity baseline." },
-        { phase: "Weeks 4\u20137", desc: "Governance charter, risk registers, and policies." },
-        { phase: "Weeks 8\u201312", desc: "Controls, incident management, and reporting rollout." },
-        { phase: "Weeks 13\u201314", desc: "Evidence compilation and pre-examination review." }
-      ]
-    },
-    {
-      id: "cs-govt",
-      title: "ISO 27001 ISMS & NCA ECC Alignment for a Government Agency",
-      client: "Government Agency (Confidential)",
-      industry: "Government",
-      region: "Saudi Arabia",
-      country: "Saudi Arabia",
-      year: "2022",
-      duration: "20 weeks",
-      status: "Delivered",
-      frameworks: ["ISO 27001", "NCA ECC"],
-      tags: ["Government", "Critical Infrastructure", "ISMS"],
-      summary: "Unified three disconnected security programs into one certifiable ISO/IEC 27001 ISMS while mapping controls to NCA ECC obligations — one management system, one regulator story.",
-      challenge: "A government agency operated disconnected security programs with duplicated controls and no unified management system, leaving both ISO/IEC 27001 certification and NCA ECC reporting fragmented across teams.",
-      assessment: "Baselined the three existing programs against ISO/IEC 27001:2013 Annex A and NCA ECC, reconciled overlapping controls, and designed a single ISMS that satisfies both mandates without duplicating effort.",
-      approach: [
-        "Baselined all three programs against ISO/IEC 27001 and NCA ECC obligations.",
-        "Reconciled overlapping controls into a single control matrix.",
-        "Designed the ISMS scope and statement of applicability.",
-        "Built risk treatment and internal audit cycles into the operating rhythm.",
-        "Prepared certification and regulator-facing evidence in one pass."
-      ],
-      implementation: [
-        "Consolidated policies, procedures, and asset registers under one ISMS.",
-        "Implemented risk assessment and treatment workflows across agencies.",
-        "Deployed internal audit and management review cadences.",
-        "Compiled the evidence file for ISO certification and NCA ECC reporting."
-      ],
-      technologies: ["GRC Tooling", "ServiceNow", "Microsoft 365", "SIEM", "Identity Management"],
-      outcomes: [
-        "One unified, certifiable ISMS replacing three fragmented programs.",
-        "A single control mapping satisfies both ISO 27001 and NCA ECC.",
-        "Regulator-facing reporting became a continuous, audit-ready process."
-      ],
-      metrics: [
-        { value: "100%", label: "Control overlap resolved" },
-        { value: "1", label: "Unified ISMS" },
-        { value: "20 wks", label: "To certification-ready" }
-      ],
-      solution: "Consolidated three fragmented security programs into a single ISO/IEC 27001-aligned ISMS with one control matrix mapped to both Annex A and NCA ECC, plus embedded risk, audit, and review cycles.",
-      businessImpact: "Certification and regulatory reporting now run from one management system, eliminating duplicated controls and giving leadership a single, exam-ready evidence trail.",
-      lessons: [
-        "One control matrix beats three siloed programs every time.",
-        "Reconcile overlap before you design — duplication is pure waste.",
-        "Internal audit cadence is what keeps certification alive between cycles."
-      ],
-      timeline: [
-        { phase: "Weeks 1\u20134", desc: "Program baselining and control reconciliation." },
-        { phase: "Weeks 5\u201310", desc: "ISMS scope, SoA, and control matrix design." },
-        { phase: "Weeks 11\u201316", desc: "Policies, risk treatment, and audit cycles." },
-        { phase: "Weeks 17\u201320", desc: "Evidence compilation and certification readiness." }
-      ]
-    },
-    {
-      id: "cs-iso",
-      title: "ISO/IEC 27001:2022 ISMS Implementation for a Cloud Services Provider",
-      client: "Cloud Services Provider",
-      industry: "Cloud Infrastructure",
-      region: "Middle East",
-      country: "United Arab Emirates",
-      year: "2022",
-      duration: "24 weeks",
-      status: "Delivered",
-      frameworks: ["ISO 27001"],
-      tags: ["Cloud", "ISO 27001", "Managed Services"],
-      summary: "Built a certifiable ISO/IEC 27001:2022 ISMS for a cloud services provider, mapping the 2022 control set to a fast-moving delivery model and closing the certification gap.",
-      challenge: "A cloud services provider needed ISO/IEC 27001:2022 certification to qualify for government and enterprise contracts, but had no ISMS, no documented control set, and a delivery model that resisted heavyweight process.",
-      assessment: "Assessed the provider against the ISO/IEC 27001:2022 control set, prioritized by contract-facing risk, and designed an ISMS scaled to a lean cloud delivery organization.",
-      approach: [
-        "Mapped the ISO/IEC 27001:2022 controls to cloud delivery workflows.",
-        "Scoped the ISMS to certification-critical services.",
-        "Drafted lean policies that fit the delivery model.",
-        "Configured evidence automation aligned to Annex A controls.",
-        "Ran an internal audit to close the certification window clean."
-      ],
-      implementation: [
-        "Implemented the ISMS scope, policies, and statement of applicability.",
-        "Deployed access, change, and asset management controls.",
-        "Automated logging and evidence collection for certification.",
-        "Prepared the evidence library and internal audit report."
-      ],
-      outcomes: [
-        "Delivered a certifiable ISO/IEC 27001:2022 ISMS within the 24-week engagement window.",
-        "Closed the certification gap with evidence automation aligned to Annex A controls.",
-        "Enabled the provider to qualify for government and enterprise contract tenders."
-      ],
-      metrics: [
-        { value: "24", label: "Weeks to certification readiness" },
-        { value: "2022", label: "ISO/IEC 27001:2022" }
-      ],
-      lessons: [
-        "Lean, workflow-aligned ISMS design outperforms heavyweight process for cloud delivery teams.",
-        "Evidence automation sustains certification across continuous release cycles."
-      ],
-      timeline: [
-        { phase: "Weeks 1\u20136", desc: "ISO/IEC 27001:2022 scoping and control mapping." },
-        { phase: "Weeks 7\u201312", desc: "ISMS policies, SoA, and control implementation." },
-        { phase: "Weeks 13\u201318", desc: "Access, change, and asset management controls with evidence automation." },
-        { phase: "Weeks 19\u201324", desc: "Evidence library, internal audit, and certification close-out." }
-      ]
+      "summary": "Delivered a security awareness program for a growing technology organization.",
+      "solution": "Delivered security awareness training as part of enterprise advisory work."
     }
   ]
 };
 
 // Escape user-facing strings before they enter rendered HTML.
 function esc(s) {
-  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 // =============================================================================
@@ -1673,10 +1350,6 @@ function applyCredentialData() {
   }
 }
 
-// Keep the hero "10+ / 13 / 6 / 9+" metrics aligned with the actual
-// certification data instead of hardcoding counts that can drift. Frameworks
-// and engagement counts are not derivable from the certification catalog, so
-// they keep the approved figures while the certification count stays dynamic.
 // Hide the credentials section's inner blocks and show a compact placeholder
 // card instead, so the section never renders as empty space.
 function showCredFallback() {

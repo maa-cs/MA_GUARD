@@ -16,7 +16,19 @@ window.MAA_I18N.en = {
 
   ui: {
     executive: {
-      credentialIso: "PECB ISO/IEC 27001 Audit & Implementation",
+      metricDefense: "GIAC credentials",
+      status: "Based in Saudi Arabia · Available for international opportunities",
+      hisnLink: "Discuss an innovation partnership",
+      hisnStatus: "In development",
+      hisn: "HISN CS is my cybersecurity project in development. It sits alongside my advisory and training work as a separate innovation initiative.",
+      trainingTitle: "EC-Council Course Authorship",
+      credentialIsoFocus: "Information security management system audit and implementation",
+      credentialIntrusionFocus: "Network monitoring and intrusion analysis",
+      credentialIncidentFocus: "Incident handling and response",
+      credentialIso: "PECB ISO/IEC 27001 Lead Auditor & Lead Implementer",
+      opportunities: "Open to international cybersecurity leadership opportunities, advisory engagements, and professional partnerships.",
+      experienceSummary: "In banking, I supervised security operations, managed incident response, and prepared executive and regulatory reporting. I bring that operational experience to strategic advisory, assurance, and professional training.",
+      intro: "I lead payment-security compliance and audit programs and advise enterprise teams on security architecture, regulatory readiness, and risk.",
       credentialIntrusion: "GIAC Certified Intrusion Analyst (GCIA)",
       credentialIncident: "GIAC Certified Incident Handler (GCIH)",
       credentialFocus: "Featured credentials",
@@ -37,7 +49,6 @@ window.MAA_I18N.en = {
       careerLink: "View professional experience",
       consulting: "Explore Advisory Services",
       recruitment: "Recruitment Inquiries",
-      status: "Based in Saudi Arabia · International advisory and leadership opportunities",
       referencepecb: "PECB ISO/IEC 27001",
       referencenice: "NICE Cybersecurity Workforce Framework",
       referencenist: "NIST Cybersecurity Framework 2.0",
@@ -60,8 +71,6 @@ window.MAA_I18N.en = {
       strategyDesc: "Security strategy, governance models, transformation roadmaps and stakeholder engagement.",
       strategy: "Cybersecurity Strategy & Leadership",
       capabilities: "Professional Capabilities",
-      experienceSummary: "My experience spans cybersecurity governance, risk and compliance, security operations, incident response, intrusion analysis, audit and assurance, and professional capability development — combining technical depth with strategic business insight to support organizations across industries and international markets.",
-      intro: "I help organizations strengthen their cybersecurity posture, manage complex risks, navigate regulatory requirements, and build resilient security capabilities.",
       statement: "Bridging cybersecurity strategy, technical defense, and business resilience.",
       kicker: "CYBERSECURITY · STRATEGY · RISK · RESILIENCE",
       pecbVerify: "PECB verification",
@@ -75,8 +84,6 @@ window.MAA_I18N.en = {
       training: "Course Development",
       instructor: "EC-Council Certified Instructor",
       innovation: "Innovation",
-      hisn: "HISN CS is a cybersecurity project I’m developing.",
-      opportunities: "Open to international Head of GRC and Cybersecurity Director opportunities, with a long-term goal of a CISO role.",
       appearance: "Dark mode",
       sectionNav: "Main navigation",
     },
@@ -105,9 +112,9 @@ window.MAA_I18N.en = {
     regulatory: "Regulatory Governance",
     capabilities: "Executive Capabilities",
     documentTitle: "Mohamed Ashraf Abdelaziz | Senior Cybersecurity Consultant & Strategic Advisor",
-    metaDescription: "Senior cybersecurity consultant and strategic advisor focused on cybersecurity strategy, technical defense, governance, risk, and business resilience.",
+    metaDescription: "Senior cybersecurity consultant and strategic advisor with banking security leadership experience in PCI DSS, incident response, security architecture, GRC, and professional training.",
     ogTitle: "Mohamed Ashraf Abdelaziz | Senior Cybersecurity Consultant & Strategic Advisor",
-    ogDescription: "Senior cybersecurity consultant and strategic advisor focused on cybersecurity strategy, technical defense, governance, risk, and business resilience.",
+    ogDescription: "Senior cybersecurity consultant and strategic advisor with banking security leadership experience in PCI DSS, incident response, security architecture, GRC, and professional training.",
 
     nav: {
       experience: "Profile",
@@ -129,6 +136,7 @@ window.MAA_I18N.en = {
     menuClose: "Close menu",
 
     hero: {
+      metricsAria: "Experience, GIAC credentials, and frameworks at a glance",
       role: "Senior Cybersecurity Consultant & Strategic Advisor",
       ctaPrimary: "Explore My Profile",
       metricAdvisory: "Strategic Advisory",
@@ -140,7 +148,6 @@ window.MAA_I18N.en = {
       valueP1: "Helping financial institutions, SaaS companies, healthcare providers, government agencies, and enterprises strengthen cybersecurity, reduce cyber risk, and achieve compliance through practical consulting, technical security assessments, and executive advisory services.",
       ctaSecondary: "Download Résumé",
       ctaTertiary: "Discuss an Advisory Engagement",
-      metricsAria: "Years of experience, certifications, frameworks, and engagements at a glance",
       metricYears: "Years of Experience",
       metricCerts: "Professional Certifications",
       metricFrameworks: "Frameworks",
@@ -239,12 +246,12 @@ window.MAA_I18N.en = {
     ],
 
     projectsHdr: {
-      desc: "Explore the scope, responsibilities, and outcomes of cybersecurity and compliance engagements.",
+      desc: "Selected examples from my work in banking, enterprise advisory, and security training. Each case describes my contribution and includes outcomes where documented.",
       title: "Selected Engagements",
     },
 
     servicesHdr: {
-      desc: "Explore consulting engagements for assessing readiness, prioritizing remediation, and preparing for audits.",
+      desc: "Advisory for security leaders, risk teams, and technical owners who need clear priorities, practical controls, or stronger response readiness.",
       title: "Advisory Services",
     },
 
@@ -304,6 +311,8 @@ window.MAA_I18N.en = {
     },
 
     caseModal: {
+      documentedOutcome: "Documented Outcome",
+      contribution: "My Contribution",
       closeAria: "Close case study",
       view: "View Case Study",
       viewAria: "View case study: {title}",
@@ -546,6 +555,12 @@ window.MAA_I18N.en = {
       }
     },
     consulting: {
+      "strategy": {"title":"Security Strategy & Risk Advisory","desc":"Assess current capabilities, prioritize security investments, and build a roadmap that leadership can use to track progress."},
+      "assurance": {"title":"Regulatory & Audit Readiness","desc":"Map controls across PCI DSS, SAMA CSF, NCA ECC, ISO/IEC 27001, and SOC 2. Prepare evidence and a remediation plan for assessment."},
+      "resilience": {"title":"Incident Response Readiness","desc":"Review incident roles, escalation paths, and response procedures. Identify gaps in coordination and recovery planning."},
+      "operations": {"title":"Security Operations & Monitoring","desc":"Review monitoring coverage, triage workflows, and intrusion-analysis practices. Prioritize improvements for security operations teams."},
+      "architecture-review": {"title":"Security Architecture Review","desc":"Assess network boundaries, identity controls, and infrastructure designs. Document findings and prioritize remediation with technical teams."},
+      "training": {"title":"Security Awareness & Training","desc":"Develop role-specific security awareness and practitioner training around the risks and responsibilities your teams face."},
       title: "Consulting & Advisory",
       intro: "Executive security advisory that moves from assessment to measurable outcome.",
       gap: {
@@ -617,409 +632,97 @@ window.MAA_I18N.en = {
 
   caseStudies: [
     {
-      id: "cs-snb",
-      title: "PCI DSS v4.0.1 Alignment for Hybrid Banking",
-      client: "Saudi National Bank",
-      industry: "Banking",
-      region: "Saudi Arabia",
-      year: "2024",
-      duration: "18 weeks",
-      status: "Delivered",
-      frameworks: ["PCI DSS"],
-      tags: ["Banking", "Payment Security"],
-      summary: "Aligned a hybrid banking network with PCI DSS v4.0.1 baselines, shrinking the cardholder data environment and closing the program audit-ready with zero critical findings.",
-      challenge: "A hybrid banking estate spanning branches, online channels, and corporate networks operated a fragmented and poorly isolated cardholder data environment (CDE), driving audit-scope creep and repeated QSA findings.",
-      assessment: "Mapped cardholder data flows end to end, reviewed firewall rule sets and access lists, and validated the true CDE boundary across every transaction channel before designing remediation.",
-      approach: [
-        "Mapped cardholder data flows across channels to define the exact CDE boundary.",
-        "Designed network segmentation and firewall rule sets to isolate the CDE.",
-        "Implemented least-privilege access and MFA for all CDE administrators.",
-        "Built a continuous evidence folder mapped to every applicable PCI DSS requirement.",
-        "Ran a mock QSA assessment to prove readiness before the official window."
+      "id": "cs-snb",
+      "title": "PCI DSS Compliance and Audit Readiness",
+      "client": "Saudi National Bank",
+      "industry": "Banking",
+      "country": "Saudi Arabia",
+      "frameworks": [
+        "PCI DSS"
       ],
-      implementation: [
-        "Deployed segmentation and firewall policy changes across the core transaction channels.",
-        "Hardened CDE access with role-based control and multi-factor authentication.",
-        "Enabled centralized logging and SIEM correlation for cardholder data access.",
-        "Updated policies and operating procedures to reflect the new boundary."
+      "tags": [
+        "Payment Security"
       ],
-      technologies: ["Cisco ASA", "Palo Alto Firewalls", "Splunk SIEM", "Active Directory", "MFA / SSO"],
-      outcomes: [
-        "Reduced audit scope by containing the cardholder data environment.",
-        "Closed pre-audit with zero critical findings for the payment channels.",
-        "Left a repeatable evidence model that makes each future cycle faster."
-      ],
-      metrics: [
-        { value: "65%", label: "Gap reduction pre-audit" },
-        { value: "Zero", label: "Critical findings" },
-        { value: "18 wks", label: "To audit readiness" }
-      ],
-      lessons: [
-        "Segmentation outperforms policy: shrinking the boundary shrinks the risk.",
-        "Involve network operations early \u2014 remediation speed depends on their runway.",
-        "Continuous evidence beats a frantic pre-audit collection exercise."
-      ],
-      timeline: [
-        { phase: "Weeks 1\u20132", desc: "Regulatory boundary mapping and CDE discovery." },
-        { phase: "Weeks 3\u20136", desc: "Gap assessment, firewall audit, and remediation roadmap." },
-        { phase: "Weeks 7\u201314", desc: "Segmentation, access controls, and evidence build." },
-        { phase: "Weeks 15\u201318", desc: "Mock audit, remediation sign-off, and readiness." }
-      ]
+      "summary": "Led and supported payment-security compliance work for a major financial institution.",
+      "solution": "Supported PCI DSS compliance and audit activities to prepare for assessment.",
+      "businessImpact": "Supported audit readiness and certification processes."
     },
     {
-      id: "cs-diriyah",
-      title: "Enterprise Security Architecture Review \u2014 Giga-Project",
-      client: "Diriyah Giga-Project",
-      industry: "Giga-Project",
-      region: "Saudi Arabia",
-      year: "2024",
-      duration: "12 weeks",
-      status: "Delivered",
-      frameworks: ["NCA ECC"],
-      tags: ["Smart City", "IoT / OT", "Critical Infrastructure"],
-      summary: "Secured smart-city corporate and IoT network designs against NCA ECC controls, delivering a secure-by-design blueprint for critical infrastructure at national scale.",
-      challenge: "A giga-project with corporate, IoT, and OT networks operating under advanced threat exposure had no secure-connection baselines and an unclear mapping of NCA ECC obligations to the physical architecture.",
-      assessment: "Analyzed routing architectures, cloud boundaries, and vendor integrations against NCA ECC controls, and threat-modeled the highest-value attack paths across the smart-city estate.",
-      approach: [
-        "Threat-modeled corporate, IoT, and OT zones to identify the highest-value attack paths.",
-        "Mapped every NCA ECC control to the relevant architectural domain.",
-        "Designed zoning and secure-connection baselines between corporate, cloud, and IoT networks.",
-        "Produced a secure-by-design blueprint for infrastructure teams to build against."
+      "id": "cs-diriyah",
+      "title": "Cybersecurity Architecture Review",
+      "client": "Diriyah project",
+      "industry": "Large-scale development",
+      "country": "Saudi Arabia",
+      "frameworks": [],
+      "tags": [
+        "Government",
+        "Security Architecture"
       ],
-      implementation: [
-        "Established secure-connection baselines for corporate and IoT network segments.",
-        "Defined cloud boundary controls and vendor integration security requirements.",
-        "Aligned infrastructure designs with 100% of applicable NCA ECC rules.",
-        "Delivered architectural guardrails to procurement and engineering."
-      ],
-      technologies: ["Zero Trust Architecture", "Network Segmentation", "Cloud Boundaries (AWS / Azure)", "IoT / OT Zones", "SIEM / SOAR"],
-      outcomes: [
-        "A secure-by-design blueprint adopted as the build baseline.",
-        "Critical infrastructure protected against advanced threat profiles from day one.",
-        "A clear, defensible NCA ECC alignment story for regulators."
-      ],
-      metrics: [
-        { value: "100%", label: "Applicable NCA ECC rules addressed" },
-        { value: "4", label: "Architectural domains reviewed" },
-        { value: "Secure-by-Design", label: "Blueprint delivered" }
-      ],
-      lessons: [
-        "For giga-projects, architecture-first beats control-by-control remediation.",
-        "Map controls to design deliverables, not to finished systems.",
-        "Plan for scale and vendor diversity before the first connection is built."
-      ],
-      timeline: [
-        { phase: "Weeks 1\u20133", desc: "Architecture discovery and control applicability mapping." },
-        { phase: "Weeks 4\u20136", desc: "Threat modeling and NCA ECC gap analysis." },
-        { phase: "Weeks 7\u201310", desc: "Secure-by-design blueprint and zoning design." },
-        { phase: "Weeks 11\u201312", desc: "Baseline sign-off and engineering handover." }
-      ]
+      "summary": "Conducted a cybersecurity architecture review in a large-scale development environment.",
+      "solution": "Reviewed security architecture and assessed controls for the project.",
+      "businessImpact": "Delivered an enterprise-level cybersecurity architecture assessment."
     },
     {
-      id: "cs-nvits",
-      title: "SOC 2 Type II Readiness for a Cloud Infrastructure Provider",
-      client: "NVITS (USA)",
-      industry: "Cloud Infrastructure",
-      region: "North America",
-      year: "2023",
-      duration: "16 weeks",
-      status: "Delivered",
-      frameworks: ["SOC 2"],
-      tags: ["Cloud", "Managed Services"],
-      summary: "Built the policies, access controls, and evidence machinery a cloud infrastructure provider needed to open enterprise deals and pass a SOC 2 Type II examination.",
-      challenge: "A cloud infrastructure provider had no formal security policies or audit evidence and was losing enterprise deals that required a SOC 2 Type II report.",
-      assessment: "Ran a gap analysis against the Trust Services Criteria, scored readiness across the five trust areas, and sequenced a remediation plan that prioritized revenue-critical controls.",
-      approach: [
-        "Scoped the Trust Services Criteria to the services enterprises actually consume.",
-        "Established change management and access review workflows.",
-        "Automated logging and evidence collection instead of manual capture.",
-        "Mapped every control to a durable, auditor-ready evidence folder.",
-        "Ran pre-audit reviews to close the examination window clean."
+      "id": "cs-sama",
+      "title": "SAMA CSF Implementation",
+      "client": "Insurance sector engagement",
+      "industry": "Insurance",
+      "country": "Saudi Arabia",
+      "frameworks": [
+        "SAMA CSF"
       ],
-      implementation: [
-        "Developed the information security policy set and operational procedures.",
-        "Implemented access controls, review cycles, and least privilege across the platform.",
-        "Configured automated logging and monitoring aligned to control evidence.",
-        "Compiled and socialized the audit evidence library with the audit firm."
+      "tags": [
+        "Regulatory Readiness"
       ],
-      technologies: ["AWS", "Microsoft Azure", "Entra ID", "SIEM", "ITSM / CMDB", "GRC Tooling"],
-      outcomes: [
-        "Opened enterprise sales conversations previously blocked by compliance gaps.",
-        "Verified readiness for the Type II observation period.",
-        "Left an automated evidence engine that sustains future cycles."
-      ],
-      metrics: [
-        { value: "75%", label: "Gap reduction vs. baseline" },
-        { value: "100%", label: "Evidence mapped to controls" },
-        { value: "16 wks", label: "Baseline to audit-ready" }
-      ],
-      lessons: [
-        "Automation is the multiplier \u2014 manual evidence does not scale.",
-        "Start evidence collection on day one, not the month before the audit.",
-        "Scope to what your buyers ask for; do not over-engineer the boundary."
-      ],
-      timeline: [
-        { phase: "Weeks 1\u20134", desc: "TSC scoping, gap analysis, and readiness scoring." },
-        { phase: "Weeks 5\u20139", desc: "Policies, access controls, and logging configuration." },
-        { phase: "Weeks 10\u201313", desc: "Evidence automation and control mapping." },
-        { phase: "Weeks 14\u201316", desc: "Pre-audit and readiness verification." }
-      ]
+      "summary": "Supported implementation of the Saudi Central Bank cybersecurity framework in the insurance sector.",
+      "solution": "Contributed to gap assessment and implementation against SAMA CSF requirements."
     },
     {
-      id: "cs-parentapp",
-      title: "SOC 2 Compliance Lifecycle for a B2B SaaS",
-      client: "Parent.app",
-      industry: "B2B SaaS",
-      region: "North America",
-      year: "2023",
-      duration: "16 weeks",
-      status: "Delivered",
-      frameworks: ["SOC 2"],
-      tags: ["SaaS", "Cloud Security"],
-      summary: "Implemented SOC 2 controls for a fast-growing SaaS without slowing product delivery, unlocking enterprise onboarding and a clean compliance lifecycle.",
-      challenge: "A high-velocity B2B SaaS needed SOC 2 controls and evidence to win enterprise deals, but heavy process would have throttled product velocity and innovation.",
-      assessment: "Scoped the Trust Services Criteria to the product surface, prioritized controls by customer-facing risk, and designed the compliance program around engineering workflows.",
-      approach: [
-        "Scoped TSC to the actual product and customer data flows.",
-        "Embedded security checks into the existing CI/CD and delivery rhythm.",
-        "Drafted policies that read like engineering playbooks, not bureaucracy.",
-        "Configured access controls, monitoring, and vendor review workflows.",
-        "Prepared audit evidence as a continuous by-product of daily work."
+      "id": "cs-nbe",
+      "title": "Payment Security and Biometric MFA",
+      "client": "National Bank of Egypt",
+      "industry": "Banking",
+      "country": "Egypt",
+      "frameworks": [
+        "PCI DSS",
+        "CBE Cybersecurity Framework"
       ],
-      implementation: [
-        "Implemented RBAC, SSO, and least privilege across the platform.",
-        "Configured cloud access controls and security monitoring.",
-        "Built vendor and third-party review workflows.",
-        "Created incident response runbooks and prepared evidence for the audit."
+      "tags": [
+        "Identity Security"
       ],
-      technologies: ["AWS", "GitHub / CI-CD", "SSO / MFA", "RBAC", "Monitoring & Alerting", "GRC Tooling"],
-      outcomes: [
-        "Reached full compliance readiness without blocking the delivery roadmap.",
-        "Enabled secure onboarding of enterprise customers.",
-        "Established a compliance lifecycle that runs with product growth."
-      ],
-      metrics: [
-        { value: "100%", label: "Compliance readiness" },
-        { value: "4 mo", label: "Program delivery" },
-        { value: "Zero", label: "Product-velocity impact" }
-      ],
-      lessons: [
-        "Treat compliance as code \u2014 embed it where engineering already lives.",
-        "Partner with product teams; they are your strongest auditors.",
-        "Policies that teams actually read are the ones that get implemented."
-      ],
-      timeline: [
-        { phase: "Weeks 1\u20134", desc: "TSC scoping and control prioritization." },
-        { phase: "Weeks 5\u201310", desc: "Policy drafting, RBAC, and monitoring rollout." },
-        { phase: "Weeks 11\u201314", desc: "Evidence workflows and vendor reviews." },
-        { phase: "Weeks 15\u201316", desc: "Readiness check and audit preparation." }
-      ]
+      "summary": "Supervised banking security work spanning payment compliance, monitoring, and identity controls.",
+      "solution": "Led and supported PCI DSS compliance programs and helped implement biometric multi-factor authentication.",
+      "businessImpact": "Maintained PCI DSS compliance across audit cycles from 2018 to 2024 and strengthened identity security through MFA."
     },
     {
-      id: "cs-health",
-      title: "HIPAA-Aligned Cloud Security for a Healthcare SaaS",
-      client: "Healthcare Platform",
-      industry: "HealthTech",
-      region: "North America",
-      year: "2023",
-      duration: "10 weeks",
-      status: "Delivered",
-      frameworks: ["HIPAA"],
-      tags: ["HealthTech", "PHI Protection"],
-      summary: "Hardened a cloud healthcare application handling protected health information \u2014 closing critical API risks and securing the PHI boundary ahead of external review.",
-      challenge: "A cloud-based physiotherapy platform stored patient health records with exposed APIs, inconsistent cloud boundary configurations, and no documented HIPAA-aligned controls.",
-      assessment: "Mapped PHI data flows across the platform, reviewed cloud boundary configurations, and penetration-tested the API attack surface to surface where patient data could actually leak.",
-      approach: [
-        "Mapped protected health information flows across the full data lifecycle.",
-        "Reviewed and hardened cloud boundary and encryption configurations.",
-        "Closed the highest-risk API attack surface with a gateway and WAF.",
-        "Implemented role-based access controls for clinical and admin users.",
-        "Completed a security risk analysis and BAA review for readiness."
+      "id": "cs-controls",
+      "title": "Multi-framework Control Mapping",
+      "client": "Enterprise advisory work",
+      "industry": "Enterprise",
+      "frameworks": [
+        "PCI DSS",
+        "ISO/IEC 27001",
+        "SOC 2"
       ],
-      implementation: [
-        "Deployed API gateway and web application firewall protections.",
-        "Enabled encryption at rest and in transit across the data lifecycle.",
-        "Implemented RBAC and access review for PHI-capable roles.",
-        "Configured logging and alerting for PHI access events."
+      "tags": [
+        "Control Mapping"
       ],
-      technologies: ["AWS", "API Gateway", "WAF", "Encryption (AES / TLS)", "RBAC", "SIEM"],
-      outcomes: [
-        "Closed critical API risks that exposed patient data.",
-        "Secured the PHI boundary with verifiable, auditable controls.",
-        "Prepared the platform for HIPAA-aligned external review and BAA flow-downs."
-      ],
-      metrics: [
-        { value: "Critical", label: "API risks closed" },
-        { value: "PHI", label: "Boundary secured" },
-        { value: "10 wks", label: "To remediation" }
-      ],
-      lessons: [
-        "The API attack surface is where health data leaks most often.",
-        "Encrypt everywhere \u2014 the boundary is a posture, not a perimeter.",
-        "BAA reviews catch obligations your platform did not plan for."
-      ],
-      timeline: [
-        { phase: "Weeks 1\u20133", desc: "PHI flow mapping and cloud boundary review." },
-        { phase: "Weeks 4\u20136", desc: "API hardening and encryption rollout." },
-        { phase: "Weeks 7\u20139", desc: "RBAC, monitoring, and policy updates." },
-        { phase: "Week 10", desc: "Risk analysis, BAA review, and sign-off." }
-      ]
+      "summary": "Mapped common control requirements across PCI DSS, ISO/IEC 27001, and SOC 2.",
+      "solution": "Developed multi-framework control mapping and conducted gap assessments."
     },
     {
-      id: "cs-sama",
-      title: "SAMA CSF Implementation for a Regional Insurance Leader",
-      client: "Regional Insurance Leader",
-      industry: "Insurance",
-      region: "Saudi Arabia",
-      year: "2023",
-      duration: "14 weeks",
-      status: "Delivered",
-      frameworks: ["SAMA CSF"],
-      tags: ["Insurance", "Regulated", "Governance"],
-      summary: "Designed and implemented a SAMA CSF-aligned governance program for a regional insurer, establishing risk management and closing central-bank compliance gaps by 70%.",
-      challenge: "A regional insurance provider had no cybersecurity governance structure, no risk registers, and no evidence trail for SAMA CSF \u2014 leaving central-bank examinations a high-risk event.",
-      assessment: "Assessed the control environment against SAMA CSF, baselined maturity across governance domains, and sequenced a program that built the missing management foundations first.",
-      approach: [
-        "Established the cybersecurity governance charter and reporting lines.",
-        "Built risk registers aligned to SAMA CSF risk requirements.",
-        "Drafted the policy framework and operational procedures for review.",
-        "Implemented incident management and business continuity workflows.",
-        "Compiled regulator-facing evidence and ran a pre-examination review."
+      "id": "cs-awareness",
+      "title": "Security Awareness for a Technology Startup",
+      "client": "Technology startup",
+      "industry": "Technology",
+      "country": "Saudi Arabia",
+      "frameworks": [],
+      "tags": [
+        "Security Awareness",
+        "Training"
       ],
-      implementation: [
-        "Delivered a structured cybersecurity governance program.",
-        "Activated board-level risk reporting and management oversight.",
-        "Implemented the policy and procedure framework end to end.",
-        "Prepared the evidence file for central-bank examination."
-      ],
-      technologies: ["GRC Tooling", "Risk Registers", "SharePoint", "SIEM", "Policy Management"],
-      outcomes: [
-        "Reduced SAMA CSF compliance gaps by 70%.",
-        "Gave leadership a defensible, exam-ready governance posture.",
-        "Left a sustainability model that keeps the program current between exams."
-      ],
-      metrics: [
-        { value: "70%", label: "Compliance gap reduction" },
-        { value: "SAMA CSF", label: "Alignment delivered" },
-        { value: "Exam-Ready", label: "Governance posture" }
-      ],
-      lessons: [
-        "Governance is the foundation \u2014 controls fail without management structure.",
-        "Regulators reward a coherent narrative, not a pile of policies.",
-        "Board reporting turns compliance into a leadership program."
-      ],
-      timeline: [
-        { phase: "Weeks 1\u20133", desc: "SAMA CSF assessment and maturity baseline." },
-        { phase: "Weeks 4\u20137", desc: "Governance charter, risk registers, and policies." },
-        { phase: "Weeks 8\u201312", desc: "Controls, incident management, and reporting rollout." },
-        { phase: "Weeks 13\u201314", desc: "Evidence compilation and pre-examination review." }
-      ]
-    },
-    {
-      id: "cs-govt",
-      title: "ISO 27001 ISMS & NCA ECC Alignment for a Government Agency",
-      client: "Government Agency (Confidential)",
-      industry: "Government",
-      region: "Saudi Arabia",
-      country: "Saudi Arabia",
-      year: "2022",
-      duration: "20 weeks",
-      status: "Delivered",
-      frameworks: ["ISO 27001", "NCA ECC"],
-      tags: ["Government", "Critical Infrastructure", "ISMS"],
-      summary: "Unified three disconnected security programs into one certifiable ISO/IEC 27001 ISMS while mapping controls to NCA ECC obligations \u2014 one management system, one regulator story.",
-      challenge: "A government agency operated disconnected security programs with duplicated controls and no unified management system, leaving both ISO/IEC 27001 certification and NCA ECC reporting fragmented across teams.",
-      assessment: "Baselined the three existing programs against ISO/IEC 27001:2013 Annex A and NCA ECC, reconciled overlapping controls, and designed a single ISMS that satisfies both mandates without duplicating effort.",
-      approach: [
-        "Baselined all three programs against ISO/IEC 27001 and NCA ECC obligations.",
-        "Reconciled overlapping controls into a single control matrix.",
-        "Designed the ISMS scope and statement of applicability.",
-        "Built risk treatment and internal audit cycles into the operating rhythm.",
-        "Prepared certification and regulator-facing evidence in one pass."
-      ],
-      implementation: [
-        "Consolidated policies, procedures, and asset registers under one ISMS.",
-        "Implemented risk assessment and treatment workflows across agencies.",
-        "Deployed internal audit and management review cadences.",
-        "Compiled the evidence file for ISO certification and NCA ECC reporting."
-      ],
-      technologies: ["GRC Tooling", "ServiceNow", "Microsoft 365", "SIEM", "Identity Management"],
-      outcomes: [
-        "One unified, certifiable ISMS replacing three fragmented programs.",
-        "A single control mapping satisfies both ISO 27001 and NCA ECC.",
-        "Regulator-facing reporting became a continuous, audit-ready process."
-      ],
-      metrics: [
-        { value: "100%", label: "Control overlap resolved" },
-        { value: "1", label: "Unified ISMS" },
-        { value: "20 wks", label: "To certification-ready" }
-      ],
-      solution: "Consolidated three fragmented security programs into a single ISO/IEC 27001-aligned ISMS with one control matrix mapped to both Annex A and NCA ECC, plus embedded risk, audit, and review cycles.",
-      businessImpact: "Certification and regulatory reporting now run from one management system, eliminating duplicated controls and giving leadership a single, exam-ready evidence trail.",
-      lessons: [
-        "One control matrix beats three siloed programs every time.",
-        "Reconcile overlap before you design \u2014 duplication is pure waste.",
-        "Internal audit cadence is what keeps certification alive between cycles."
-      ],
-      timeline: [
-        { phase: "Weeks 1\u20134", desc: "Program baselining and control reconciliation." },
-        { phase: "Weeks 5\u201310", desc: "ISMS scope, SoA, and control matrix design." },
-        { phase: "Weeks 11\u201316", desc: "Policies, risk treatment, and audit cycles." },
-        { phase: "Weeks 17\u201320", desc: "Evidence compilation and certification readiness." }
-      ]
-    },
-    {
-      id: "cs-iso",
-      title: "ISO/IEC 27001:2022 ISMS Implementation for a Cloud Services Provider",
-      client: "Cloud Services Provider",
-      industry: "Cloud Infrastructure",
-      region: "Middle East",
-      country: "United Arab Emirates",
-      year: "2022",
-      duration: "24 weeks",
-      status: "Delivered",
-      frameworks: ["ISO 27001"],
-      tags: ["Cloud", "ISO 27001", "Managed Services"],
-      summary: "Built a certifiable ISO/IEC 27001:2022 ISMS for a cloud services provider, mapping the 2022 control set to a fast-moving delivery model and closing the certification gap.",
-      challenge: "A cloud services provider needed ISO/IEC 27001:2022 certification to qualify for government and enterprise contracts, but had no ISMS, no documented control set, and a delivery model that resisted heavyweight process.",
-      assessment: "Assessed the provider against the ISO/IEC 27001:2022 control set, prioritized by contract-facing risk, and designed an ISMS scaled to a lean cloud delivery organization.",
-      approach: [
-        "Mapped the ISO/IEC 27001:2022 controls to cloud delivery workflows.",
-        "Scoped the ISMS to certification-critical services.",
-        "Drafted lean policies that fit the delivery model.",
-        "Configured evidence automation aligned to Annex A controls.",
-        "Ran an internal audit to close the certification window clean."
-      ],
-      implementation: [
-        "Implemented the ISMS scope, policies, and statement of applicability.",
-        "Deployed access, change, and asset management controls.",
-        "Automated logging and evidence collection for certification.",
-        "Prepared the evidence library and internal audit report."
-      ],
-      technologies: ["AWS", "Microsoft 365", "Entra ID", "SIEM", "GRC Tooling", "ITSM"],
-      outcomes: [
-        "Certification-ready ISO/IEC 27001:2022 ISMS delivered in 24 weeks.",
-        "Qualified the provider for government and enterprise contracts.",
-        "A lean control framework the delivery team actually follows."
-      ],
-      metrics: [
-        { value: "2022", label: "ISO control set implemented" },
-        { value: "24 wks", label: "Baseline to certification-ready" },
-        { value: "Cert", label: "ISMS certification-ready" }
-      ],
-      solution: "Delivered a certifiable ISO/IEC 27001:2022 ISMS scoped to certification-critical services, with lean policies and automated evidence so compliance matches the speed of cloud delivery.",
-      businessImpact: "The provider qualified for government and enterprise contracts it could not bid for before, with a control framework that scales alongside the platform.",
-      lessons: [
-        "Scope to the services your contracts care about.",
-        "Lean policies that teams follow beat comprehensive ones they ignore.",
-        "Automated evidence turns certification into a repeatable cycle."
-      ],
-      timeline: [
-        { phase: "Weeks 1\u20135", desc: "ISO/IEC 27001:2022 assessment and scoping." },
-        { phase: "Weeks 6\u201313", desc: "ISMS policies, SoA, and control implementation." },
-        { phase: "Weeks 14\u201320", desc: "Evidence automation and internal audit." },
-        { phase: "Weeks 21\u201324", desc: "Certification readiness and close-out." }
-      ]
+      "summary": "Delivered a security awareness program for a growing technology organization.",
+      "solution": "Delivered security awareness training as part of enterprise advisory work."
     }
   ],
   techStack: {
