@@ -4867,3 +4867,12 @@ body.light-theme { --logo-backing: transparent; }
 @media (max-width: 768px) {
   .site-brand-image { inline-size: clamp(7rem, 35vw, 9rem); }
 }
+
+.executive-summary + .executive-summary { margin-block-start: 0.7rem; }
+.executive-grid h4 { margin-block-end: 0.5rem; }
+.professional-references { max-inline-size: 58rem; }
+.professional-references ul { padding-inline-start: 1.25rem; }
+.professional-references a { color: var(--accent-cyan); text-decoration: underline; text-underline-offset: 0.2em; }
+.brand-signature { padding-block: clamp(2.5rem, 6vw, 4.5rem); background: var(--bg-slate-light); border-block: 1px solid var(--border-slate); }
+.brand-signature h2 { font-family: var(--editorial-serif); font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 500; margin-block-end: 0.5rem; }
+.brand-signature p:last-child { color: var(--text-muted); }
