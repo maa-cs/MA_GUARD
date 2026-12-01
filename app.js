@@ -100,7 +100,7 @@ function setupAppearance() {
     const dark = saved ? saved === "dark" : system.matches;
     document.body.classList.toggle("light-theme", !dark);
     toggle.setAttribute("aria-pressed", String(dark));
-    document.querySelector('meta[name="theme-color"]').content = dark ? "#101b18" : "#f5f2eb";
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#0B192C" : "#F7F8FA";
   };
   apply();
   toggle.addEventListener("click", () => {
@@ -119,18 +119,19 @@ function setupScrollSpy() {
   if (!links.length) return;
 
   const header = document.querySelector("header");
-  let current = "";
+  let current = null;
 
   function update() {
     const headerH = header ? header.offsetHeight : 72;
-    let active = links[0];
+    let active = null;
     for (const item of links) {
       if (item.section.getBoundingClientRect().top <= headerH + 52) active = item;
     }
-    if (active.section.id === current) return;
-    current = active.section.id;
+    const activeId = active?.section.id || "";
+    if (activeId === current) return;
+    current = activeId;
     for (const { link } of links) {
-      const selected = link === active.link;
+      const selected = link === active?.link;
       link.classList.toggle("active-tab", selected);
       if (selected) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -226,7 +227,7 @@ function renderCaseCard(c, i) {
   const metrics = (c.metrics || []).slice(0, 3);
   const tags = (c.tags || []).slice(0, 4);
   const logo = c.logo && c.logo.src
-    ? `<img class="case-logo-img" src="${esc(c.logo.src)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"/>`
+    ? `<span class="case-logo-mono" hidden>${esc(caseMono(c))}</span><img class="case-logo-img" src="${esc(c.logo.src)}" alt="" loading="lazy" decoding="async"/>`
     : `<span class="case-logo-mono">${esc(caseMono(c))}</span>`;
   return `
   <article class="case-card" data-case-id="${esc(c.id)}" data-frameworks="${esc(fwSlugs)}" data-industries="${esc(indSlug)}">
@@ -375,31 +376,41 @@ function closeCaseModal() {
 const CASE_PAGE_SIZE = 4;
 const caseState = { visible: CASE_PAGE_SIZE, filter: null, query: "" };
 
-function caseSearchText(c) {
-  return slugify([
-    (c.frameworks || []).join(" "),
-    (c.tags || []).join(" "),
-    c.industry || "",
-    c.country || c.region || "",
-    c.title || "",
-    c.summary || "",
-    c.client || ""
-  ].join(" "));
+function normalizeCaseText(text) {
+  return String(text ?? "").normalize("NFKD").toLowerCase()
+    .replace(/[\p{M}ـ]/gu, "")
+    .replace(/ى/g, "ي")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+function caseSearchText(c, localized = false) {
+  const values = [...(c.frameworks || []), ...(c.tags || [])];
+  for (const field of ["industry", "country", "title", "summary", "client"]) {
+    const original = c[field] || (field === "country" ? c.region : "");
+    values.push(original);
+    if (localized) values.push(pickOr(`caseStudies:${c.id}:${field}`, original));
+  }
+  return normalizeCaseText(values.join(" "));
 }
 
 function caseMatchesFilter(c, filterId) {
-  const f = (authorityData.caseFilters || []).find((x) => x.id === filterId);
-  if (!f) return true;
-  const hay = caseSearchText(c);
-  return f.match.some((tok) => hay.indexOf(slugify(tok)) !== -1);
+  const filter = (authorityData.caseFilters || []).find(item => item.id === filterId);
+  if (!filter) return true;
+  const haystack = " " + caseSearchText(c) + " ";
+  return filter.match.some(term => haystack.includes(" " + normalizeCaseText(term) + " "));
 }
 
 function getFilteredCases() {
   let list = authorityData.caseStudies.slice();
-  if (caseState.filter) list = list.filter((c) => caseMatchesFilter(c, caseState.filter));
-  if (caseState.query.trim()) {
-    const q = slugify(caseState.query.trim());
-    list = list.filter((c) => caseSearchText(c).indexOf(q) !== -1);
+  if (caseState.filter) list = list.filter(c => caseMatchesFilter(c, caseState.filter));
+  const query = normalizeCaseText(caseState.query);
+  if (query) {
+    const terms = query.split(" ");
+    list = list.filter(c => {
+      const haystack = caseSearchText(c, true);
+      return terms.every(term => haystack.includes(term));
+    });
   }
   return list;
 }
@@ -512,22 +523,19 @@ function setupCaseStudies() {
       caseState.filter = caseState.filter === btn.dataset.filter ? null : btn.dataset.filter;
       caseState.visible = CASE_PAGE_SIZE;
       renderCaseFilters();
+      Array.from(filters.querySelectorAll(".case-filter")).find(item => item.dataset.filter === btn.dataset.filter)?.focus();
       renderCaseGrid();
       updateCaseUI();
       updateClearBtn();
     });
   }
   if (search) {
-    let debounce;
     search.addEventListener("input", () => {
-      clearTimeout(debounce);
-      debounce = setTimeout(() => {
-        caseState.query = search.value;
-        caseState.visible = CASE_PAGE_SIZE;
-        renderCaseGrid();
-        updateCaseUI();
-        updateClearBtn();
-      }, 180);
+      caseState.query = search.value;
+      caseState.visible = CASE_PAGE_SIZE;
+      renderCaseGrid();
+      updateCaseUI();
+      updateClearBtn();
     });
   }
   if (loadBtn) loadBtn.addEventListener("click", loadMoreCases);
@@ -536,7 +544,10 @@ function setupCaseStudies() {
       caseState.filter = null;
       caseState.query = "";
       caseState.visible = CASE_PAGE_SIZE;
-      if (search) search.value = "";
+      if (search) {
+        search.value = "";
+        search.focus();
+      }
       renderCaseFilters();
       renderCaseGrid();
       updateCaseUI();
@@ -710,6 +721,13 @@ function setupFormValidation() {
   const submitBtn = document.getElementById("frm-submit-btn");
   const formError = document.getElementById("contact-form-error");
   if (!contactForm) return;
+  const draftPanel = document.getElementById("contact-draft");
+  const draftText = document.getElementById("contact-draft-text");
+  const draftStatus = document.getElementById("contact-draft-status");
+  const openDraft = document.getElementById("contact-open-draft");
+  const successTitle = document.getElementById("contact-draft-title");
+  const successDescription = successPanel.querySelector(".success-desc");
+  let sent = false;
 
   // Keep the "no email app" fallback link pointed at the configured inbox so
   // the address is defined in exactly one place.
@@ -794,7 +812,8 @@ function setupFormValidation() {
     if (successPanel) successPanel.hidden = true;
     if (formError) formError.hidden = true;
     contactForm.hidden = false;
-    contactForm.reset();
+    if (sent) contactForm.reset();
+    sent = false;
     resetValidation();
   }
 
@@ -847,13 +866,22 @@ function setupFormValidation() {
       "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(body);
 
-    const showSuccess = () => {
+    const showResult = (delivered) => {
+      sent = delivered;
+      draftPanel.hidden = delivered;
+      draftStatus.textContent = "";
+      for (const [el, draftKey, sentKey] of [[successTitle, "successTitle", "sentTitle"], [successDescription, "successDesc", "sentDesc"], [successAgainBtn, "successAgain", "sendAnother"]]) {
+        const key = "ui.form." + (delivered ? sentKey : draftKey);
+        el.dataset.i18n = key;
+        el.textContent = fieldMessage(key);
+      }
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.classList.remove("is-sending");
       }
       contactForm.hidden = true;
-      if (successPanel) successPanel.hidden = false;
+      successPanel.hidden = false;
+      successPanel.focus();
     };
 
     // Server-side lead capture when a backend endpoint is configured. When the
@@ -867,7 +895,7 @@ function setupFormValidation() {
       })
         .then((res) => {
           if (!res.ok) throw new Error("HTTP " + res.status);
-          showSuccess();
+          showResult(true);
         })
         .catch(() => {
           if (submitBtn) {
@@ -879,20 +907,20 @@ function setupFormValidation() {
       return;
     }
 
-    // Mailto fallback: a synthetic anchor click is the most reliable way to
-    // open the visitor's mail client across desktop and mobile browsers.
-    try {
-      const a = document.createElement("a");
-      a.href = mailtoUrl;
-      a.style.display = "none";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    } catch (err) {
-      window.location.href = mailtoUrl;
-    }
+    openDraft.href = mailtoUrl;
+    draftText.value = "To: " + CONTACT_EMAIL + "\n" + subject + "\n\n" + body;
+    showResult(false);
+  });
 
-    showSuccess();
+  document.getElementById("contact-copy-draft").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(draftText.value);
+      draftStatus.textContent = fieldMessage("ui.form.draftCopied");
+    } catch {
+      draftText.focus();
+      draftText.select();
+      draftStatus.textContent = fieldMessage("ui.form.selectDraft");
+    }
   });
 
   if (successAgainBtn) {
@@ -2087,30 +2115,25 @@ function localizeGallery() {
 
 // ---------- Global image fallbacks (no broken-image icons) ----------
 function setupImageFallbacks() {
-  const FALLBACK =
-    "data:image/svg+xml;charset=utf-8," +
-    encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1273" viewBox="0 0 900 1273">' +
-        '<rect width="900" height="1273" fill="#0B1220"/>' +
-        '<rect x="40" y="40" width="820" height="1193" rx="30" fill="none" stroke="#22D3EE" stroke-opacity="0.5" stroke-width="3"/>' +
-        '<circle cx="450" cy="430" r="74" fill="none" stroke="#22D3EE" stroke-opacity="0.4" stroke-width="3"/>' +
-        '<text x="450" y="650" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="120" font-weight="800" fill="#22D3EE">MAA</text>' +
-        '<text x="450" y="750" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" letter-spacing="6" fill="#94A3B8">CERTIFICATE</text>' +
-      "</svg>"
-    );
-  document.addEventListener(
-    "error",
-    (e) => {
-      const img = e.target;
-      if (!img || img.tagName !== "IMG") return;
-      if (img.dataset.fallbackDone) return;
-      img.dataset.fallbackDone = "1";
-      img.onerror = null;
+  function recover(img) {
+    if (!(img instanceof HTMLImageElement)) return;
+    if (img.matches(".hv2-portrait-img") && !img.dataset.triedFallback) {
+      img.dataset.triedFallback = "true";
+      img.closest("picture")?.querySelectorAll("source").forEach(source => source.remove());
       img.removeAttribute("srcset");
-      img.src = FALLBACK;
-    },
-    true
-  );
+      img.src = "img/about/ma-photo-672.jpg";
+      return;
+    }
+    if (img.matches(".case-logo-img, .hv2-portrait-img")) {
+      img.hidden = true;
+      if (img.matches(".case-logo-img")) img.previousElementSibling.hidden = false;
+    }
+  }
+
+  document.addEventListener("error", event => recover(event.target), true);
+  document.querySelectorAll(".hv2-portrait-img, .case-logo-img").forEach(img => {
+    if (img.complete && !img.naturalWidth) recover(img);
+  });
 }
 
 // ---------- Resume download guard ----------

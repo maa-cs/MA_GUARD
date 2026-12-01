@@ -4609,21 +4609,21 @@ html[dir="rtl"] body {
 
 /* Executive portfolio palette and layout */
 :root {
-  --bg-obsidian: #101b18;
-  --bg-slate: #15231e;
-  --bg-slate-light: #1e3029;
-  --card-bg: #192922;
-  --text-white: #f4f1e9;
-  --text-muted: #bac8bf;
-  --text-dark: #a6b6ad;
-  --accent-cyan: #9bd8bd;
-  --primary-blue: #9bd8bd;
-  --primary-blue-hover: #bde8d3;
-  --border-slate: #374c41;
-  --border-glow: #6da68c;
-  --editorial-button: #a4ddc4;
-  --editorial-button-hover: #bde8d3;
-  --editorial-on-button: #14241d;
+  --bg-obsidian: #0B192C;
+  --bg-slate: #11223A;
+  --bg-slate-light: #162A45;
+  --card-bg: #142640;
+  --text-white: #F7F8FA;
+  --text-muted: #CDD5E1;
+  --text-dark: #BCC8D8;
+  --accent-cyan: #B69A60;
+  --primary-blue: #B69A60;
+  --primary-blue-hover: #DDC997;
+  --border-slate: #41536C;
+  --border-glow: #B69A60;
+  --editorial-button: #B69A60;
+  --editorial-button-hover: #DDC997;
+  --editorial-on-button: #0B192C;
   --editorial-serif: Georgia, "Times New Roman", serif;
   --gradient-primary: var(--editorial-button);
   --gradient-accent: var(--accent-cyan);
@@ -4631,21 +4631,21 @@ html[dir="rtl"] body {
 }
 
 .light-theme {
-  --bg-obsidian: #f5f2eb;
-  --bg-slate: #fffdf8;
-  --bg-slate-light: #ece8de;
-  --card-bg: #fffdf8;
-  --text-white: #1d2a24;
-  --text-muted: #46564d;
-  --text-dark: #4f6056;
-  --accent-cyan: #285b49;
-  --primary-blue: #285b49;
-  --primary-blue-hover: #174333;
-  --border-slate: #cfcfc2;
-  --border-glow: #718d7d;
-  --editorial-button: #204c3e;
-  --editorial-button-hover: #15392e;
-  --editorial-on-button: #fffdf8;
+  --bg-obsidian: #F7F8FA;
+  --bg-slate: #FFFFFF;
+  --bg-slate-light: #E9EDF3;
+  --card-bg: #FFFFFF;
+  --text-white: #0B192C;
+  --text-muted: #40536B;
+  --text-dark: #42556D;
+  --accent-cyan: #0B192C;
+  --primary-blue: #0B192C;
+  --primary-blue-hover: #142D4D;
+  --border-slate: #CAD2DE;
+  --border-glow: #B69A60;
+  --editorial-button: #0B192C;
+  --editorial-button-hover: #142D4D;
+  --editorial-on-button: #FFFFFF;
 }
 
 body {
@@ -4857,7 +4857,7 @@ html[dir="rtl"] .executive-copy h1 {
 .site-brand-image {
   display: block;
   inline-size: clamp(7rem, 35vw, 10.4rem);
-  background: var(--logo-backing, #f5f2eb);
+  background: var(--logo-backing, #F7F8FA);
   block-size: auto;
   border-radius: 0.35rem;
 }
@@ -4876,3 +4876,14 @@ body.light-theme { --logo-backing: transparent; }
 .brand-signature { padding-block: clamp(2.5rem, 6vw, 4.5rem); background: var(--bg-slate-light); border-block: 1px solid var(--border-slate); }
 .brand-signature h2 { font-family: var(--editorial-serif); font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 500; margin-block-end: 0.5rem; }
 .brand-signature p:last-child { color: var(--text-muted); }
+
+.credential-focus { margin-block: 1.1rem 1.5rem; }
+.credential-focus ul { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; padding: 0; margin-block: .6rem 0; }
+.credential-focus li { padding: .45rem .7rem; border: 1px solid #B69A60; border-radius: var(--radius-sm); }
+.executive-kicker { border-inline-start: 2px solid #B69A60; padding-inline-start: .65rem; }
+.brand-signature { border-block-start: 2px solid #B69A60; }
+.contact-draft { display: grid; gap: .6rem; margin-block: 1rem; text-align: start; }
+.contact-draft textarea { inline-size: 100%; resize: vertical; padding: .75rem; color: var(--text-white); background: var(--bg-obsidian); border: 1px solid var(--border-glow); border-radius: var(--radius-sm); font: inherit; }
+.contact-draft-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.contact-draft [role="status"]:empty { display: none; }
+.contact-draft[hidden], .case-logo [hidden], .executive-portrait img[hidden] { display: none; }
