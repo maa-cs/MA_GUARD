@@ -15,42 +15,104 @@ window.MAA_I18N.en = {
   },
 
   ui: {
-    documentTitle: "Mohamed Ashraf Abdelaziz | Cybersecurity & GRC Consultant in Saudi Arabia & the GCC",
-    metaDescription: "Cybersecurity & GRC consultant in Saudi Arabia and the GCC. PCI DSS, ISO/IEC 27001, SOC 2, NIST CSF, and NCA ECC advisory for banks and enterprises.",
-    ogTitle: "Mohamed Ashraf Abdelaziz | Cybersecurity & GRC Consultant in Saudi Arabia & the GCC",
-    ogDescription: "Cybersecurity & GRC consultant in Saudi Arabia and the GCC. PCI DSS, ISO/IEC 27001, SOC 2, NIST CSF, and NCA ECC advisory for banks and enterprises.",
+    executive: {
+      pecbVerify: "PECB verification",
+      giacVerify: "GIAC verification",
+      kicker: "Banking cybersecurity · Governance & risk",
+      statement: "Cybersecurity governance for banks and regulated enterprises.",
+      intro: "I help security, risk, and business teams translate regulatory requirements into practical controls, evidence, and remediation priorities. My experience spans banking security operations and cybersecurity advisory in Saudi Arabia.",
+      recruitment: "Executive Recruitment",
+      consulting: "Enterprise Consulting",
+      cv: "Download CV",
+      focus: "Frameworks & standards",
+      career: "Professional Experience",
+      latest: "Cybersecurity & GRC Consultant",
+      latestOrg: "Versatile Solutions",
+      latestPeriod: "Since 2021",
+      latestScope: "Cybersecurity and GRC advisory for banks and regulated enterprises in the GCC.",
+      bank: "Supervisor, Network & Security Operations",
+      bankOrg: "National Bank of Egypt",
+      bankPeriod: "2017–2021",
+      bankScope: "Supervised network and security operations and supported PCI DSS controls and audit readiness.",
+      aviation: "Communication Infrastructure Management",
+      aviationOrg: "Ministry of Civil Aviation",
+      aviationPeriod: "2014–2016",
+      aviationScope: "Managed communications links and supported continuity for critical aviation systems.",
+      training: "Course Development",
+      instructor: "EC-Council Certified Instructor",
+      innovation: "Innovation",
+      hisn: "HISN CS is a cybersecurity project I’m developing.",
+      opportunities: "Open to international Head of GRC and Cybersecurity Director opportunities, with a long-term goal of a CISO role.",
+      appearance: "Dark mode",
+      sectionNav: "Main navigation",
+    },
+    trainingEcDesc: "I authored the training materials for both courses under publishing and distribution agreements with EC-Council.",
+    trainingCourseDesc: "Practical methods for scoring risks, prioritizing treatment, and informing decisions.",
+    trainingNistCourseDesc: "Applying the NIST Cybersecurity Framework 2.0 to strengthen organizational cybersecurity.",
+    trainingNexusDesc: "I developed training materials for these three courses in collaboration with Canada-based NEXUS Integrated Solutions.",
+    training: "Training & Industry Contributions",
+    samaDesc: "Supported a regulated insurer in establishing cybersecurity governance and risk management practices aligned with SAMA CSF.",
+    sama: "SAMA CSF Readiness in Financial Services",
+    bankingDesc: "Supported payment security controls, evidence collection and audit readiness in a regulated banking environment.",
+    banking: "PCI DSS Compliance in Banking",
+    advisory: "Ask About Advisory Services",
+    recruitment: "Email About Leadership Roles",
+    transformationDesc: "Translate maturity assessments into phased roadmaps and ongoing monitoring.",
+    transformation: "Strategic Transformation",
+    enablementDesc: "Bring business and technical teams together around compliance priorities and build capability through training.",
+    enablement: "Stakeholder Enablement",
+    auditDesc: "Coordinate assessments, organize evidence and track remediation.",
+    audit: "Audit & Assurance",
+    riskDesc: "Assess cyber risks, define treatment priorities and communicate exposure to stakeholders.",
+    risk: "Risk Management",
+    governanceDesc: "Develop security policies, governance models and information security management systems.",
+    governance: "Cybersecurity Governance",
+    regulatoryDesc: "Map requirements and assess readiness for SAMA CSF, NCA ECC and PCI DSS.",
+    regulatory: "Regulatory Governance",
+    capabilities: "Executive Capabilities",
+    documentTitle: "Mohamed Ashraf Abdelaziz | Banking Cybersecurity & GRC Consultant",
+    metaDescription: "Cybersecurity and GRC consultant in Saudi Arabia with banking security experience. SAMA CSF, PCI DSS, ISO/IEC 27001, SOC 2, and enterprise advisory.",
+    ogTitle: "Mohamed Ashraf Abdelaziz | Banking Cybersecurity & GRC Consultant",
+    ogDescription: "Cybersecurity and GRC consultant in Saudi Arabia with banking security experience. SAMA CSF, PCI DSS, ISO/IEC 27001, SOC 2, and enterprise advisory.",
 
     nav: {
+      experience: "Profile",
+      services: "Advisory",
+      training: "Training",
+      engagements: "Engagements",
+      hire: "Leadership Inquiries",
       skip: "Skip to content",
       home: "Home",
-      services: "Services",
       credentials: "Credentials",
       highlights: "Highlights",
       contact: "Contact",
       hire: "Schedule a Strategic Briefing"
     },
 
-    themeBtnTitle: "Toggle Theme (Dark / Light / System)",
     backToTopBtn: "Back to top",
 
     menuOpen: "Open menu",
     menuClose: "Close menu",
 
     hero: {
+      ctaPrimary: "Explore My Profile",
+      metricAdvisory: "Strategic Advisory",
+      metricCredentials: "Credentials",
+      metricSectorLabel: "Sector Expertise",
+      metricSector: "Banking",
       name: "Mohamed Ashraf Abdelaziz",
       role: "Cybersecurity & Governance, Risk & Compliance Consultant",
       valueEyebrow: "Secure, Compliant, and Resilient Organizations",
       valueP1: "Helping financial institutions, SaaS companies, healthcare providers, government agencies, and enterprises strengthen cybersecurity, reduce cyber risk, and achieve compliance through practical consulting, technical security assessments, and executive advisory services.",
-      ctaPrimary: "Schedule a Strategic Briefing",
-      ctaSecondary: "Download Resume",
-      ctaTertiary: "View Credentials",
+      ctaSecondary: "Download Résumé",
+      ctaTertiary: "Discuss an Advisory Engagement",
       metricsAria: "Years of experience, certifications, frameworks, and engagements at a glance",
       metricYears: "Years of Experience",
       metricCerts: "Professional Certifications",
       metricFrameworks: "Frameworks",
       metricEngagements: "Engagements",
-      statusTitle: "Available for advisory engagements",
-      scrollAria: "Scroll down to market coverage",
+      statusTitle: "Based in Saudi Arabia · Open to international opportunities",
+      scrollAria: "Scroll to the executive profile",
       scroll: "Scroll",
       profileHdr: "Executive Profile",
       profileAria: "Executive profile at a glance",
@@ -69,22 +131,24 @@ window.MAA_I18N.en = {
     },
 
     eyebrows: {
-      projects: "05 / ENGAGEMENTS",
-      services: "01 / ADVISORY",
-      credentials: "02 / CREDENTIALS",
-      highlights: "03 / HIGHLIGHTS",
-      contact: "04 / CONTACT",
-      why: "00 / PROFILE",
-      techStack: "06 / STACK",
+      career: "Experience",
+      projects: "Engagements",
+      services: "Advisory Services",
+      credentials: "Credentials",
+      highlights: "Highlights",
+      contact: "Contact",
+      why: "Profile",
+      techStack: "Technical Expertise",
       career: "07 / JOURNEY"
     },
 
     credentialsHdr: {
+      desc: "Professional certifications and selected achievements, including banking PCI DSS recognition and industry contributions.",
       title: "Professional Credentials",
-      desc: "Professional certifications and academic achievements supporting my advisory practice."
     },
 
     credentials: {
+      trainingLink: "View courses I developed",
       lbZoom: "Toggle zoom",
       lbClose: "Close",
       featuredHdr: "Flagship Certifications",
@@ -141,27 +205,28 @@ window.MAA_I18N.en = {
     ],
 
     projectsHdr: {
-      title: "Featured Case Studies",
-      desc: "Proven security and compliance outcomes delivered to financial leaders and critical infrastructure projects."
+      desc: "Explore the scope, responsibilities, and outcomes of cybersecurity and compliance engagements.",
+      title: "Selected Engagements",
     },
 
     servicesHdr: {
-      title: "Advisory Expertise & Services",
-      desc: "Helping organizations transform compliance requirements into secure, resilient, and audit-ready business operations."
+      desc: "Explore consulting engagements for assessing readiness, prioritizing remediation, and preparing for audits.",
+      title: "Advisory Services",
     },
 
     whyHdr: {
-      title: "Why Work With Me",
-      desc: "Six reasons enterprises engage my advisory for compliance, security, and board-level confidence."
+      desc: "My background combines banking security operations, Saudi regulatory readiness, and cross-functional advisory. I work with risk, audit, and technology teams on security governance and practical remediation.",
+      title: "Executive Profile",
     },
 
     techStackHdr: {
-      title: "Technology & Security Stack",
-      desc: "Platforms and tools used to design, secure, and automate enterprise compliance programs."
+      expand: "View technical toolkit",
+      desc: "Explore the tools and platforms I use for technical assessment, monitoring, and evidence collection.",
+      title: "Tools & Platforms",
     },
 
     careerHdr: {
-      title: "Career Timeline",
+      title: "Professional Experience",
       desc: "A chronology of security leadership and technical advisory across critical sectors."
     },
 
@@ -177,12 +242,13 @@ window.MAA_I18N.en = {
     },
 
     contactHdr: {
-      title: "Let's Build Your Compliance Roadmap",
-      desc: "Hiring an advisor, preparing for certification, or exploring a partnership \u2014 the fastest path to a decision is a direct conversation."
+      desc: "For leadership opportunities, reach me by email or LinkedIn. For consulting, use the advisory inquiry form.",
+      title: "Contact",
     },
 
     contactCta: {
-      hireMe: "Schedule a Strategic Briefing",
+      downloadResume: "Download Résumé",
+      hireMe: "Ask About Advisory Services",
       schedule: "Schedule Consultation",
       downloadResume: "Download Resume"
     },

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mashraf1990.github.io/MA_GUARD/sitemap.xml
+Sitemap: https://maa-cs.github.io/MA_GUARD/sitemap.xml

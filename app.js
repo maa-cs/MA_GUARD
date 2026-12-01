@@ -1,13 +1,13 @@
 /*
 =============================================================================
   MAA CYBERSECURITY & GRC ADVISORY - INTERACTIVE LOGIC
-  Supports: Themes (Dark/Light/System), Executive Portfolio SPA
+  Supports: Executive portfolio
 =============================================================================
 */
 
-// Global Theme & UI State
-let currentTheme = 'dark'; // 'dark' | 'light' | 'system'
+// Global UI State
 let activeCaseId = null;
+let caseModalTrigger = null;
 
 // ---------------------------------------------------------------------------
 // CONTACT EMAIL (mailto)
@@ -23,22 +23,14 @@ const CONTACT_EMAIL = "m.ashraf_1990@hotmail.com";
 // no API keys or secrets live in this repository.
 const CONTACT_FORM_ENDPOINT = "";
 
-// Feature flags. Featured Engagements, the Career Timeline, the Technology &
-// Security Stack, and the "Why Work With Me" section are hidden by default.
-// Enable any of them for previews with ?projects=true / ?career=true /
-// ?tech=true / ?differentiator=true or flip the defaults below to make a
-// section permanent again. All markup, JS, and i18n stay intact and ship.
+// Sections are available by default. Explicit false parameters support previews.
 window.SITE_FLAGS = (function () {
   const params = new URLSearchParams(window.location.search);
-  const showProjects = params.get("projects") === "true";
-  const showCareer = params.get("career") === "true";
-  const showTechStack = params.get("tech") === "true";
-  const showDifferentiator = params.get("differentiator") === "true";
+  const showProjects = params.get("projects") !== "false";
+  const showTechStack = params.get("tech") !== "false";
+  const showDifferentiator = params.get("differentiator") !== "false";
   if (!showProjects) {
     document.documentElement.classList.add("projects-disabled");
-  }
-  if (!showCareer) {
-    document.documentElement.classList.add("career-disabled");
   }
   if (!showTechStack) {
     document.documentElement.classList.add("tech-disabled");
@@ -46,7 +38,7 @@ window.SITE_FLAGS = (function () {
   if (!showDifferentiator) {
     document.documentElement.classList.add("differentiator-disabled");
   }
-  return { showProjects, showCareer, showTechStack, showDifferentiator };
+  return { showProjects, showTechStack, showDifferentiator };
 })();
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -54,13 +46,11 @@ document.addEventListener("DOMContentLoaded", () => {
     I18n.init();
     I18n.onChange(refreshAll);
   }
-  setupThemeSystem();
   setupLanguageToggle();
+  setupAppearance();
   setupImageFallbacks();
-  setupResumeLinks();
   setupWhatsAppLinks();
   setupAuthoritySections();
-  setupNavigation();
   setupScrollSpy();
   setupMobileNav();
   setupAdvisory();
@@ -93,7 +83,7 @@ function refreshAll() {
 
 // Re-rendered cards carry .reveal (opacity: 0) — ensure none get stuck hidden.
 function revealRendered() {
-  const containers = ["advisory-groups", "featured-cases-grid", "reasons-grid", "tech-stack-grid", "career-timeline-grid"];
+  const containers = ["advisory-groups", "featured-cases-grid", "reasons-grid", "tech-stack-grid"];
   containers.forEach((id) => {
     const el = document.getElementById(id);
     if (!el || !el.querySelectorAll) return;
@@ -101,134 +91,50 @@ function revealRendered() {
   });
 }
 
-// 1. Theme Selection System (Dark, Light, System)
-function setupThemeSystem() {
-  const themeBtn = document.getElementById("theme-toggle-btn");
-  const themeIconSvg = document.getElementById("theme-icon-svg");
-  
-  const icons = {
-    sun: `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`,
-    moon: `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`,
-    system: `<rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>`
+function setupAppearance() {
+  const toggle = document.getElementById("appearance-toggle");
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  let saved;
+  try { saved = localStorage.getItem("maa-executive-appearance"); } catch {}
+  const apply = () => {
+    const dark = saved ? saved === "dark" : system.matches;
+    document.body.classList.toggle("light-theme", !dark);
+    toggle.setAttribute("aria-pressed", String(dark));
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#101b18" : "#f5f2eb";
   };
-
-  const savedTheme = localStorage.getItem("maa-theme");
-  if (savedTheme) {
-    currentTheme = savedTheme;
-  }
-  applyTheme(currentTheme);
-
-  themeBtn.addEventListener("click", () => {
-    if (currentTheme === 'dark') {
-      currentTheme = 'light';
-    } else if (currentTheme === 'light') {
-      currentTheme = 'system';
-    } else {
-      currentTheme = 'dark';
-    }
-    localStorage.setItem("maa-theme", currentTheme);
-    applyTheme(currentTheme);
+  apply();
+  toggle.addEventListener("click", () => {
+    saved = document.body.classList.contains("light-theme") ? "dark" : "light";
+    try { localStorage.setItem("maa-executive-appearance", saved); } catch {}
+    apply();
   });
-
-  function applyTheme(theme) {
-    const body = document.body;
-    body.classList.remove("light-theme");
-
-    const themeColor = document.getElementById("theme-color");
-    if (themeColor) {
-      themeColor.setAttribute("content", theme === "light" ? "#F6F8FC" : "#0B1020");
-    }
-
-    if (theme === 'light') {
-      body.classList.add("light-theme");
-      themeIconSvg.innerHTML = icons.sun;
-    } else if (theme === 'dark') {
-      themeIconSvg.innerHTML = icons.moon;
-    } else if (theme === 'system') {
-      themeIconSvg.innerHTML = icons.system;
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        body.classList.add("light-theme");
-      }
-    }
-  }
-
-  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
-    if (currentTheme === 'system') {
-      applyTheme('system');
-    }
-  });
-}
-
-// 2. Single-Page Navigation
-function setupNavigation() {
-  const navLinks = document.querySelectorAll(".nav-main-site");
-  const brandLogo = document.getElementById("header-logo");
-
-  function scrollToSection(targetId, link) {
-    const target = document.getElementById(targetId);
-    if (!target) return;
-    document.querySelectorAll("nav a").forEach(a => a.classList.remove("active-tab"));
-    if (link) link.classList.add("active-tab");
-    const header = document.querySelector("header");
-    const headerH = header ? header.offsetHeight : 72;
-    const offset = headerH + 24;
-    window.scrollTo({ top: Math.max(target.getBoundingClientRect().top + window.scrollY - offset, 0), behavior: "smooth" });
-  }
-
-  navLinks.forEach(link => {
-    link.addEventListener("click", (e) => {
-      const href = link.getAttribute("href");
-      if (!href || href.charAt(0) !== "#") return;
-      const targetId = href.substring(1);
-      if (document.getElementById(targetId)) {
-        e.preventDefault();
-        scrollToSection(targetId, link);
-      }
-    });
-  });
-
-  if (brandLogo) {
-    brandLogo.addEventListener("click", (e) => {
-      e.preventDefault();
-      scrollToSection("hero", document.getElementById("nav-home-link"));
-    });
-  }
+  system.addEventListener("change", apply);
 }
 
 // 2b. Scrollspy: highlight the header nav link for the section in view.
 function setupScrollSpy() {
-  const sections = [
-    { id: "hero", linkId: "nav-home-link" },
-    { id: "services", linkId: "nav-services-link" },
-    { id: "credentials", linkId: "nav-credentials-link" },
-    { id: "highlights", linkId: "nav-highlights-link" },
-    { id: "contact", linkId: "nav-contact-link" }
-  ];
-  const links = new Map();
-  sections.forEach(s => {
-    const link = document.getElementById(s.linkId);
-    if (link) links.set(s.id, link);
-  });
-  if (!links.size) return;
+  const links = Array.from(document.querySelectorAll('#site-nav a[href^="#"]'))
+    .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+    .filter(item => item.section);
+  if (!links.length) return;
 
   const header = document.querySelector("header");
   let current = "";
 
   function update() {
     const headerH = header ? header.offsetHeight : 72;
-    let activeId = sections[0].id;
-    for (const s of sections) {
-      const el = document.getElementById(s.id);
-      if (el && el.getBoundingClientRect().top <= headerH + 8) {
-        activeId = s.id;
-      }
+    let active = links[0];
+    for (const item of links) {
+      if (item.section.getBoundingClientRect().top <= headerH + 52) active = item;
     }
-    if (activeId === current) return;
-    current = activeId;
-
-    document.querySelectorAll("nav a.active-tab").forEach(link => link.classList.remove("active-tab"));
-    const active = links.get(activeId);
-    if (active) active.classList.add("active-tab");
+    if (active.section.id === current) return;
+    current = active.section.id;
+    for (const { link } of links) {
+      const selected = link === active.link;
+      link.classList.toggle("active-tab", selected);
+      if (selected) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
   }
 
   update();
@@ -265,7 +171,10 @@ function setupMobileNav() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("menu-open")) setMenu(false);
+    if (e.key === "Escape" && nav.classList.contains("menu-open")) {
+      setMenu(false);
+      toggle.focus();
+    }
   });
 
   document.addEventListener("click", (e) => {
@@ -275,7 +184,7 @@ function setupMobileNav() {
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 768 && nav.classList.contains("menu-open")) setMenu(false);
+    if (window.innerWidth > 1024 && nav.classList.contains("menu-open")) setMenu(false);
   });
 }
 
@@ -380,7 +289,7 @@ function renderCaseModalBody(c, i) {
   return `
   <header class="case-modal-head">
     <span class="case-meta">${esc(pickOr(`caseStudies:${id}:industry`, c.industry))} · ${esc(pickOr(`caseStudies:${id}:country`, c.country || c.region))} · ${esc(pickOr(`caseStudies:${id}:year`, c.year))}</span>
-    <h2 id="case-modal-title">${f("title", c.title, `caseStudies:${i}:title`)}</h2>
+    <h2 id="case-modal-title" tabindex="-1">${f("title", c.title, `caseStudies:${i}:title`)}</h2>
     <p class="case-modal-summary">${f("summary", c.summary, `caseStudies:${i}:summary`)}</p>
     ${(c.tags || []).length ? `<div class="case-tag-row case-modal-tags">${(c.tags || []).map((tag) => `<span class="case-tag">${esc(pickOr(`caseStudies:${id}:tags.${tag}`, tag))}</span>`).join("")}</div>` : ""}
     <div class="case-modal-facts">
@@ -440,6 +349,7 @@ function openCaseModal(id) {
   const modal = document.getElementById("case-modal");
   const body = document.getElementById("case-modal-body");
   if (!modal || !body) return;
+  if (modal.hidden) caseModalTrigger = document.activeElement;
   activeCaseId = id;
   body.innerHTML = renderCaseModalBody(c, idx);
   modal.hidden = false;
@@ -457,6 +367,8 @@ function closeCaseModal() {
   modal.classList.remove("open");
   modal.hidden = true;
   document.body.classList.remove("modal-open");
+  caseModalTrigger?.focus();
+  caseModalTrigger = null;
 }
 
 // Case Studies gallery: filter chips + search + load-more (CMS-ready, data-driven).
@@ -576,7 +488,22 @@ function setupCaseStudies() {
     });
   }
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeCaseModal();
+    if (!modal || modal.hidden) return;
+    if (e.key === "Escape") {
+      closeCaseModal();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const controls = Array.from(modal.querySelectorAll('button, a[href], summary'))
+      .filter(control => !control.disabled && control.getClientRects().length);
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (!first) return;
+    const index = controls.indexOf(document.activeElement);
+    if (e.shiftKey ? index <= 0 : index < 0 || index === controls.length - 1) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
   });
   if (filters) {
     filters.addEventListener("click", (e) => {
@@ -757,12 +684,11 @@ function renderAdvisoryGroups() {
     const tags = (item.tags || []).map((t) => `<span class="advisory-tag">${esc(t)}</span>`).join("");
     return `
     <article class="advisory-card reveal d${i % 4}">
-      <span class="advisory-idx" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
       <div class="advisory-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ADVISORY_ICONS[item.icon] || ADVISORY_ICONS.shield}</svg>
       </div>
       <span class="advisory-cat">${esc(cat)}</span>
-      <h4>${esc(title)}</h4>
+      <h3>${esc(title)}</h3>
       <p>${esc(desc)}</p>
       ${tags ? `<div class="advisory-tags">${tags}</div>` : ""}
     </article>`;
@@ -1599,32 +1525,10 @@ function renderTechStack() {
   }).join("");
 }
 
-function renderCareer() {
-  const grid = document.getElementById("career-timeline-grid");
-  if (!grid || !authorityData.career.length) return;
-  grid.innerHTML = authorityData.career.map((item, i) => {
-    const period = pickOr(`career:${item.id}:period`, item.period);
-    const role = pickOr(`career:${item.id}:role`, item.role);
-    const org = pickOr(`career:${item.id}:org`, item.org);
-    const achievement = pickOr(`career:${item.id}:achievement`, item.desc);
-    return `
-    <div class="timeline-item reveal">
-      <div class="timeline-marker" aria-hidden="true">${esc(item.year)}</div>
-      <div class="timeline-card">
-        <span class="content-meta">${esc(period)}</span>
-        <h3>${esc(role)}</h3>
-        <p class="career-org">${esc(org)}</p>
-        <p>${esc(achievement)}</p>
-      </div>
-    </div>`;
-  }).join("");
-}
-
 // Render every homepage authority section into its container.
 function setupAuthoritySections() {
   renderWhy();
   renderTechStack();
-  renderCareer();
 }
 
 /* =============================================================================
@@ -1735,7 +1639,6 @@ function applyCredentialData() {
   renderCredentialCards(credState.items);
   watchCredImages();
   updateCarousels();
-  updateHeroMetrics(credState.items);
   if (window.I18n && !credState.revealed) {
     credState.revealed = true;
     I18n.onChange(localizeCredentials);
@@ -1746,16 +1649,6 @@ function applyCredentialData() {
 // certification data instead of hardcoding counts that can drift. Frameworks
 // and engagement counts are not derivable from the certification catalog, so
 // they keep the approved figures while the certification count stays dynamic.
-function updateHeroMetrics(items) {
-  if (!items || !items.length) return;
-  const certs = document.getElementById("hero-metric-certs");
-  const frameworks = document.getElementById("hero-metric-frameworks");
-  const engagements = document.getElementById("hero-metric-engagements");
-  if (certs) certs.textContent = items.length;
-  if (frameworks) frameworks.textContent = "6";
-  if (engagements) engagements.textContent = "9+";
-}
-
 // Hide the credentials section's inner blocks and show a compact placeholder
 // card instead, so the section never renders as empty space.
 function showCredFallback() {
@@ -2223,25 +2116,6 @@ function setupImageFallbacks() {
 // ---------- Resume download guard ----------
 // Resume-download buttons stay hidden until the PDF actually exists on the
 // server, so visitors never hit a dead download link.
-function setupResumeLinks() {
-  const links = document.querySelectorAll('a[href*="resume"][href$=".pdf"]');
-  if (!links.length) return;
-  const href = links[0].getAttribute("href");
-  const apply = (visible) => {
-    links.forEach((el) => {
-      el.style.display = visible ? "" : "none";
-    });
-  };
-  apply(false);
-  fetch(href, { method: "HEAD", cache: "no-store" })
-    .then((res) => {
-      apply(res.ok);
-    })
-    .catch(() => {
-      apply(false);
-    });
-}
-
 // ---------- WhatsApp link guard ----------
 // WhatsApp CTAs stay hidden until a real number is configured on the wa.me
 // link, so visitors never reach a dead placeholder URL.
