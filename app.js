@@ -54,12 +54,14 @@ document.addEventListener("DOMContentLoaded", () => {
   setupScrollSpy();
   setupMobileNav();
   setupAdvisory();
+  const advisory = document.getElementById("advisory-groups");
+  runNearViewport("advisory-groups", () => advisory.classList.add("advisory-photos-ready"));
   setupFormValidation();
   setupScrollEffects();
   setupScrollReveal();
   setupBackToTop();
-  initCredentials();
-  initHighlightsGallery();
+  runNearViewport("credentials", initCredentials);
+  runNearViewport("highlights", initHighlightsGallery);
   initCarousels();
 });
 
@@ -701,6 +703,21 @@ function renderAdvisory() {
         </div>
       </article>`;
   }).join("");
+}
+
+function runNearViewport(id, activate) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  if (!("IntersectionObserver" in window)) {
+    activate();
+    return;
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    activate();
+  }, { rootMargin: "360px 0px" });
+  observer.observe(section);
 }
 
 function setupAdvisory() {
