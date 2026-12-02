@@ -59,6 +59,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setupScrollReveal();
   setupBackToTop();
   initCredentials();
+  initHighlightsGallery();
+  initCarousels();
 });
 
 // Re-render every dynamic, translated section when the language changes.
