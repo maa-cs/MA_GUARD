@@ -54,11 +54,15 @@ document.addEventListener("DOMContentLoaded", () => {
   setupScrollSpy();
   setupMobileNav();
   setupAdvisory();
+  const advisory = document.getElementById("advisory-groups");
+  runNearViewport("advisory-groups", () => advisory.classList.add("advisory-photos-ready"));
   setupFormValidation();
   setupScrollEffects();
   setupScrollReveal();
   setupBackToTop();
-  initCredentials();
+  runNearViewport("credentials", initCredentials);
+  runNearViewport("highlights", initHighlightsGallery);
+  initCarousels();
 });
 
 // Re-render every dynamic, translated section when the language changes.
@@ -622,160 +626,98 @@ const ADVISORY_ICONS = {
 };
 
 
-const advisoryGroups = [
+const serviceExperience = {
+  snb: { label: "Saudi National Bank UAE", image: "img/logos/saudi-national-bank-reference.png" },
+  nbe: { label: "National Bank of Egypt" },
+  diriyah: { label: "Diriyah project", image: "img/logos/diriyah-reference.png" },
+  authorship: { label: "EC-Council", image: "img/logos/ec-council-training.png" }
+};
+
+const serviceDomains = [
   {
-    id: "governance",
-    icon: "shield",
-    title: "Governance & Compliance",
-    intro: "Turning regulatory mandates into certifiable, board-visible control.",
-    items: [
-      { id: "pci", icon: "creditcard", title: "PCI DSS", desc: "Hardens cardholder environments to meet PCI DSS requirements and pass qualifying assessments with confidence.", tags: ["CDE", "Segmentation", "Audit"] },
-      { id: "iso", icon: "book", title: "ISO/IEC 27001", desc: "Builds and certifies ISMS programs that make information security an auditable, repeatable business process.", tags: ["ISMS", "Controls", "Certification"] },
-      { id: "soc2", icon: "audit", title: "SOC 2", desc: "Prepares service organizations for SOC 2 reports that unlock enterprise sales and vendor due diligence.", tags: ["Trust Services", "Controls", "Reporting"] },
-      { id: "nist", icon: "landmark", title: "NIST CSF", desc: "Applies NIST CSF as a practical lens to prioritize, measure, and continuously improve security maturity.", tags: ["CSF", "Maturity", "Prioritize"] },
-      { id: "nca", icon: "globe", title: "NCA ECC", desc: "Guides Saudi entities through NCA ECC compliance for essential cyber-infrastructure protection.", tags: ["ECC", "Essential Services", "Compliance"] }
-    ]
+    id: "strategy", icon: "landmark", photo: 0, experience: ["snb", "nbe"],
+    credentials: ["iso27001-sli", "iso27001-la"],
+    frameworks: ["PCI DSS", "ISO/IEC 27001", "SOC 2", "SAMA CSF", "NCA ECC", "NIST CSF"]
   },
   {
-    id: "architecture",
-    icon: "cpu",
-    title: "Security Architecture",
-    intro: "Designing security that protects business-critical environments without slowing them down.",
-    items: [
-      { id: "segmentation", icon: "network", title: "Network Segmentation", desc: "Reduces blast radius by isolating critical systems and payment flows into tightly governed zones." },
-      { id: "cloud", icon: "cloud", title: "Cloud Security", desc: "Secures cloud boundaries, workloads, and identities so innovation does not outpace control.", tags: ["Cloud", "Workloads", "Identity"] },
-      { id: "iam", icon: "key", title: "Identity & Access Management", desc: "Centers access decisions on least-privilege identity so the right people reach only the right systems." },
-      { id: "zerotrust", icon: "lock", title: "Zero Trust", desc: "Replaces perimeter trust with continuous verification across users, devices, and applications." },
-      { id: "reviews", icon: "compass", title: "Secure Architecture Reviews", desc: "Catches exploitable design gaps before they reach production at a fraction of remediation cost." }
-    ]
+    id: "defense", icon: "shield", photo: 2, experience: ["nbe"],
+    credentials: ["gcih", "gcia", "chfi", "ceh"],
+    technologies: ["Splunk", "SIEM", "IDS/IPS", "Endpoint security"]
   },
   {
-    id: "consulting",
-    icon: "users",
-    title: "Consulting & Advisory",
-    intro: "Executive security advisory that moves from assessment to measurable outcome.",
-    items: [
-      {"id":"engineering","title":"Security Engineering & Identity","desc":"Review infrastructure hardening, network segmentation, and access controls. Produce a prioritized set of technical changes with owners and acceptance criteria.","icon":"key"},
-      {"id":"validation","title":"Control Testing & Security Assurance","desc":"Assess whether controls work in practice, document gaps and evidence, and define what to retest after remediation.","icon":"checkcircle"},
-      {"id":"strategy","icon":"gauge","title":"Security Strategy & Risk Advisory","desc":"Assess current capabilities, prioritize security investments, and build a roadmap that leadership can use to track progress.","tags":["Strategy","Risk Prioritization"]},
-      {"id":"assurance","icon":"audit","title":"Regulatory & Audit Readiness","desc":"Map controls across PCI DSS, SAMA CSF, NCA ECC, ISO/IEC 27001, and SOC 2. Prepare evidence and a remediation plan for assessment.","tags":["Control Mapping","Audit Readiness"]},
-      {"id":"resilience","icon":"shield","title":"Incident Response Readiness","desc":"Review incident roles, escalation paths, and response procedures. Identify gaps in coordination and recovery planning.","tags":["Response Readiness","Resilience"]},
-      {"id":"operations","icon":"eye","title":"Security Operations & Monitoring","desc":"Review monitoring coverage, triage workflows, and intrusion-analysis practices. Prioritize improvements for security operations teams.","tags":["Monitoring","Intrusion Analysis"]},
-      {"id":"architecture-review","icon":"compass","title":"Security Architecture Review","desc":"Assess network boundaries, identity controls, and infrastructure designs. Document findings and prioritize remediation with technical teams.","tags":["Architecture","Identity","Networks"]},
-      {"id":"training","icon":"users","title":"Security Awareness & Training","desc":"Develop role-specific security awareness and practitioner training around the risks and responsibilities your teams face.","tags":["Awareness","Capability Development"]},
-      { id: "gap", icon: "checkcircle", title: "Gap Assessments", desc: "Maps current state against target frameworks to expose exactly where and what to fix." },
-      { id: "audit", icon: "list", title: "Audit Readiness", desc: "Prepares evidence and processes so third-party audits close clean on the first pass." },
-      { id: "vciso", icon: "users", title: "Virtual CISO", desc: "Provides senior security leadership on demand — executive direction without the full-time cost.", tags: ["Leadership", "Strategy", "Governance"] },
-      { id: "risk", icon: "gauge", title: "Risk Assessments", desc: "Quantifies exposure in business terms so leadership can act on what matters most." },
-      { id: "policy", icon: "file", title: "Policy Development", desc: "Converts regulatory requirements into practical, enforceable policy teams actually follow." },
-      { id: "awareness", icon: "eye", title: "Security Awareness", desc: "Turns employees into a first line of defense with focused, measurable awareness programs." }
-    ]
+    id: "architecture", icon: "network", photo: 4, experience: ["diriyah", "nbe"],
+    credentials: ["ccna", "comptia-secplus", "ceh", "gcia"],
+    technologies: ["Cisco ISE", "Palo Alto Networks", "F5", "Nutanix", "Active Directory"]
   },
   {
-    id: "automation",
-    icon: "zap",
-    title: "Compliance Automation",
-    intro: "Making compliance continuous, evidence-driven, and operationally light.",
-    items: [
-      { id: "evidence", icon: "box", title: "Audit Evidence & Readiness", desc: "Centralizes controls and evidence so compliance becomes a by-product of daily work.", tags: ["Evidence", "Controls", "Automation"] },
-      { id: "grc", icon: "layers", title: "GRC Platforms", desc: "Configures GRC tooling to consolidate risk, control, and audit data into one governed view." },
-      { id: "continuous", icon: "refreshcircle", title: "Continuous Compliance", desc: "Keeps posture continuously aligned with frameworks instead of sprinting before each audit." },
-      { id: "auditauto", icon: "audit", title: "Audit Automation", desc: "Automates evidence collection and reporting to cut audit effort and accelerate close-out." }
-    ]
+    id: "exposure", icon: "audit", photo: 7, experience: ["snb", "nbe"],
+    credentials: ["ceh", "gcia", "comptia-secplus", "iso27001-la"],
+    technologies: ["Nessus", "Kali Linux", "AlgoSec", "Palo Alto Networks"]
+  },
+  {
+    id: "education", icon: "book", photo: 5, experience: ["authorship"],
+    credentials: ["gcih", "iso27001-sli", "comptia-secplus"], related: "training"
   }
 ];
 
-// Curated homepage capability set (single flat grid, max 8 cards).
-// Each reference resolves against advisoryGroups for titles/descriptions.
-const ADVISORY_FEATURED = [
-  {
-    "group": "consulting",
-    "id": "strategy"
-  },
-  {
-    "group": "consulting",
-    "id": "assurance"
-  },
-  {
-    "group": "consulting",
-    "id": "resilience"
-  },
-  {
-    "group": "consulting",
-    "id": "operations"
-  },
-  {
-    "group": "consulting",
-    "id": "architecture-review"
-  },
-  {
-    "group": "consulting",
-    "id": "training"
-  },
-  { group: "consulting", id: "engineering" },
-  { group: "consulting", id: "validation" }
-];
-
-const advisoryVisuals = [
-  [
-    "strategyPhoto",
-    "img/cert-badges/iso-iec-27001-senior-lead-implementer.png",
-    "PECB ISO/IEC 27001 credential"
-  ],
-  [
-    "assurancePhoto",
-    "img/logos/saudi-national-bank-reference.png",
-    "Saudi National Bank engagement reference"
-  ],
-  [
-    "resiliencePhoto",
-    "img/cert-badges/giac-certified-incident-handler-gcih.png",
-    "GIAC GCIH credential"
-  ],
-  [
-    "operationsPhoto",
-    "img/cert-badges/giac-certified-intrusion-analyst-gcia.png",
-    "GIAC GCIA credential"
-  ],
-  [
-    "architecturePhoto",
-    "img/logos/diriyah-reference.png",
-    "Diriyah project engagement reference"
-  ],
-  [
-    "trainingPhoto",
-    "img/logos/ec-council-training.png",
-    "EC-Council course authorship reference"
-  ],
-  [
-    "engineeringPhoto",
-    "img/logos/cisco-tool.png",
-    "Cisco technology reference"
-  ],
-  [
-    "validationPhoto",
-    "img/cert-badges/iso-iec-27001-lead-auditor.1.png",
-    "PECB Lead Auditor credential"
-  ]
-];
-
-function renderAdvisoryGroups() {
+function renderAdvisory() {
   const grid = document.getElementById("advisory-groups");
   if (!grid) return;
-  grid.innerHTML = advisoryVisuals.map(([key, source, label], i) => {
-    const title = window.I18n?.get("ui.visual." + key);
+  const copy = I18n.get("ui.serviceDomains");
+  const expanded = new Set([...grid.querySelectorAll("details[open]")].map(item => item.id));
+  grid.innerHTML = serviceDomains.map(service => {
+    const [title, description, tags, scope] = copy[service.id];
+    const panelId = "scope-" + service.id;
+    const references = service.experience.map(id => serviceExperience[id]);
+    const marks = references.filter(ref => ref.image).map(({ image, label }) =>
+      `<img src="${esc(image)}" alt="${esc(label)}" width="64" height="40" loading="lazy" decoding="async">`
+    ).join("");
+    const credentialNames = service.credentials.map(id => {
+      const cert = CRED_BADGES_FALLBACK.find(item => item.id === id);
+      return pickOr("certifications:" + id + ":title", cert.title);
+    });
+    const facts = [
+      [copy.engagement, references.map(ref => ref.label)],
+      [copy.credentials, credentialNames],
+      [copy.frameworks, service.frameworks],
+      [copy.technology, service.technologies]
+    ];
     return `
       <article class="advisory-card visual-advisory-card">
-        <div class="advisory-photo advisory-photo--${i}" aria-hidden="true"></div>
-        <div class="advisory-visual-caption">
+        <div class="advisory-photo advisory-photo--${service.photo}" aria-hidden="true"></div>
+        <div class="service-card-body">
+          <svg class="service-card-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ADVISORY_ICONS[service.icon]}</svg>
           <h3>${esc(title)}</h3>
-          <span class="advisory-reference"><img src="${esc(source)}" alt="${esc(label)}" width="64" height="40" loading="lazy" decoding="async"></span>
+          <p>${esc(description)}</p>
+          <ul class="service-tags">${tags.map(tag => `<li>${esc(tag)}</li>`).join("")}</ul>
+          ${marks ? `<div class="service-marks">${marks}</div>` : ""}
+          <details id="${panelId}" ${expanded.has(panelId) ? "open" : ""}>
+            <summary>${esc(copy.details)}</summary>
+            <p>${esc(scope)}</p>
+            <dl>${facts.filter(([, values]) => values?.length).map(([label, values]) =>
+              `<dt>${esc(label)}</dt><dd>${values.map(value => `<bdi>${esc(value)}</bdi>`).join(" &middot; ")}</dd>`
+            ).join("")}</dl>
+            ${service.related ? `<a href="#training">${esc(copy.viewTraining)}</a>` : ""}
+            <a href="#credentials">${esc(copy.viewCredentials)}</a>
+          </details>
         </div>
       </article>`;
   }).join("");
 }
-function renderAdvisory() {
-  renderAdvisoryGroups();
+
+function runNearViewport(id, activate) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  if (!("IntersectionObserver" in window)) {
+    activate();
+    return;
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    activate();
+  }, { rootMargin: "360px 0px" });
+  observer.observe(section);
 }
 
 function setupAdvisory() {

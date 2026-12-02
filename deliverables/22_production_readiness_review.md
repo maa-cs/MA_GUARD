@@ -41,3 +41,33 @@ The public preview uses one Professional Credentials section, with the professio
 The hero shows the supplied four metrics, followed by a PNG technology strip and icon links for LinkedIn, Upwork, and the CV. Advisory Services follows the hero. Its eight tiles use illustrative photography and small marks that identify the relevant engagement, credential, or technology. Professional Credentials shows the six existing flagship badges. Training keeps five courses, with shorter display names and the original titles retained as supplemental text. The NEXUS partner name is used pending a verified logo.
 
 The source artwork for the social icons and technology marks comes from Devicon, Simple Icons, and the existing repository logos. The PDF document icon is the Font Awesome file-pdf icon, rasterized and colored for this layout under CC BY 4.0. Advisory photographs are generated illustrations of service areas. [Devicon assets](https://github.com/devicons/devicon), [Simple Icons assets](https://github.com/simple-icons/simple-icons), [Font Awesome license](https://fontawesome.com/license/free)
+
+### About, advisory domains, and restored highlights
+
+Restored the Professional & Academic Highlights gallery and its lightbox as a standalone section. The About statement and five advisory domains remain in place.
+
+The preview was tested in headless Edge at 1440 px desktop and 390 px mobile. Lighthouse ran its desktop and mobile profiles against the local preview. The reported values are lab measurements.
+
+| Language | Viewport | Performance | Accessibility | LCP | TBT | CLS |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| English | Desktop | 98 | 100 | 0.87 s | 3 ms | 0.011 |
+| English | Mobile | 90 | 100 | 3.28 s | 86 ms | 0.001 |
+| Arabic | Desktop | 94 | 100 | 1.14 s | 0 ms | 0.003 |
+| Arabic | Mobile | 78 | 100 | 3.80 s | 302 ms | 0.004 |
+
+The axe-core WCAG A/AA rules checked in light and dark mode reported zero violations in all four layouts. All five cards rendered without horizontal overflow, the advisory details opened with Enter, and Escape closed the Highlights lightbox after keyboard opening. Lighthouse flagged unused and unminified CSS and JavaScript. Mobile LCP remains above 2.5 seconds in both languages. Production measurements and broader manual assistive-technology testing are outside these results.
+
+### Mobile performance follow-up
+
+Compared commit 80611ad with the font and below-the-fold loading changes in Edge on the same loopback server with gzip enabled. Lighthouse used the desktop and mobile simulated throttling profiles. Mobile results are medians of three alternating before-and-after runs per language. Desktop results are one run per revision. The earlier uncompressed preview audit is a separate baseline.
+
+| Language | Viewport | Performance before / after | LCP before / after | TBT before / after | Transfer before / after |
+| --- | --- | --- | --- | --- | --- |
+| English | Desktop | 99 / 100 | 0.66 s / 0.56 s | 0 ms / 0 ms | 893 kB / 236 kB |
+| English | Mobile | 98 / 98 | 1.98 s / 2.22 s | 4 ms / 43 ms | 432 kB / 231 kB |
+| Arabic | Desktop | 99 / 100 | 0.70 s / 0.48 s | <1 ms / 0 ms | 908 kB / 253 kB |
+| Arabic | Mobile | 93 / 99 | 2.24 s / 2.13 s | 262 ms / 41 ms | 448 kB / 248 kB |
+
+The page serves the existing Cairo, Inter, and JetBrains Mono families as local WOFF2 files. Their redistribution licenses are included in assets/fonts. Advisory photos, credentials, and the Highlights gallery load as visitors approach the relevant sections. The initial mobile requests no longer include the advisory image sprite. Arabic mobile initial transfer fell by about 45%. Both mobile LCP medians were below 2.5 seconds after the change. English mobile LCP increased by 0.24 seconds in this comparison.
+
+The updated Lighthouse accessibility score was 100 in all four layouts. Automated axe checks found no violations under the tested rules in light and dark modes. Browser checks verified Arabic RTL, no horizontal overflow at 390 px and 1440 px, the five advisory cards and deferred photos, keyboard disclosure, and gallery open/close. These are preview lab measurements.
