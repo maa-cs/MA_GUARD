@@ -1281,7 +1281,7 @@ nav a.active-tab::after {
 }
 
 .case-filter.active {
-  color: var(--text-white);
+  color: var(--editorial-on-button);
   background: var(--accent-cyan);
   border-color: var(--accent-cyan);
   box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25);
@@ -4903,4 +4903,16 @@ body.light-theme { --logo-backing: transparent; }
 .innovation-layout .innovation-status { font-weight: 700; }
 
 /* Prevent a first-paint language flip while Arabic text is being applied. */
-html.awaiting-arabic body { visibility: hidden; }
+html.awaiting-arabic body { display: none; }
+
+.academic-research { margin-block-start: 1.25rem; }
+
+/* Keep the rendered design and skip layout of distant sections on narrow screens. */
+@media (max-width: 768px) {
+  @supports (content-visibility: auto) {
+    main > section:not(#hero) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 54rem;
+    }
+  }
+}

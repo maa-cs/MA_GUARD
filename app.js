@@ -51,6 +51,9 @@ document.addEventListener("DOMContentLoaded", () => {
   setupImageFallbacks();
   setupWhatsAppLinks();
   setupAuthoritySections();
+  document.querySelector("#tech-stack details")?.addEventListener("toggle", event => {
+    if (event.currentTarget.open) renderTechStack();
+  });
   setupScrollSpy();
   setupMobileNav();
   setupAdvisory();
@@ -138,9 +141,19 @@ function setupScrollSpy() {
     }
   }
 
-  update();
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update, { passive: true });
+  let framePending = false;
+  function scheduleUpdate() {
+    if (framePending) return;
+    framePending = true;
+    requestAnimationFrame(() => {
+      framePending = false;
+      update();
+    });
+  }
+
+  scheduleUpdate();
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate, { passive: true });
 }
 
 // 3. Mobile Navigation Drawer
@@ -335,6 +348,21 @@ function renderCaseModalBody(c, i) {
 `;
 }
 
+const modalBackground = new Map();
+
+function updateModalBackground() {
+  const open = document.querySelector('#case-modal:not([hidden]), #gallery-lightbox:not([hidden])');
+  if (open && !modalBackground.size) {
+    for (const element of document.querySelectorAll('body > header, body > main, body > footer, body > .brand-signature, body > .skip-link, body > #back-to-top')) {
+      modalBackground.set(element, element.inert);
+      element.inert = true;
+    }
+  } else if (!open) {
+    for (const [element, previous] of modalBackground) element.inert = previous;
+    modalBackground.clear();
+  }
+}
+
 function openCaseModal(id) {
   const idx = authorityData.caseStudies.findIndex(c => c.id === id);
   if (idx < 0) return;
@@ -351,6 +379,7 @@ function openCaseModal(id) {
 
   const titleEl = document.getElementById("case-modal-title");
   if (titleEl && titleEl.focus) titleEl.focus();
+  updateModalBackground();
 }
 
 function closeCaseModal() {
@@ -360,6 +389,7 @@ function closeCaseModal() {
   modal.classList.remove("open");
   modal.hidden = true;
   document.body.classList.remove("modal-open");
+  updateModalBackground();
   caseModalTrigger?.focus();
   caseModalTrigger = null;
 }
@@ -641,6 +671,8 @@ const advisoryGroups = [
     title: "Consulting & Advisory",
     intro: "Executive security advisory that moves from assessment to measurable outcome.",
     items: [
+      {"id":"engineering","title":"Security Engineering & Identity","desc":"Review infrastructure hardening, network segmentation, and access controls. Produce a prioritized set of technical changes with owners and acceptance criteria.","icon":"key"},
+      {"id":"validation","title":"Control Testing & Security Assurance","desc":"Assess whether controls work in practice, document gaps and evidence, and define what to retest after remediation.","icon":"checkcircle"},
       {"id":"strategy","icon":"gauge","title":"Security Strategy & Risk Advisory","desc":"Assess current capabilities, prioritize security investments, and build a roadmap that leadership can use to track progress.","tags":["Strategy","Risk Prioritization"]},
       {"id":"assurance","icon":"audit","title":"Regulatory & Audit Readiness","desc":"Map controls across PCI DSS, SAMA CSF, NCA ECC, ISO/IEC 27001, and SOC 2. Prepare evidence and a remediation plan for assessment.","tags":["Control Mapping","Audit Readiness"]},
       {"id":"resilience","icon":"shield","title":"Incident Response Readiness","desc":"Review incident roles, escalation paths, and response procedures. Identify gaps in coordination and recovery planning.","tags":["Response Readiness","Resilience"]},
@@ -695,7 +727,9 @@ const ADVISORY_FEATURED = [
   {
     "group": "consulting",
     "id": "training"
-  }
+  },
+  { group: "consulting", id: "engineering" },
+  { group: "consulting", id: "validation" }
 ];
 
 function renderAdvisoryGroups() {
@@ -1072,12 +1106,6 @@ const authorityData = {
     { id: "why-5", icon: "zap", title: "Proven Compliance Acceleration", desc: "Historically reduces compliance gaps by 60% to 80% before third-party audits and keeps certification timelines on track." },
     { id: "why-6", icon: "lock", title: "Confidential & Trusted Advisor", desc: "Operates with absolute discretion on sensitive audit, infrastructure, and governance material." }
   ],
-  career: [
-    { id: "career-1", year: "2014", period: "2014 – 2016", role: "Communication Infrastructure Management", org: "Ministry of Civil Aviation", desc: "Managed national communication infrastructure links and service continuity for critical aviation systems." },
-    { id: "career-2", year: "2017", period: "2017 – 2021", role: "Supervisor, Network & Security Operations", org: "National Bank of Egypt", desc: "Directed network operations and security boundaries for one of Egypt's largest banks, hardening core transaction channels." },
-    { id: "career-3", year: "2020", period: "2020 – Present", role: "Certified EC-Council Instructor (CEI)", org: "EC-Council", desc: "Delivers official security certification training, shaping the next generation of security professionals." },
-    { id: "career-4", year: "2021", period: "2021 – Present", role: "Cybersecurity & GRC Consultant", org: "Versatile Solutions", desc: "Advisory engagements for enterprises, banks, and giga-projects across the GCC — including Saudi National Bank and the Diriyah Giga-Project." }
-  ],
   /*
     CASE STUDIES - enterprise consulting engagements.
     CMS payload shape (hydrate via window.MAACaseStudies.setData):
@@ -1165,6 +1193,7 @@ const authorityData = {
       ],
       "summary": "Supervised banking security work spanning payment compliance, monitoring, and identity controls.",
       "solution": "Led and supported PCI DSS compliance programs and helped implement biometric multi-factor authentication.",
+      "assessment": "Conducted security risk assessments, vulnerability analysis, and control testing. Prepared executive and regulatory reports on cybersecurity posture.",
       "businessImpact": "Maintained PCI DSS compliance across audit cycles from 2018 to 2024 and strengthened identity security through MFA."
     },
     {
@@ -1229,7 +1258,7 @@ function renderWhy() {
 function renderTechStack() {
   const grid = document.getElementById("tech-stack-grid");
   if (!grid || !authorityData.techStack.length) return;
-  grid.innerHTML = authorityData.techStack.map((cat, ci) => {
+  grid.innerHTML = authorityData.techStack.map((cat) => {
     const title = pickOr(`techStack:${cat.id}:title`, cat.category);
     const chips = cat.items.map((t) => {
       const name = pickOr(`techStack:${cat.id}:${t.id}:name`, t.name);
@@ -1237,7 +1266,7 @@ function renderTechStack() {
       return `<span class="tech-chip" ${note ? `data-tip="${esc(note)}"` : ""}>${esc(name)}</span>`;
     }).join("");
     return `
-    <section class="card tech-group reveal d${ci % 4}">
+    <section class="card tech-group">
       <h3>${esc(title)}</h3>
       <div class="tech-chips">${chips}</div>
     </section>`;
@@ -1247,7 +1276,7 @@ function renderTechStack() {
 // Render every homepage authority section into its container.
 function setupAuthoritySections() {
   renderWhy();
-  renderTechStack();
+  if (document.querySelector("#tech-stack details[open]")) renderTechStack();
 }
 
 /* =============================================================================
@@ -1722,6 +1751,7 @@ function openGalleryLightbox(index) {
     panel.setAttribute("tabindex", "-1");
     panel.focus({ preventScroll: true });
   }
+  updateModalBackground();
 }
 
 function closeGalleryLightbox() {
@@ -1729,6 +1759,7 @@ function closeGalleryLightbox() {
   if (!lb) return;
   lb.classList.remove("open");
   lb.hidden = true;
+  updateModalBackground();
   galleryState.zoomed = false;
   galleryState.lightboxOpen = false;
   const stage = document.getElementById("gallery-lb-stage");
@@ -1936,8 +1967,9 @@ function wireCarousel(kind, trackId) {
     });
   };
 
+  let nearViewport = !("IntersectionObserver" in window);
   const update = () => {
-    if (!prev && !next) return;
+    if (!nearViewport) return;
     const max = maxScroll();
     if (max <= 0) {
       if (prev) prev.disabled = true;
@@ -1948,8 +1980,8 @@ function wireCarousel(kind, trackId) {
     // at the end. Holds for both RTL scrollLeft conventions (negative in
     // modern engines, positive in legacy ones), so no engine assumptions.
     const mag = Math.abs(track.scrollLeft);
-    if (prev) prev.disabled = mag <= 1;
-    if (next) next.disabled = mag >= max - 1;
+    if (prev && prev.disabled !== (mag <= 1)) prev.disabled = mag <= 1;
+    if (next && next.disabled !== (mag >= max - 1)) next.disabled = mag >= max - 1;
   };
 
   if (prev) prev.addEventListener("click", () => moveByCard(-1));
@@ -1959,11 +1991,23 @@ function wireCarousel(kind, trackId) {
   window.addEventListener("resize", update, { passive: true });
 
   carouselControllers.push({ update });
-  requestAnimationFrame(update);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      nearViewport = entries[0].isIntersecting;
+      if (nearViewport) updateCarousels();
+    }, { rootMargin: "240px 0px" });
+    observer.observe(track);
+  } else {
+    updateCarousels();
+  }
 }
 
+let carouselFramePending = false;
 function updateCarousels() {
+  if (carouselFramePending) return;
+  carouselFramePending = true;
   requestAnimationFrame(() => {
+    carouselFramePending = false;
     carouselControllers.forEach((c) => c.update());
   });
 }

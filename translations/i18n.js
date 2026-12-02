@@ -143,7 +143,7 @@
           var key = el.getAttribute("data-i18n");
           if (!key) continue;
           var text = this.get(key);
-          if (text != null) el.textContent = text;
+          if (text != null && el.textContent !== text) el.textContent = text;
         }
 
         var attrMaps = [
@@ -159,7 +159,7 @@
             var k2 = els[i].getAttribute(attr);
             if (!k2) continue;
             var t2 = this.get(k2);
-            if (t2 != null) els[i].setAttribute(dest, t2);
+            if (t2 != null && els[i].getAttribute(dest) !== t2) els[i].setAttribute(dest, t2);
           }
         }
       } catch (e) { /* noop */ }

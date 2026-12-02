@@ -16,19 +16,20 @@ window.MAA_I18N.en = {
 
   ui: {
     executive: {
+      hisn: "HISN CS is my independent cybersecurity innovation project. I welcome conversations with practitioners and potential partners as I develop it.",
+      researchDescription: "Presented at the 4th International Conference on Advanced Technology and Applied Sciences (ICaTAS), September 2019. The research examined energy consumption in mobile ad hoc networks as part of my MSc in Communication & Electronic Engineering.",
+      researchTitle: "Academic Research",
+      bankScope: "Supervised security operations, managed incident response and monitoring, and prepared executive and regulatory reports. Led and supported PCI DSS compliance programs and helped implement biometric multifactor authentication.",
+      intro: "I lead payment-security compliance programs and advise organizations on security architecture, assurance, and risk. My work draws on banking experience in security operations, incident response, and executive reporting.",
       metricDefense: "GIAC credentials",
       status: "Based in Saudi Arabia · Available for international opportunities",
       hisnLink: "Discuss an innovation partnership",
       hisnStatus: "In development",
-      hisn: "HISN CS is my cybersecurity project in development. It sits alongside my advisory and training work as a separate innovation initiative.",
       trainingTitle: "EC-Council Course Authorship",
       credentialIsoFocus: "Information security management system audit and implementation",
       credentialIntrusionFocus: "Network monitoring and intrusion analysis",
       credentialIncidentFocus: "Incident handling and response",
       credentialIso: "PECB ISO/IEC 27001 Lead Auditor & Lead Implementer",
-      opportunities: "Open to international cybersecurity leadership opportunities, advisory engagements, and professional partnerships.",
-      experienceSummary: "In banking, I supervised security operations, managed incident response, and prepared executive and regulatory reporting. I bring that operational experience to strategic advisory, assurance, and professional training.",
-      intro: "I lead payment-security compliance and audit programs and advise enterprise teams on security architecture, regulatory readiness, and risk.",
       credentialIntrusion: "GIAC Certified Intrusion Analyst (GCIA)",
       credentialIncident: "GIAC Certified Incident Handler (GCIH)",
       credentialFocus: "Featured credentials",
@@ -41,7 +42,6 @@ window.MAA_I18N.en = {
       universityPeriod: "June 2014–April 2015",
       universityOrg: "Heliopolis University",
       university: "Network and System Engineer",
-      bankScope: "Managed incident response and security monitoring, led and supported PCI DSS compliance programs, and prepared executive and regulatory cybersecurity reports.",
       bankPeriod: "May 2015–April 2024",
       bank: "Supervisor",
       latestScope: "Lead PCI DSS compliance and audit programs for financial institutions in Saudi Arabia and the UAE. Conduct security architecture reviews, multi-framework assessments, and security awareness programs.",
@@ -251,7 +251,7 @@ window.MAA_I18N.en = {
     },
 
     servicesHdr: {
-      desc: "Advisory for security leaders, risk teams, and technical owners who need clear priorities, practical controls, or stronger response readiness.",
+      desc: "Get support with a security roadmap, an assessment, or a review of your technical and operational controls. Each engagement starts with the decisions your team needs to make.",
       title: "Advisory Services",
     },
 
@@ -261,9 +261,9 @@ window.MAA_I18N.en = {
     },
 
     techStackHdr: {
+      desc: "My technical work spans network engineering, security monitoring and intrusion analysis, infrastructure hardening, and identity and access controls.",
+      title: "Technical Expertise",
       expand: "View technical toolkit",
-      desc: "Explore the tools and platforms I use for technical assessment, monitoring, and evidence collection.",
-      title: "Tools & Platforms",
     },
 
     careerHdr: {
@@ -283,7 +283,7 @@ window.MAA_I18N.en = {
     },
 
     contactHdr: {
-      desc: "For leadership opportunities, reach me by email or LinkedIn. For consulting, use the advisory inquiry form.",
+      desc: "For executive recruitment, advisory engagements, or professional partnerships, reach me by email, LinkedIn, or the inquiry form.",
       title: "Contact",
     },
 
@@ -555,6 +555,8 @@ window.MAA_I18N.en = {
       }
     },
     consulting: {
+      "engineering": {"title":"Security Engineering & Identity","desc":"Review infrastructure hardening, network segmentation, and access controls. Produce a prioritized set of technical changes with owners and acceptance criteria."},
+      "validation": {"title":"Control Testing & Security Assurance","desc":"Assess whether controls work in practice, document gaps and evidence, and define what to retest after remediation."},
       "strategy": {"title":"Security Strategy & Risk Advisory","desc":"Assess current capabilities, prioritize security investments, and build a roadmap that leadership can use to track progress."},
       "assurance": {"title":"Regulatory & Audit Readiness","desc":"Map controls across PCI DSS, SAMA CSF, NCA ECC, ISO/IEC 27001, and SOC 2. Prepare evidence and a remediation plan for assessment."},
       "resilience": {"title":"Incident Response Readiness","desc":"Review incident roles, escalation paths, and response procedures. Identify gaps in coordination and recovery planning."},
@@ -692,6 +694,7 @@ window.MAA_I18N.en = {
       ],
       "summary": "Supervised banking security work spanning payment compliance, monitoring, and identity controls.",
       "solution": "Led and supported PCI DSS compliance programs and helped implement biometric multi-factor authentication.",
+      "assessment": "Conducted security risk assessments, vulnerability analysis, and control testing. Prepared executive and regulatory reports on cybersecurity posture.",
       "businessImpact": "Maintained PCI DSS compliance across audit cycles from 2018 to 2024 and strengthened identity security through MFA."
     },
     {
@@ -767,32 +770,6 @@ window.MAA_I18N.en = {
     }
   },
 
-  career: {
-    "career-1": {
-      period: "2014 – 2016",
-      role: "Communication Infrastructure Management",
-      org: "Ministry of Civil Aviation",
-      desc: "Managed national communication infrastructure links and service continuity for critical aviation systems."
-    },
-    "career-2": {
-      period: "2017 – 2021",
-      role: "Supervisor, Network & Security Operations",
-      org: "National Bank of Egypt",
-      desc: "Directed network operations and security boundaries for one of Egypt's largest banks, hardening core transaction channels."
-    },
-    "career-3": {
-      period: "2020 – Present",
-      role: "Certified EC-Council Instructor (CEI)",
-      org: "EC-Council",
-      desc: "Delivers official security certification training, shaping the next generation of security professionals."
-    },
-    "career-4": {
-      period: "2021 – Present",
-      role: "Cybersecurity & GRC Consultant",
-      org: "Versatile Solutions",
-      desc: "Advisory engagements for enterprises, banks, and giga-projects across the GCC — including Saudi National Bank and the Diriyah Giga-Project."
-    }
-  },
 
   whyClients: {
     "why-1": {

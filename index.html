@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=quality-1">
+  <link rel="stylesheet" href="styles.css?v=mobile-layout-1">
 
   <!-- LCP: preload the hero portrait so the largest above-the-fold image fetches early -->
   <link rel="preload" as="image" type="image/webp" href="img/about/ma-photo-672.webp" imagesrcset="img/about/ma-photo-448.webp 448w, img/about/ma-photo-672.webp 672w, img/about/ma-photo-896.webp 896w" imagesizes="(min-width: 1025px) 400px, (min-width: 769px) 320px, 78vw">
@@ -277,8 +277,7 @@
           <h1 id="executive-name" data-i18n="ui.hero.name">Mohamed Ashraf Abdelaziz</h1>
           <p class="executive-role" data-i18n="ui.hero.role">Senior Cybersecurity Consultant &amp; Strategic Advisor</p>
           <p class="executive-statement" data-i18n="ui.executive.statement">Bridging cybersecurity strategy, technical defense, and business resilience.</p>
-          <p class="executive-summary" data-i18n="ui.executive.intro">I lead payment-security compliance and audit programs and advise enterprise teams on security architecture, regulatory readiness, and risk.</p>
-          <p class="executive-summary" data-i18n="ui.executive.experienceSummary">In banking, I supervised security operations, managed incident response, and prepared executive and regulatory reporting. I bring that operational experience to strategic advisory, assurance, and professional training.</p>
+          <p class="executive-summary" data-i18n="ui.executive.intro">I lead payment-security compliance programs and advise organizations on security architecture, assurance, and risk. My work draws on banking experience in security operations, incident response, and executive reporting.</p>
           <div class="hv2-ctas executive-actions">
             <a href="#leadership-inquiries" class="btn btn-primary" data-i18n="ui.executive.recruitment">Recruitment Inquiries</a>
             <a href="#services" class="btn btn-secondary" data-i18n="ui.executive.consulting">Explore Advisory Services</a>
@@ -380,7 +379,7 @@
             <div>
               <h4 data-i18n="ui.executive.bank">Supervisor</h4>
               <p class="executive-organization" data-i18n="ui.executive.bankOrg">National Bank of Egypt</p>
-              <p data-i18n="ui.executive.bankScope">Managed incident response and security monitoring, led and supported PCI DSS compliance programs, and prepared executive and regulatory cybersecurity reports.</p>
+              <p data-i18n="ui.executive.bankScope">Supervised security operations, managed incident response and monitoring, and prepared executive and regulatory reports. Led and supported PCI DSS compliance programs and helped implement biometric multifactor authentication.</p>
             </div>
           </li>
           <li>
@@ -451,14 +450,6 @@
         </button>
       </div>
 
-      <!-- Case Study Detail Modal -->
-      <div class="case-modal" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title" hidden>
-        <div class="case-modal-backdrop" data-case-close></div>
-        <div class="case-modal-panel">
-          <button type="button" class="case-modal-close" data-case-close aria-label="Close case study" data-i18n-aria-label="ui.caseModal.closeAria">&times;</button>
-          <div class="case-modal-body" id="case-modal-body"></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -530,34 +521,6 @@
       </div>
     </div>
 
-    <!-- Highlights gallery lightbox (professional / academic highlights) -->
-    <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="gallery-lb-title" hidden>
-      <div class="gallery-lightbox-backdrop" data-gallery-lb-close></div>
-      <div class="gallery-lightbox-panel">
-        <div class="gallery-lightbox-stage" id="gallery-lb-stage">
-          <img id="gallery-lb-image" alt="">
-          <p class="gallery-lb-missing" data-i18n="ui.credentials.lbMissing">Image not available</p>
-          <button type="button" class="gallery-lb-zoom" id="gallery-lb-zoom" aria-label="Toggle zoom" data-i18n-aria-label="ui.credentials.lbZoom">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
-          </button>
-          <button type="button" class="gallery-lb-nav gallery-lb-prev" id="gallery-lb-prev" aria-label="Previous highlight" data-i18n-aria-label="ui.credentials.highlightsPrev">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <button type="button" class="gallery-lb-nav gallery-lb-next" id="gallery-lb-next" aria-label="Next highlight" data-i18n-aria-label="ui.credentials.highlightsNext">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-        <div class="gallery-lightbox-caption">
-          <p class="gallery-lb-count" id="gallery-lb-count"></p>
-          <p class="gallery-lb-label" id="gallery-lb-label"></p>
-          <h3 id="gallery-lb-title"></h3>
-          <p class="gallery-lb-meta" id="gallery-lb-meta"></p>
-          <p class="gallery-lb-note" id="gallery-lb-note"></p>
-          <p class="gallery-lb-value" id="gallery-lb-value"></p>
-        </div>
-        <button type="button" class="gallery-lightbox-close" data-gallery-lb-close aria-label="Close" data-i18n-aria-label="ui.credentials.lbClose"><span aria-hidden="true">&times;</span></button>
-      </div>
-    </div>
   </section>
 
   <section id="training" class="main-section section-alt" aria-labelledby="training-title">
@@ -591,6 +554,11 @@
           </ul>
         </article>
       </div>
+      <article class="training-partner academic-research" aria-labelledby="research-title">
+        <h3 id="research-title" data-i18n="ui.executive.researchTitle">Academic Research</h3>
+        <p class="executive-organization"><bdi lang="en" dir="ltr">MANET’s Energy Consumption using proposed Ant-Colony Optimization and Integer Linear Programming Algorithms</bdi></p>
+        <p data-i18n="ui.executive.researchDescription">Presented at the 4th International Conference on Advanced Technology and Applied Sciences (ICaTAS), September 2019. The research examined energy consumption in mobile ad hoc networks as part of my MSc in Communication &amp; Electronic Engineering.</p>
+      </article>
     </div>
   </section>
 
@@ -600,8 +568,8 @@
       <div>
         <h2 id="innovation-title"><bdi lang="en">HISN CS</bdi></h2>
         <p class="innovation-status" data-i18n="ui.executive.hisnStatus">In development</p>
-        <p data-i18n="ui.executive.hisn">HISN CS is my cybersecurity project in development. It sits alongside my advisory and training work as a separate innovation initiative.</p>
-        <a class="section-shortcut" href="#leadership-inquiries" data-i18n="ui.executive.hisnLink">Discuss an innovation partnership</a>
+        <p data-i18n="ui.executive.hisn">HISN CS is my independent cybersecurity innovation project. I welcome conversations with practitioners and potential partners as I develop it.</p>
+        <a class="section-shortcut" href="mailto:m.ashraf_1990@hotmail.com?subject=HISN%20CS%20partnership%20inquiry" data-i18n="ui.executive.hisnLink">Discuss an innovation partnership</a>
       </div>
     </div>
   </section>
@@ -611,7 +579,7 @@
       <div class="section-header reveal">
 
         <h2  id="services-hdr-title" data-i18n="ui.servicesHdr.title">Advisory Services</h2>
-        <p  id="services-hdr-desc" data-i18n="ui.servicesHdr.desc">Advisory for security leaders, risk teams, and technical owners who need clear priorities, practical controls, or stronger response readiness.</p>
+        <p  id="services-hdr-desc" data-i18n="ui.servicesHdr.desc">Get support with a security roadmap, an assessment, or a review of your technical and operational controls. Each engagement starts with the decisions your team needs to make.</p>
       </div>
       <div class="advisory-groups" id="advisory-groups"></div>
     </div>
@@ -621,8 +589,8 @@
     <div class="container">
       <div class="section-header reveal">
 
-        <h2  id="tech-stack-hdr-title" data-i18n="ui.techStackHdr.title">Tools &amp; Platforms</h2>
-        <p  id="tech-stack-hdr-desc" data-i18n="ui.techStackHdr.desc">Explore the tools and platforms I use for technical assessment, monitoring, and evidence collection.</p>
+        <h2  id="tech-stack-hdr-title" data-i18n="ui.techStackHdr.title">Technical Expertise</h2>
+        <p  id="tech-stack-hdr-desc" data-i18n="ui.techStackHdr.desc">My technical work spans network engineering, security monitoring and intrusion analysis, infrastructure hardening, and identity and access controls.</p>
       </div>
       <details class="tools-details">
         <summary data-i18n="ui.techStackHdr.expand">View technical toolkit</summary>
@@ -637,11 +605,10 @@
       <div class="contact-info reveal">
 
         <h2 class="gradient-text" id="contact-hdr-title" data-i18n="ui.contactHdr.title">Contact</h2>
-        <p  id="contact-hdr-desc" data-i18n="ui.contactHdr.desc">For leadership opportunities, reach me by email or LinkedIn. For consulting, use the advisory inquiry form.</p>
+        <p  id="contact-hdr-desc" data-i18n="ui.contactHdr.desc">For executive recruitment, advisory engagements, or professional partnerships, reach me by email, LinkedIn, or the inquiry form.</p>
 
         <div class="contact-actions" id="leadership-inquiries">
-          <p class="leadership-note" data-i18n="ui.executive.opportunities">Open to international cybersecurity leadership opportunities, advisory engagements, and professional partnerships.</p>
-          <a href="mailto:m.ashraf_1990@hotmail.com?subject=Cybersecurity%20and%20GRC%20leadership%20opportunity" class="btn btn-primary" data-i18n="ui.recruitment">Email About Leadership Roles</a>
+          <a href="mailto:m.ashraf_1990@hotmail.com?subject=Executive%20cybersecurity%20recruitment%20inquiry" class="btn btn-primary" data-i18n="ui.executive.recruitment">Recruitment Inquiries</a>
           <a class="btn btn-secondary" href="https://www.linkedin.com/in/mohamed-ashraf-abd-el-aziz-0990b838" data-i18n="ui.executive.partnership">Discuss a Professional Partnership</a>
           <a href="#grc-intake-form" class="btn btn-secondary contact-cta" id="contact-cta-hire" data-focus="client-name" data-i18n="ui.contactCta.hireMe">Ask About Advisory Services</a>
         </div>
@@ -735,6 +702,42 @@
 
   </main>
 
+  <div class="case-modal" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title" hidden>
+        <div class="case-modal-backdrop" data-case-close></div>
+        <div class="case-modal-panel">
+          <button type="button" class="case-modal-close" data-case-close aria-label="Close case study" data-i18n-aria-label="ui.caseModal.closeAria">&times;</button>
+          <div class="case-modal-body" id="case-modal-body"></div>
+        </div>
+      </div>
+
+  <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="gallery-lb-title" hidden>
+      <div class="gallery-lightbox-backdrop" data-gallery-lb-close></div>
+      <div class="gallery-lightbox-panel">
+        <div class="gallery-lightbox-stage" id="gallery-lb-stage">
+          <img id="gallery-lb-image" alt="">
+          <p class="gallery-lb-missing" data-i18n="ui.credentials.lbMissing">Image not available</p>
+          <button type="button" class="gallery-lb-zoom" id="gallery-lb-zoom" aria-label="Toggle zoom" data-i18n-aria-label="ui.credentials.lbZoom">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+          </button>
+          <button type="button" class="gallery-lb-nav gallery-lb-prev" id="gallery-lb-prev" aria-label="Previous highlight" data-i18n-aria-label="ui.credentials.highlightsPrev">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="gallery-lb-nav gallery-lb-next" id="gallery-lb-next" aria-label="Next highlight" data-i18n-aria-label="ui.credentials.highlightsNext">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="gallery-lightbox-caption">
+          <p class="gallery-lb-count" id="gallery-lb-count"></p>
+          <p class="gallery-lb-label" id="gallery-lb-label"></p>
+          <h3 id="gallery-lb-title"></h3>
+          <p class="gallery-lb-meta" id="gallery-lb-meta"></p>
+          <p class="gallery-lb-note" id="gallery-lb-note"></p>
+          <p class="gallery-lb-value" id="gallery-lb-value"></p>
+        </div>
+        <button type="button" class="gallery-lightbox-close" data-gallery-lb-close aria-label="Close" data-i18n-aria-label="ui.credentials.lbClose"><span aria-hidden="true">&times;</span></button>
+      </div>
+    </div>
+
   <!-- Footer -->
   <aside class="brand-signature" aria-labelledby="brand-signature-title">
     <div class="container">
@@ -757,10 +760,10 @@
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
   </button>
 
-  <script defer src="translations/en.js?v=executive-final-1"></script>
-  <script defer src="translations/ar.js?v=executive-final-1"></script>
-  <script defer src="translations/i18n.js?v=quality-1"></script>
-  <script defer src="app.js?v=quality-1"></script>
+  <script defer src="translations/en.js?v=production-review-1"></script>
+  <script defer src="translations/ar.js?v=production-review-1"></script>
+  <script defer src="translations/i18n.js?v=mobile-layout-1"></script>
+  <script defer src="app.js?v=mobile-layout-1"></script>
 
 </body>
 </html>
