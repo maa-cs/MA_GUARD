@@ -35,3 +35,9 @@ The approval gate is the preview and this report. Deployment and live regression
 ## Preview layout revision
 
 The public preview uses one Professional Credentials section, with the professional reference list and experience timeline removed. The Advisory Services section includes a PNG-only reference strip for the documented Saudi National Bank and Diriyah engagements. The preceding performance and browser results describe the candidate before this layout revision. [Saudi National Bank mark](https://commons.wikimedia.org/wiki/File:Saudi_National_Bank_Logo.svg), [Diriyah project mark](https://commons.wikimedia.org/wiki/File:Diriyah_Seal.svg)
+
+## Visual layout revision
+
+The hero shows the supplied four metrics, followed by a PNG technology strip and icon links for LinkedIn, Upwork, and the CV. Advisory Services follows the hero. Its eight tiles use illustrative photography and small marks that identify the relevant engagement, credential, or technology. Professional Credentials shows the six existing flagship badges. Training keeps five courses, with shorter display names and the original titles retained as supplemental text. The NEXUS partner name is used pending a verified logo.
+
+The source artwork for the social icons and technology marks comes from Devicon, Simple Icons, and the existing repository logos. The PDF document icon is the Font Awesome file-pdf icon, rasterized and colored for this layout under CC BY 4.0. Advisory photographs are generated illustrations of service areas. [Devicon assets](https://github.com/devicons/devicon), [Simple Icons assets](https://github.com/simple-icons/simple-icons), [Font Awesome license](https://fontawesome.com/license/free)

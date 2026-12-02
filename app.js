@@ -51,9 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupImageFallbacks();
   setupWhatsAppLinks();
   setupAuthoritySections();
-  document.querySelector("#tech-stack details")?.addEventListener("toggle", event => {
-    if (event.currentTarget.open) renderTechStack();
-  });
   setupScrollSpy();
   setupMobileNav();
   setupAdvisory();
@@ -62,8 +59,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupScrollReveal();
   setupBackToTop();
   initCredentials();
-  initHighlightsGallery();
-  initCarousels();
 });
 
 // Re-render every dynamic, translated section when the language changes.
@@ -721,30 +716,64 @@ const ADVISORY_FEATURED = [
   { group: "consulting", id: "validation" }
 ];
 
+const advisoryVisuals = [
+  [
+    "strategyPhoto",
+    "img/cert-badges/iso-iec-27001-senior-lead-implementer.png",
+    "PECB ISO/IEC 27001 credential"
+  ],
+  [
+    "assurancePhoto",
+    "img/logos/saudi-national-bank-reference.png",
+    "Saudi National Bank engagement reference"
+  ],
+  [
+    "resiliencePhoto",
+    "img/cert-badges/giac-certified-incident-handler-gcih.png",
+    "GIAC GCIH credential"
+  ],
+  [
+    "operationsPhoto",
+    "img/cert-badges/giac-certified-intrusion-analyst-gcia.png",
+    "GIAC GCIA credential"
+  ],
+  [
+    "architecturePhoto",
+    "img/logos/diriyah-reference.png",
+    "Diriyah project engagement reference"
+  ],
+  [
+    "trainingPhoto",
+    "img/logos/ec-council-training.png",
+    "EC-Council course authorship reference"
+  ],
+  [
+    "engineeringPhoto",
+    "img/logos/cisco-tool.png",
+    "Cisco technology reference"
+  ],
+  [
+    "validationPhoto",
+    "img/cert-badges/iso-iec-27001-lead-auditor.1.png",
+    "PECB Lead Auditor credential"
+  ]
+];
+
 function renderAdvisoryGroups() {
   const grid = document.getElementById("advisory-groups");
   if (!grid) return;
-  grid.innerHTML = ADVISORY_FEATURED.map((ref, i) => {
-    const group = advisoryGroups.find((g) => g.id === ref.group);
-    const item = group && group.items.find((it) => it.id === ref.id);
-    if (!item) return "";
-    const title = pickOr(`advisoryGroups:${ref.group}:${ref.id}:title`, item.title);
-    const desc = pickOr(`advisoryGroups:${ref.group}:${ref.id}:desc`, item.desc);
-    const cat = (window.I18n ? I18n.get(`ui.advisory.cat.${ref.group}`) : null) || (group ? group.title : "");
-    const tags = (item.tags || []).map((t) => `<span class="advisory-tag">${esc(t)}</span>`).join("");
+  grid.innerHTML = advisoryVisuals.map(([key, source, label], i) => {
+    const title = window.I18n?.get("ui.visual." + key);
     return `
-    <article class="advisory-card reveal d${i % 4}">
-      <div class="advisory-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ADVISORY_ICONS[item.icon] || ADVISORY_ICONS.shield}</svg>
-      </div>
-      <span class="advisory-cat">${esc(cat)}</span>
-      <h3>${esc(title)}</h3>
-      <p>${esc(desc)}</p>
-      ${tags ? `<div class="advisory-tags">${tags}</div>` : ""}
-    </article>`;
+      <article class="advisory-card visual-advisory-card">
+        <div class="advisory-photo advisory-photo--${i}" aria-hidden="true"></div>
+        <div class="advisory-visual-caption">
+          <h3>${esc(title)}</h3>
+          <span class="advisory-reference"><img src="${esc(source)}" alt="${esc(label)}" width="64" height="40" loading="lazy" decoding="async"></span>
+        </div>
+      </article>`;
   }).join("");
 }
-
 function renderAdvisory() {
   renderAdvisoryGroups();
 }
@@ -1429,7 +1458,7 @@ function credBadgeHtml(cert) {
 function renderCredentialCards(items) {
   const strip = document.getElementById("credentials-badge-strip");
   if (!strip) return;
-  strip.innerHTML = sortCreds(items).map((c) => credBadgeHtml(c)).join("");
+  strip.innerHTML = sortCreds(items.filter(cert => cert.featured)).map((c) => credBadgeHtml(c)).join("");
 
   const count = document.getElementById("credentials-badge-count");
   const certWord = credT("ui.credentials.certWord", "certifications");

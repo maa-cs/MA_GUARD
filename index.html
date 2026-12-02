@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=logo-references-1">
+  <link rel="stylesheet" href="styles.css?v=visual-layout-1">
 
   <!-- LCP: preload the hero portrait so the largest above-the-fold image fetches early -->
   <link rel="preload" as="image" type="image/webp" href="img/about/ma-photo-672.webp" imagesrcset="img/about/ma-photo-448.webp 448w, img/about/ma-photo-672.webp 672w, img/about/ma-photo-896.webp 896w" imagesizes="(min-width: 1025px) 400px, (min-width: 769px) 320px, 78vw">
@@ -239,11 +239,11 @@
       </a>
       <nav id="site-nav" aria-label="Main navigation" data-i18n-aria-label="ui.executive.sectionNav">
         <ul>
-          <li><a href="#why" class="nav-main-site" data-i18n="ui.nav.experience">Profile</a></li>
+          <li><a href="#tech-stack" class="nav-main-site" data-i18n="ui.visual.toolbox">Technical Expertise</a></li>
+          <li><a href="#services" class="nav-main-site" data-i18n="ui.nav.services">Advisory</a></li>
           <li><a href="#credentials" class="nav-main-site" id="nav-credentials-link" data-i18n="ui.nav.credentials">Credentials</a></li>
           <li><a href="#training" class="nav-main-site" data-i18n="ui.nav.training">Training</a></li>
           <li><a href="#innovation" class="nav-main-site" data-i18n="ui.executive.innovation">Innovation</a></li>
-          <li><a href="#services" class="nav-main-site" id="nav-services-link" data-i18n="ui.nav.services">Advisory</a></li>
           <li><a href="#contact" class="nav-main-site" id="nav-contact-link" data-i18n="ui.nav.contact">Contact</a></li>
         </ul>
       </nav>
@@ -276,11 +276,10 @@
           <h1 id="executive-name" data-i18n="ui.hero.name">Mohamed Ashraf Abdelaziz</h1>
           <p class="executive-role" data-i18n="ui.hero.role">Senior Cybersecurity Consultant &amp; Strategic Advisor</p>
           <p class="executive-statement" data-i18n="ui.executive.statement">Bridging cybersecurity strategy, technical defense, and business resilience.</p>
-          <p class="executive-summary" data-i18n="ui.executive.intro">I lead payment-security compliance programs and advise organizations on security architecture, assurance, and risk. My work draws on banking experience in security operations, incident response, and executive reporting.</p>
-          <div class="hv2-ctas executive-actions">
-            <a href="#leadership-inquiries" class="btn btn-primary" data-i18n="ui.executive.recruitment">Recruitment Inquiries</a>
-            <a href="#services" class="btn btn-secondary" data-i18n="ui.executive.consulting">Explore Advisory Services</a>
-            <a href="assets/resume/Mohamed_Abd_El_Aziz_Cybersecurity_GRC_Consultant_CV_2026.pdf" download class="executive-link" id="hv2-cta-2" data-i18n="ui.executive.cv">Download CV</a>
+          <div class="hv2-ctas executive-actions hero-icon-actions">
+            <a class="hero-icon-action" href="https://www.linkedin.com/in/mohamed-ashraf-abd-el-aziz-0990b838" aria-label="View LinkedIn profile" title="View LinkedIn profile" data-i18n-aria-label="ui.visual.linkedIn" data-i18n-title="ui.visual.linkedIn" target="_blank" rel="noopener noreferrer"><img src="img/logos/linkedin-action.png" alt="" width="128" height="128"></a>
+            <a class="hero-icon-action" href="https://www.upwork.com/freelancers/~016a8d7b3bb1b4744f" aria-label="View Upwork profile" title="View Upwork profile" data-i18n-aria-label="ui.visual.upwork" data-i18n-title="ui.visual.upwork" target="_blank" rel="noopener noreferrer"><img src="img/logos/upwork-action.png" alt="" width="128" height="128"></a>
+            <a class="hero-icon-action" href="assets/resume/Mohamed_Abd_El_Aziz_Cybersecurity_GRC_Consultant_CV_2026.pdf" aria-label="Download CV (PDF)" title="Download CV (PDF)" data-i18n-aria-label="ui.visual.cv" data-i18n-title="ui.visual.cv" id="hv2-cta-2" download><img src="img/logos/pdf-action.png" alt="" width="128" height="128"></a>
           </div>
         </div>
         <figure class="executive-portrait">
@@ -291,137 +290,45 @@
           <figcaption data-i18n="ui.executive.status">Based in Saudi Arabia · Available for international opportunities</figcaption>
         </figure>
       </div>
-      <div class="hv2-metrics" role="list" aria-label="Experience, GIAC credentials, and frameworks at a glance" data-i18n-aria-label="ui.hero.metricsAria">
-            <div class="hv2-metric" role="listitem">
-              <strong id="hero-metric-years">10+</strong>
-              <span data-i18n="ui.hero.metricYears">Years of Experience</span>
-            </div>
-            <div class="hv2-metric hv2-metric--credentials" role="listitem">
-              <strong><bdi>GCIH · GCIA</bdi></strong>
-              <span data-i18n="ui.executive.metricDefense">GIAC credentials</span>
-            </div>
-            <div class="hv2-metric" role="listitem">
-              <strong>6</strong>
-              <span data-i18n="ui.hero.metricFrameworks">Frameworks</span>
-            </div>
-
-          </div>
-      <div class="executive-frameworks">
-        <p data-i18n="ui.executive.focus">Frameworks &amp; standards</p>
-        <ul aria-label="SAMA CSF, PCI DSS, ISO/IEC 27001, SOC 2, NCA ECC and NIST CSF">
-          <li><bdi>SAMA CSF</bdi></li><li><bdi>PCI DSS</bdi></li><li><bdi>ISO/IEC 27001</bdi></li>
-          <li><bdi>SOC 2</bdi></li><li><bdi>NCA ECC</bdi></li><li><bdi>NIST CSF</bdi></li>
+      <div class="hv2-metrics" role="list" aria-label="Career and technical highlights" data-i18n-aria-label="ui.visual.stats">
+        <div class="hv2-metric" role="listitem"><strong><bdi>10+</bdi></strong><span data-i18n="ui.visual.yearsCyber">years in cybersecurity</span></div>
+        <div class="hv2-metric" role="listitem"><strong><bdi>12+</bdi></strong><span data-i18n="ui.visual.led">security professionals led across five counties</span></div>
+        <div class="hv2-metric" role="listitem"><strong><bdi>15+</bdi></strong><span data-i18n="ui.visual.tools">technical tools</span></div>
+        <div class="hv2-metric" role="listitem"><strong><bdi>6+</bdi></strong><span data-i18n="ui.visual.frameworks">frameworks</span></div>
+      </div>
+      <div class="hero-technology" id="tech-stack" role="group" aria-labelledby="hero-technology-title">
+        <h2 id="hero-technology-title" data-i18n="ui.visual.toolbox">Technical Expertise</h2>
+        <ul class="technology-logos">
+          <li><img src="img/logos/aws-tool.png" alt="Amazon Web Services" title="Amazon Web Services" width="256" height="128" loading="lazy" decoding="async"></li>
+          <li><img src="img/logos/cisco-tool.png" alt="Cisco" title="Cisco" width="256" height="128" loading="lazy" decoding="async"></li>
+          <li><img src="img/logos/fortinet-tool.png" alt="Fortinet" title="Fortinet" width="256" height="128" loading="lazy" decoding="async"></li>
+          <li><img src="img/logos/paloalto-tool.png" alt="Palo Alto Networks" title="Palo Alto Networks" width="256" height="128" loading="lazy" decoding="async"></li>
+          <li><img src="img/logos/splunk-tool.png" alt="Splunk" title="Splunk" width="256" height="128" loading="lazy" decoding="async"></li>
+          <li><img src="img/logos/qualys-tool.png" alt="Qualys" title="Qualys" width="256" height="128" loading="lazy" decoding="async"></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="why" class="main-section" aria-labelledby="why-hdr-title">
+  <section id="services" class="services-section main-section">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header reveal" id="projects">
 
-        <h2  id="why-hdr-title" data-i18n="ui.whyHdr.title">Executive Profile</h2>
-        <p  id="why-hdr-desc" data-i18n="ui.whyHdr.desc">I bring together financial-sector security operations, incident response, regulatory readiness, and enterprise advisory. My professional experience includes banking, higher education, and satellite communications.</p>
+        <h2  id="services-hdr-title" data-i18n="ui.servicesHdr.title">Advisory Services</h2>
       </div>
-
-      <h3 id="capabilities-title" data-i18n="ui.executive.capabilities">Professional Capabilities</h3>
-      <div class="executive-grid">
-        <article>
-          <h4 data-i18n="ui.executive.strategy">Cybersecurity Strategy &amp; Leadership</h4>
-          <p data-i18n="ui.executive.strategyDesc">Security strategy, governance models, transformation roadmaps and stakeholder engagement.</p>
-        </article>
-        <article>
-          <h4 data-i18n="ui.executive.grc">Governance, Risk &amp; Compliance</h4>
-          <p data-i18n="ui.executive.grcDesc">SAMA CSF, NCA, ISO 27001, PCI DSS, SOC 2 and risk management.</p>
-        </article>
-        <article>
-          <h4 data-i18n="ui.executive.response">Incident Response &amp; Cyber Resilience</h4>
-          <p data-i18n="ui.executive.responseDesc">Incident handling, response readiness, crisis management and recovery planning.</p>
-        </article>
-        <article>
-          <h4 data-i18n="ui.executive.defense">Security Operations &amp; Cyber Defense</h4>
-          <p data-i18n="ui.executive.defenseDesc">Intrusion analysis, network security monitoring, threat detection and defensive security.</p>
-        </article>
-        <article>
-          <h4 data-i18n="ui.executive.assurance">Audit &amp; Security Assurance</h4>
-          <p data-i18n="ui.executive.assuranceDesc">Security assessments, control effectiveness, audit coordination and remediation.</p>
-        </article>
-        <article>
-          <h4 data-i18n="ui.executive.development">Advisory &amp; Capability Development</h4>
-          <p data-i18n="ui.executive.developmentDesc">Strategic consulting, professional training, course development and security awareness.</p>
-        </article>
-      </div>
+      <div class="advisory-groups visual-advisory-grid" id="advisory-groups"></div>
     </div>
   </section>
 
-  <section id="credentials" class="main-section credentials-section">
+
+  <section id="credentials" class="main-section credentials-section" aria-labelledby="credentials-hdr-title">
     <div class="container">
-      <div class="section-header reveal">
-
-        <h2  id="credentials-hdr-title" data-i18n="ui.credentialsHdr.title">Professional Credentials</h2>
-        <p  id="credentials-hdr-desc" data-i18n="ui.credentialsHdr.desc">Professional certifications and selected achievements, including banking PCI DSS recognition and industry contributions.</p>
-        <a class="section-shortcut" href="#training" data-i18n="ui.credentials.trainingLink">View courses I developed</a>
+      <div class="section-header">
+        <h2 id="credentials-hdr-title" data-i18n="ui.credentialsHdr.title">Professional Credentials</h2>
+        <p data-i18n="ui.credentials.featuredHdr">Flagship Certifications</p>
       </div>
-
-      <!-- Credentials showcase: single-row badge wall + highlights -->
-      <div class="credential-focus">
-        <h3 id="credential-focus-title" data-i18n="ui.executive.credentialFocus">Featured credentials</h3>
-        <ul>
-          <li><span data-i18n="ui.executive.credentialIncident">GIAC Certified Incident Handler (GCIH)</span><span class="credential-focus-detail" data-i18n="ui.executive.credentialIncidentFocus">Incident handling and response</span></li>
-          <li><span data-i18n="ui.executive.credentialIntrusion">GIAC Certified Intrusion Analyst (GCIA)</span><span class="credential-focus-detail" data-i18n="ui.executive.credentialIntrusionFocus">Network monitoring and intrusion analysis</span></li>
-          <li><span data-i18n="ui.executive.credentialIso">PECB ISO/IEC 27001 Lead Auditor &amp; Lead Implementer</span><span class="credential-focus-detail" data-i18n="ui.executive.credentialIsoFocus">Information security management system audit and implementation</span></li>
-        </ul>
-      </div>
-      <div class="cred-layout reveal">
-
-        <!-- Certification badge wall (single-row carousel, rendered by app.js) -->
-        <div class="cred-badge-gallery" id="credentials-badge-block">
-          <div class="cred-wall-head">
-            <span class="cred-wall-title" data-i18n="ui.credentials.featuredHdr">Flagship Certifications</span>
-            <div class="carousel-controls">
-              <button type="button" class="carousel-arrow carousel-arrow--prev" id="cred-carousel-prev" aria-label="Previous certifications" data-i18n-aria-label="ui.credentials.credsPrev">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <button type="button" class="carousel-arrow carousel-arrow--next" id="cred-carousel-next" aria-label="Next certifications" data-i18n-aria-label="ui.credentials.credsNext">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="cred-badge-strip" id="credentials-badge-strip" role="group" aria-label="Flagship Certifications" data-i18n-aria-label="ui.credentials.featuredHdr" tabindex="0">
-            <!-- .cred-badge-card items rendered by app.js -->
-          </div>
-          <div class="cred-badge-caption">
-            <span class="cred-badge-count" id="credentials-badge-count" aria-hidden="true"></span>
-          </div>
-          <div class="credential-issuer-links">
-            <a href="https://www.pecb.com/en/verify" target="_blank" rel="noopener noreferrer" data-i18n="ui.executive.pecbVerify">PECB verification</a>
-            <a href="https://www.giac.org/verify" target="_blank" rel="noopener noreferrer" data-i18n="ui.executive.giacVerify">GIAC verification</a>
-          </div>
-        </div>
-
-        <!-- Professional & academic highlights -->
-        <div class="cred-block" id="highlights">
-          <div class="cred-block-head">
-            <div class="cred-block-title">
-
-              <h3 class="cred-col-heading" id="cred-highlights-hdr" data-i18n="ui.credentials.highlightsHdr">Professional &amp; Academic Highlights</h3>
-            </div>
-            <div class="carousel-controls">
-              <button type="button" class="carousel-arrow carousel-arrow--prev" id="highlight-carousel-prev" aria-label="Previous highlight" data-i18n-aria-label="ui.credentials.highlightsPrev">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <button type="button" class="carousel-arrow carousel-arrow--next" id="highlight-carousel-next" aria-label="Next highlight" data-i18n-aria-label="ui.credentials.highlightsNext">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="gallery-grid" id="highlights-gallery" tabindex="0">
-            <!-- .gallery-card items rendered by app.js from data/gallery.json -->
-          </div>
-        </div>
-      </div>
+      <div class="cred-badge-strip flagship-grid" id="credentials-badge-strip" role="group" aria-label="Flagship Certifications" data-i18n-aria-label="ui.credentials.featuredHdr"></div>
     </div>
-
   </section>
 
   <section id="training" class="main-section section-alt" aria-labelledby="training-title">
@@ -429,29 +336,26 @@
       <div class="section-header">
         <h2 id="training-title" data-i18n="ui.training">Training &amp; Industry Contributions</h2>
       </div>
-      <div class="training-grid">
-        <article class="training-partner">
-          <h3 data-i18n="ui.executive.trainingTitle">EC-Council Course Authorship</h3>
-          <p class="executive-organization" data-i18n="ui.executive.instructor">EC-Council Certified Instructor</p>
-          <p data-i18n="ui.trainingEcDesc">I authored the training materials for both courses under publishing and distribution agreements with EC-Council.</p>
-          <ul class="training-courses">
-            <li>
-              <h4><bdi lang="en" dir="ltr">Practical GRC Risk Scoring &amp; Decision-Making</bdi></h4>
-              <p data-i18n="ui.trainingCourseDesc">Practical methods for scoring risks, prioritizing treatment, and informing decisions.</p>
-            </li>
-            <li>
-              <h4><bdi lang="en" dir="ltr">Fortifying Organizational Cybersecurity with NIST CSF 2.0</bdi></h4>
-              <p data-i18n="ui.trainingNistCourseDesc">Applying the NIST Cybersecurity Framework 2.0 to strengthen organizational cybersecurity.</p>
-            </li>
+      <div class="training-grid course-showcase">
+        <article class="training-partner course-partner">
+          <div class="course-partner-brand">
+            <img src="img/logos/ec-council-training.png" alt="EC-Council" width="256" height="128" loading="lazy" decoding="async">
+            <h3 data-i18n="ui.visual.author">Course author</h3>
+          </div>
+          <ul class="course-tiles">
+            <li title="Practical GRC Risk Scoring &amp; Decision-Making"><span data-i18n="ui.visual.grcCourse">Practical GRC Risk Scoring</span></li>
+            <li title="Fortifying Organizational Cybersecurity with NIST CSF 2.0"><span data-i18n="ui.visual.nistCourse">Cybersecurity with NIST CSF 2.0</span></li>
           </ul>
         </article>
-        <article class="training-partner">
-          <h3><bdi lang="en" dir="ltr">NEXUS Integrated Solutions</bdi></h3>
-          <p data-i18n="ui.trainingNexusDesc">I developed training materials for these three courses in collaboration with Canada-based NEXUS Integrated Solutions.</p>
-          <ul class="training-courses">
-            <li><bdi lang="en" dir="ltr">Asset Security and Penetration Testing</bdi></li>
-            <li><bdi lang="en" dir="ltr">Security Assurance Validation and Testing</bdi></li>
-            <li><bdi lang="en" dir="ltr">Project Management in IT</bdi></li>
+        <article class="training-partner course-partner">
+          <div class="course-partner-brand">
+            <h3><bdi lang="en" dir="ltr">NEXUS Integrated Solutions</bdi></h3>
+            <p data-i18n="ui.visual.contributor">Course contributor</p>
+          </div>
+          <ul class="course-tiles">
+            <li title="Asset Security and Penetration Testing"><span data-i18n="ui.visual.assetCourse">Asset Security &amp; Penetration Testing</span></li>
+            <li title="Security Assurance Validation and Testing"><span data-i18n="ui.visual.assuranceCourse">Security Testing &amp; Validation</span></li>
+            <li title="Project Management in IT"><span data-i18n="ui.visual.projectCourse">IT Project Management</span></li>
           </ul>
         </article>
       </div>
@@ -475,37 +379,7 @@
     </div>
   </section>
 
-  <section id="services" class="services-section main-section">
-    <div class="container">
-      <div class="section-header reveal">
 
-        <h2  id="services-hdr-title" data-i18n="ui.servicesHdr.title">Advisory Services</h2>
-        <p  id="services-hdr-desc" data-i18n="ui.servicesHdr.desc">Get support with a security roadmap, an assessment, or a review of your technical and operational controls. Each engagement starts with the decisions your team needs to make.</p>
-      </div>
-      <div class="advisory-groups" id="advisory-groups"></div>
-      <div class="engagement-references" id="projects" role="group" aria-labelledby="engagement-references-title">
-        <h3 id="engagement-references-title" data-i18n="ui.executive.engagementReferences">Engagement References</h3>
-        <ul class="engagement-logo-list">
-          <li><img src="img/logos/saudi-national-bank-reference.png" alt="Saudi National Bank" data-i18n-alt="ui.executive.snbReference" width="330" height="88" loading="lazy" decoding="async"></li>
-          <li><img src="img/logos/diriyah-reference.png" alt="Diriyah project" data-i18n-alt="ui.executive.diriyahReference" width="330" height="106" loading="lazy" decoding="async"></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="tech-stack" class="main-section section-alt">
-    <div class="container">
-      <div class="section-header reveal">
-
-        <h2  id="tech-stack-hdr-title" data-i18n="ui.techStackHdr.title">Technical Expertise</h2>
-        <p  id="tech-stack-hdr-desc" data-i18n="ui.techStackHdr.desc">My technical work spans network engineering, security monitoring and intrusion analysis, infrastructure hardening, and identity and access controls.</p>
-      </div>
-      <details class="tools-details">
-        <summary data-i18n="ui.techStackHdr.expand">View technical toolkit</summary>
-        <div class="tech-stack-grid" id="tech-stack-grid"></div>
-      </details>
-    </div>
-  </section>
 
   <!-- 9. Contact -->
   <section id="contact" class="contact-section main-section">
@@ -610,35 +484,6 @@
 
   </main>
 
-  <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="gallery-lb-title" hidden>
-      <div class="gallery-lightbox-backdrop" data-gallery-lb-close></div>
-      <div class="gallery-lightbox-panel">
-        <div class="gallery-lightbox-stage" id="gallery-lb-stage">
-          <img id="gallery-lb-image" alt="">
-          <p class="gallery-lb-missing" data-i18n="ui.credentials.lbMissing">Image not available</p>
-          <button type="button" class="gallery-lb-zoom" id="gallery-lb-zoom" aria-label="Toggle zoom" data-i18n-aria-label="ui.credentials.lbZoom">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
-          </button>
-          <button type="button" class="gallery-lb-nav gallery-lb-prev" id="gallery-lb-prev" aria-label="Previous highlight" data-i18n-aria-label="ui.credentials.highlightsPrev">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <button type="button" class="gallery-lb-nav gallery-lb-next" id="gallery-lb-next" aria-label="Next highlight" data-i18n-aria-label="ui.credentials.highlightsNext">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-        <div class="gallery-lightbox-caption">
-          <p class="gallery-lb-count" id="gallery-lb-count"></p>
-          <p class="gallery-lb-label" id="gallery-lb-label"></p>
-          <h3 id="gallery-lb-title"></h3>
-          <p class="gallery-lb-meta" id="gallery-lb-meta"></p>
-          <p class="gallery-lb-note" id="gallery-lb-note"></p>
-          <p class="gallery-lb-value" id="gallery-lb-value"></p>
-        </div>
-        <button type="button" class="gallery-lightbox-close" data-gallery-lb-close aria-label="Close" data-i18n-aria-label="ui.credentials.lbClose"><span aria-hidden="true">&times;</span></button>
-      </div>
-    </div>
-
-  <!-- Footer -->
   <aside class="brand-signature" aria-labelledby="brand-signature-title">
     <div class="container">
       <p class="executive-kicker" data-i18n="ui.executive.signatureLabel">MA GUARD — SIGNATURE AUTHORITY</p>
@@ -660,10 +505,10 @@
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
   </button>
 
-  <script defer src="translations/en.js?v=logo-references-1"></script>
-  <script defer src="translations/ar.js?v=logo-references-1"></script>
-  <script defer src="translations/i18n.js?v=logo-references-1"></script>
-  <script defer src="app.js?v=logo-references-1"></script>
+  <script defer src="translations/en.js?v=visual-layout-1"></script>
+  <script defer src="translations/ar.js?v=visual-layout-1"></script>
+  <script defer src="translations/i18n.js?v=visual-layout-1"></script>
+  <script defer src="app.js?v=visual-layout-1"></script>
 
 </body>
 </html>

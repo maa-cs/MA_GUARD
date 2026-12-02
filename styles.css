@@ -4946,3 +4946,124 @@ html.awaiting-arabic body { display: none; }
   block-size: 3.25rem;
   object-fit: contain;
 }
+
+/* Visual portfolio layout */
+.executive-hero .hv2-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.executive-hero .hv2-metric span { text-transform: none; letter-spacing: 0; }
+.hero-icon-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.hero-icon-action {
+  display: grid;
+  place-items: center;
+  inline-size: 3.55rem;
+  block-size: 3.55rem;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-md);
+  background: #F7F8FA;
+}
+.hero-icon-action:hover { border-color: var(--accent-cyan); }
+.hero-icon-action img { inline-size: 2.45rem; block-size: 2.45rem; object-fit: contain; }
+.hero-technology { margin-block-start: 1.4rem; }
+.hero-technology h2 { font-size: .9rem; margin-block-end: .6rem; }
+.technology-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  list-style: none;
+  padding: 0;
+}
+.technology-logos li, .advisory-reference, .course-partner-brand img {
+  background: #F7F8FA;
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-sm);
+}
+.technology-logos img { display: block; inline-size: 4.85rem; block-size: 2.55rem; object-fit: contain; }
+
+.visual-advisory-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.visual-advisory-grid .visual-advisory-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.visual-advisory-card::before { display: none; }
+.advisory-photo {
+  aspect-ratio: 1;
+  background-color: var(--bg-slate-light);
+  background-image: url("img/advisory-photo-grid.webp");
+  background-size: 400% 200%;
+  background-repeat: no-repeat;
+}
+.advisory-photo--0 { background-position: 0 0; }
+.advisory-photo--1 { background-position: 33.3333% 0; }
+.advisory-photo--2 { background-position: 66.6667% 0; }
+.advisory-photo--3 { background-position: 100% 0; }
+.advisory-photo--4 { background-position: 0 100%; }
+.advisory-photo--5 { background-position: 33.3333% 100%; }
+.advisory-photo--6 { background-position: 66.6667% 100%; }
+.advisory-photo--7 { background-position: 100% 100%; }
+.advisory-visual-caption {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem;
+  padding: .75rem;
+}
+.visual-advisory-card .advisory-visual-caption h3 {
+  margin: 0;
+  color: var(--text-white);
+  font-size: clamp(.83rem, 1.5vw, 1rem);
+  line-height: 1.35;
+}
+.advisory-reference { flex: 0 0 2.7rem; }
+.advisory-reference img { display: block; inline-size: 100%; block-size: 1.85rem; object-fit: contain; padding: .18rem; }
+
+.cred-badge-strip.flagship-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  overflow: visible;
+  padding: 0;
+}
+.flagship-grid .cred-badge-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-md);
+}
+
+.course-partner-brand { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .85rem; }
+.course-partner-brand h3 { margin: 0; }
+.course-partner-brand img { inline-size: 7.5rem; block-size: 3rem; object-fit: contain; }
+.course-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: .7rem;
+  list-style: none;
+  padding: 0;
+  margin-block: .85rem 0;
+}
+.course-tiles li {
+  display: grid;
+  align-content: center;
+  min-block-size: 4.5rem;
+  padding: .75rem;
+  background: var(--bg-slate-light);
+  border-inline-start: 2px solid #B69A60;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (max-width: 1024px) {
+  .cred-badge-strip.flagship-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .executive-hero .hv2-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visual-advisory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .cred-badge-strip.flagship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .advisory-reference { flex: none; inline-size: 3rem; }
+  .advisory-visual-caption { align-items: start; flex-direction: column; }
+  .technology-logos img { inline-size: 4.1rem; }
+}
