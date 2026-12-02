@@ -15,6 +15,73 @@ window.MAA_I18N.en = {
   },
 
   ui: {
+    aboutMe: {"title":"About Me","body":"I bring together cybersecurity expertise, banking experience, and strategic thinking to help organizations manage risk, strengthen security, and navigate regulatory complexity. Combining hands-on technical experience with a Master’s degree in Engineering and internationally recognized certifications, I transform complex security challenges into practical solutions that protect business value, build trust, and enable sustainable growth."},
+    serviceDomains: {
+      "title": "Advisory & Professional Services",
+      "subtitle": "From cybersecurity strategy to technical execution.",
+      "details": "Scope and professional evidence",
+      "engagement": "Professional experience",
+      "credentials": "Supporting credentials",
+      "frameworks": "Frameworks",
+      "technology": "Technologies",
+      "viewCredentials": "View flagship credentials",
+      "viewTraining": "Explore training and research",
+      "strategy": [
+        "Cybersecurity Strategy, Governance & Assurance",
+        "Translate business priorities and regulatory obligations into a security roadmap, clear control ownership, and evidence for audits.",
+        [
+          "Security strategy",
+          "Enterprise risk",
+          "Audit readiness",
+          "Control assurance"
+        ],
+        "Maturity assessments, ISMS implementation and internal auditing, policy design, control testing, third-party risk, and remediation tracking."
+      ],
+      "defense": [
+        "Cyber Defense, Incident Response & Resilience",
+        "Improve threat visibility, prepare teams to respond, and strengthen continuity during security incidents.",
+        [
+          "Security operations",
+          "Incident readiness",
+          "Intrusion analysis",
+          "Resilience"
+        ],
+        "SOC capability reviews, playbooks, monitoring coverage, SIEM and log analysis, incident handling, and digital forensics."
+      ],
+      "architecture": [
+        "Security Architecture, Engineering & Technology Advisory",
+        "Guide technology decisions and strengthen the design of networks, identities, and infrastructure.",
+        [
+          "Architecture reviews",
+          "Network segmentation",
+          "Identity and access",
+          "Hardening"
+        ],
+        "Review network access control, MFA, endpoint protection, secure configuration, and technology integration."
+      ],
+      "exposure": [
+        "Security Assessment & Exposure Management",
+        "Identify technical weaknesses and give teams a clear remediation plan based on business risk.",
+        [
+          "Vulnerability assessment",
+          "Firewall reviews",
+          "Security baselines",
+          "Remediation"
+        ],
+        "Review configurations and infrastructure, coordinate penetration testing, validate findings, and prioritize remediation."
+      ],
+      "education": [
+        "Cybersecurity Education, Training & Research",
+        "Build practical security skills through training, course development, and applied research.",
+        [
+          "Course development",
+          "Security awareness",
+          "Workshops",
+          "Applied research"
+        ],
+        "Develop practitioner training and awareness programs, deliver governance and incident-response workshops, and mentor security professionals."
+      ]
+    },
     visual: {
       stats: "Career and technical highlights",
       yearsCyber: "years in cybersecurity",

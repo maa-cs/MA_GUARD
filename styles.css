@@ -4962,23 +4962,7 @@ html.awaiting-arabic body { display: none; }
 }
 .hero-icon-action:hover { border-color: var(--accent-cyan); }
 .hero-icon-action img { inline-size: 2.45rem; block-size: 2.45rem; object-fit: contain; }
-.hero-technology { margin-block-start: 1.4rem; }
-.hero-technology h2 { font-size: .9rem; margin-block-end: .6rem; }
-.technology-logos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem;
-  list-style: none;
-  padding: 0;
-}
-.technology-logos li, .advisory-reference, .course-partner-brand img {
-  background: #F7F8FA;
-  border: 1px solid var(--border-slate);
-  border-radius: var(--radius-sm);
-}
-.technology-logos img { display: block; inline-size: 4.85rem; block-size: 2.55rem; object-fit: contain; }
-
-.visual-advisory-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.visual-advisory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
 .visual-advisory-grid .visual-advisory-card {
   padding: 0;
   overflow: hidden;
@@ -5002,23 +4986,6 @@ html.awaiting-arabic body { display: none; }
 .advisory-photo--5 { background-position: 33.3333% 100%; }
 .advisory-photo--6 { background-position: 66.6667% 100%; }
 .advisory-photo--7 { background-position: 100% 100%; }
-.advisory-visual-caption {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: space-between;
-  gap: .45rem;
-  padding: .75rem;
-}
-.visual-advisory-card .advisory-visual-caption h3 {
-  margin: 0;
-  color: var(--text-white);
-  font-size: clamp(.83rem, 1.5vw, 1rem);
-  line-height: 1.35;
-}
-.advisory-reference { flex: 0 0 2.7rem; }
-.advisory-reference img { display: block; inline-size: 100%; block-size: 1.85rem; object-fit: contain; padding: .18rem; }
-
 .cred-badge-strip.flagship-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -5059,11 +5026,33 @@ html.awaiting-arabic body { display: none; }
 }
 @media (max-width: 768px) {
   .executive-hero .hv2-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .visual-advisory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
 }
 @media (max-width: 480px) {
   .cred-badge-strip.flagship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .advisory-reference { flex: none; inline-size: 3rem; }
   .advisory-visual-caption { align-items: start; flex-direction: column; }
-  .technology-logos img { inline-size: 4.1rem; }
+}
+
+.portfolio-about { background: var(--card-bg); }
+.portfolio-about .container { max-inline-size: 76rem; }
+.portfolio-about p { max-inline-size: 72ch; margin-block-end: 0; line-height: 1.8; }
+
+.service-card-body { padding: clamp(1rem, 2.2vw, 1.4rem); }
+.service-card-icon { color: var(--accent-cyan); margin-block-end: .65rem; }
+.service-card-body h3 { margin-block-end: .65rem; font-size: 1.1rem; line-height: 1.35; }
+.service-card-body p, .service-card-body dd { line-height: 1.65; }
+.service-tags { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 1rem 0; list-style: none; }
+.service-tags li { border: 1px solid var(--border-slate); border-radius: .3rem; padding: .22rem .5rem; font-size: .82rem; }
+.service-marks { display: flex; gap: .4rem; margin-block-end: .75rem; }
+.service-marks img { inline-size: 4rem; block-size: 2.5rem; object-fit: contain; background: #f7f8fa; border-radius: .3rem; padding: .2rem; }
+.service-card-body details { border-block-start: 1px solid var(--border-slate); }
+.service-card-body summary { cursor: pointer; padding-block: .7rem; min-block-size: 2.75rem; font-weight: 600; }
+.service-card-body dt { font-weight: 600; margin-block-start: .75rem; }
+.service-card-body dd { margin: .15rem 0 0; }
+.service-card-body details a { display: block; text-decoration: underline; margin-block-start: .75rem; }
+@media (max-width: 980px) {
+  .visual-advisory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 590px) {
+  .visual-advisory-grid { grid-template-columns: minmax(0, 1fr); }
 }
