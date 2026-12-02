@@ -4916,3 +4916,33 @@ html.awaiting-arabic body { display: none; }
     }
   }
 }
+
+.engagement-references {
+  margin-block-start: 2.5rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--border-slate);
+}
+.engagement-logo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  list-style: none;
+  margin-block-start: .85rem;
+  padding: 0;
+}
+.engagement-logo-list li {
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, 12rem);
+  min-block-size: 5rem;
+  padding: .75rem 1rem;
+  background: #F7F8FA;
+  border: 1px solid var(--border-slate);
+  border-radius: var(--radius-md);
+}
+.engagement-logo-list img {
+  display: block;
+  inline-size: 100%;
+  block-size: 3.25rem;
+  object-fit: contain;
+}

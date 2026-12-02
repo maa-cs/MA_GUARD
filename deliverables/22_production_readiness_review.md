@@ -31,3 +31,7 @@ Edge checks passed in English and Arabic RTL at 1440, 390, and 320 px, with both
 The selected case filter now uses navy text on gold in dark mode. Open dialogs suppress background interaction. Axe WCAG checks of the homepage and open case dialog returned zero violations in the tested views. Browser checks also verified the canonical URL, profile schema, image alternatives, and safe external-link attributes. The contact form prepares a draft for the visitor’s email provider; the tests sent no email. This audit does not establish full WCAG conformance or real-user performance.
 
 The approval gate is the preview and this report. Deployment and live regression checks follow approval.
+
+## Preview layout revision
+
+The public preview uses one Professional Credentials section, with the professional reference list and experience timeline removed. The Advisory Services section includes a PNG-only reference strip for the documented Saudi National Bank and Diriyah engagements. The preceding performance and browser results describe the candidate before this layout revision. [Saudi National Bank mark](https://commons.wikimedia.org/wiki/File:Saudi_National_Bank_Logo.svg), [Diriyah project mark](https://commons.wikimedia.org/wiki/File:Diriyah_Seal.svg)

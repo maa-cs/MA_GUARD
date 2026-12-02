@@ -16,6 +16,9 @@ window.MAA_I18N.en = {
 
   ui: {
     executive: {
+      engagementReferences: "Engagement References",
+      snbReference: "Saudi National Bank",
+      diriyahReference: "Diriyah project",
       hisn: "HISN CS is my independent cybersecurity innovation project. I welcome conversations with practitioners and potential partners as I develop it.",
       researchDescription: "Presented at the 4th International Conference on Advanced Technology and Applied Sciences (ICaTAS), September 2019. The research examined energy consumption in mobile ad hoc networks as part of my MSc in Communication & Electronic Engineering.",
       researchTitle: "Academic Research",
@@ -46,18 +49,11 @@ window.MAA_I18N.en = {
       bank: "Supervisor",
       latestScope: "Lead PCI DSS compliance and audit programs for financial institutions in Saudi Arabia and the UAE. Conduct security architecture reviews, multi-framework assessments, and security awareness programs.",
       latestPeriod: "May 2024–Present",
-      careerLink: "View professional experience",
       consulting: "Explore Advisory Services",
       recruitment: "Recruitment Inquiries",
-      referencepecb: "PECB ISO/IEC 27001",
-      referencenice: "NICE Cybersecurity Workforce Framework",
-      referencenist: "NIST Cybersecurity Framework 2.0",
-      referencegcia: "GIAC GCIA — Certified Intrusion Analyst",
-      referencegcih: "GIAC GCIH — Certified Incident Handler",
       signatureTopics: "Cybersecurity · Risk · Governance · Defense · Resilience",
       signature: "Strategic Vision. Technical Depth. Trusted Advisory.",
       signatureLabel: "MA GUARD — SIGNATURE AUTHORITY",
-      referenceHeading: "Professional References",
       developmentDesc: "Strategic consulting, professional training, course development and security awareness.",
       development: "Advisory & Capability Development",
       assuranceDesc: "Security assessments, control effectiveness, audit coordination and remediation.",

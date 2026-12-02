@@ -57,7 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupScrollSpy();
   setupMobileNav();
   setupAdvisory();
-  setupCaseStudies();
   setupFormValidation();
   setupScrollEffects();
   setupScrollReveal();
@@ -71,17 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
 function refreshAll() {
   renderAdvisory();
   setupAuthoritySections();
-  if (window.SITE_FLAGS && window.SITE_FLAGS.showProjects) {
-    renderCaseFilters();
-    renderCaseGrid();
-    updateCaseUI();
-    updateClearBtn();
-  }
   revealRendered();
-  const modal = document.getElementById("case-modal");
-  if (modal && !modal.hidden && activeCaseId) {
-    openCaseModal(activeCaseId);
-  }
 }
 
 // Re-rendered cards carry .reveal (opacity: 0) — ensure none get stuck hidden.

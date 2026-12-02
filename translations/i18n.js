@@ -149,7 +149,8 @@
         var attrMaps = [
           ["data-i18n-placeholder", "placeholder"],
           ["data-i18n-title", "title"],
-          ["data-i18n-aria-label", "aria-label"]
+          ["data-i18n-aria-label", "aria-label"],
+          ["data-i18n-alt", "alt"]
         ];
         for (var a = 0; a < attrMaps.length; a++) {
           var attr = attrMaps[a][0];
