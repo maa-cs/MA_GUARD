@@ -663,24 +663,12 @@ function renderAdvisory() {
   const grid = document.getElementById("advisory-groups");
   if (!grid) return;
   const copy = I18n.get("ui.serviceDomains");
-  const expanded = new Set([...grid.querySelectorAll("details[open]")].map(item => item.id));
   grid.innerHTML = serviceDomains.map(service => {
-    const [title, description, tags, scope] = copy[service.id];
-    const panelId = "scope-" + service.id;
+    const [title, description, tags] = copy[service.id];
     const references = service.experience.map(id => serviceExperience[id]);
     const marks = references.filter(ref => ref.image).map(({ image, label }) =>
       `<img src="${esc(image)}" alt="${esc(label)}" width="64" height="40" loading="lazy" decoding="async">`
     ).join("");
-    const credentialNames = service.credentials.map(id => {
-      const cert = CRED_BADGES_FALLBACK.find(item => item.id === id);
-      return pickOr("certifications:" + id + ":title", cert.title);
-    });
-    const facts = [
-      [copy.engagement, references.map(ref => ref.label)],
-      [copy.credentials, credentialNames],
-      [copy.frameworks, service.frameworks],
-      [copy.technology, service.technologies]
-    ];
     return `
       <article class="advisory-card visual-advisory-card">
         <div class="advisory-photo advisory-photo--${service.photo}" aria-hidden="true"></div>
@@ -690,15 +678,6 @@ function renderAdvisory() {
           <p>${esc(description)}</p>
           <ul class="service-tags">${tags.map(tag => `<li>${esc(tag)}</li>`).join("")}</ul>
           ${marks ? `<div class="service-marks">${marks}</div>` : ""}
-          <details id="${panelId}" ${expanded.has(panelId) ? "open" : ""}>
-            <summary>${esc(copy.details)}</summary>
-            <p>${esc(scope)}</p>
-            <dl>${facts.filter(([, values]) => values?.length).map(([label, values]) =>
-              `<dt>${esc(label)}</dt><dd>${values.map(value => `<bdi>${esc(value)}</bdi>`).join(" &middot; ")}</dd>`
-            ).join("")}</dl>
-            ${service.related ? `<a href="#training">${esc(copy.viewTraining)}</a>` : ""}
-            <a href="#credentials">${esc(copy.viewCredentials)}</a>
-          </details>
         </div>
       </article>`;
   }).join("");
