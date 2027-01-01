@@ -124,3 +124,9 @@ html[dir="rtl"] .executive-hero .executive-kicker { letter-spacing: normal; }
 /* Mirror the hero portrait for English only; Arabic retains the original orientation. */
 html[lang="en"] .executive-hero .executive-portrait .hv2-portrait-img { transform: scaleX(-1); }
 html[lang="ar"] .executive-hero .executive-portrait .hv2-portrait-img { transform: none; }
+
+/* Keep the full uppercase English wordmark readable in the compact header. */
+html[lang="en"] .editorial-brand-name { font-size: clamp(1.02rem, 1.42vw, 1.4rem); }
+@media (max-width: 380px) {
+  html[lang="en"] .editorial-brand-name { max-inline-size: 9rem; white-space: normal; font-size: .94rem; }
+}

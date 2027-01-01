@@ -16,10 +16,11 @@ window.MAA_I18N.en = {
 
   ui: {
     editorial: {
-      "brand": "Mohamed Ashraf",
+      "brand": "MOHAMED ABDELAZIZ",
+      "portraitAlt": "MOHAMED ABDELAZIZ, Cybersecurity & GRC Professional",
       "kicker": "CYBERSECURITY & GRC · STRATEGIC ADVISORY",
       "headline": "Cybersecurity that protects business value and earns trust.",
-      "summary": "I’m Mohamed Ashraf Abdelaziz, a senior cybersecurity consultant and strategic advisor. I help regulated organizations turn security, governance and compliance into practical decisions, informed by banking experience and technical expertise.",
+      "summary": "I’m MOHAMED ABDELAZIZ, a senior cybersecurity consultant and strategic advisor. I help regulated organizations turn security, governance and compliance into practical decisions, informed by banking experience and technical expertise.",
       "consult": "Request a consultation",
       "explore": "Explore advisory services",
       "pathways": "Explore the portfolio",
@@ -216,9 +217,9 @@ window.MAA_I18N.en = {
     regulatoryDesc: "Map requirements and assess readiness for SAMA CSF, NCA ECC and PCI DSS.",
     regulatory: "Regulatory Governance",
     capabilities: "Executive Capabilities",
-    documentTitle: "Mohamed Ashraf Abdelaziz | Senior Cybersecurity Consultant & Strategic Advisor",
+    documentTitle: "MOHAMED ABDELAZIZ | Senior Cybersecurity Consultant & Strategic Advisor",
     metaDescription: "Senior cybersecurity consultant and strategic advisor with banking security leadership experience in PCI DSS, incident response, security architecture, GRC, and professional training.",
-    ogTitle: "Mohamed Ashraf Abdelaziz | Senior Cybersecurity Consultant & Strategic Advisor",
+    ogTitle: "MOHAMED ABDELAZIZ | Senior Cybersecurity Consultant & Strategic Advisor",
     ogDescription: "Senior cybersecurity consultant and strategic advisor with banking security leadership experience in PCI DSS, incident response, security architecture, GRC, and professional training.",
 
     nav: {
@@ -248,7 +249,7 @@ window.MAA_I18N.en = {
       metricCredentials: "Credentials",
       metricSectorLabel: "Sector Expertise",
       metricSector: "Banking",
-      name: "Mohamed Ashraf Abdelaziz",
+      name: "MOHAMED ABDELAZIZ",
       valueEyebrow: "Secure, Compliant, and Resilient Organizations",
       valueP1: "Helping financial institutions, SaaS companies, healthcare providers, government agencies, and enterprises strengthen cybersecurity, reduce cyber risk, and achieve compliance through practical consulting, technical security assessments, and executive advisory services.",
       ctaSecondary: "Download Résumé",
@@ -507,7 +508,7 @@ window.MAA_I18N.en = {
     footer: {
       taglineShort: "Cybersecurity & GRC Advisory",
       standardsShort: "Core Standards",
-      copyrightShort: "© 2026 Mohamed Ashraf Abdelaziz"
+      copyrightShort: "© 2026 MOHAMED ABDELAZIZ"
     }
   },
 
