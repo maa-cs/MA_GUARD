@@ -7,7 +7,7 @@
   <meta name="description" content="Senior cybersecurity consultant and strategic advisor with banking security leadership experience in PCI DSS, incident response, security architecture, GRC, and professional training.">
   <meta name="author" content="Mohamed Ashraf Abdelaziz">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#F7F8FA">
+  <meta name="theme-color" content="#102925">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-0YCVcTqEZcg2+ICbR8MwJ+gm93NJF26U0vYhvmeGxUc='; object-src 'none'; base-uri 'self'">
   <script>(()=>{let lang=new URLSearchParams(location.search).get("lang");if(lang!=="ar"&&lang!=="en"){try{lang=localStorage.getItem("maa-lang")}catch{}}if(lang==="ar"||lang==="rtl"){const root=document.documentElement;root.classList.add("awaiting-arabic");document.addEventListener("DOMContentLoaded",()=>root.classList.remove("awaiting-arabic"));}})();</script>
@@ -19,9 +19,10 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css?v=advisory-domains-3">
+  <link rel="stylesheet" href="editorial.css?v=1">
 
   <!-- LCP: preload the hero portrait so the largest above-the-fold image fetches early -->
-  <link rel="preload" as="image" type="image/webp" href="img/about/ma-photo-672.webp" imagesrcset="img/about/ma-photo-448.webp 448w, img/about/ma-photo-672.webp 672w, img/about/ma-photo-896.webp 896w" imagesizes="(min-width: 1025px) 400px, (min-width: 769px) 320px, 78vw">
+  <link rel="preload" as="image" type="image/webp" href="img/about/ma-editorial-portrait.webp">
 
   <!-- Social Sharing / Open Graph -->
   <meta property="og:type" content="website">
@@ -221,7 +222,7 @@
   }
   </script>
 </head>
-<body class="light-theme">
+<body>
 
   <!-- Reading-progress signal: thin cyan bar at the very top edge -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -231,8 +232,9 @@
   <!-- Header Navigation -->
   <header>
     <div class="container nav-wrapper">
-      <a href="#hero" class="logo" id="header-logo" aria-label="MA Guard — back to top">
-        <img class="site-brand-image" src="img/ma-guard-logo.webp?v=2" srcset="img/ma-guard-logo-336.webp 336w, img/ma-guard-logo.webp?v=2 540w" sizes="(max-width: 768px) 9rem, 10.4rem" width="540" height="180" alt="">
+      <a href="#hero" class="logo editorial-brand" id="header-logo" aria-label="MA Guard — back to top">
+        <span class="editorial-brand-name" data-i18n="ui.editorial.brand">Mohamed Ashraf</span>
+        <span class="editorial-brand-sub">MA GUARD</span>
       </a>
       <nav id="site-nav" aria-label="Main navigation" data-i18n-aria-label="ui.executive.sectionNav">
         <ul>
@@ -253,6 +255,7 @@
           <span class="nav-toggle-bar"></span>
         </button>
         <div class="header-controls">
+          <a href="#contact" class="editorial-header-cta" data-i18n="ui.editorial.consult">Request a consultation</a>
           <button class="theme-btn" id="lang-toggle-btn" data-i18n-title="meta.buttonTitle" style="font-weight: bold; font-family: var(--font-sans); font-size: 0.8rem; padding: 0 0.5rem; width: auto; min-width: 2.25rem;">عربي</button>
           <button type="button" class="theme-btn appearance-toggle" id="appearance-toggle" aria-pressed="false" aria-label="Dark mode" data-i18n-aria-label="ui.executive.appearance" data-i18n-title="ui.executive.appearance" title="Dark mode"><span aria-hidden="true"></span></button>
         </div>
@@ -269,11 +272,14 @@
     <div class="container">
       <div class="executive-intro">
         <div class="executive-copy">
-          <p class="executive-kicker" data-i18n="ui.executive.kicker">CYBERSECURITY · STRATEGY · RISK · RESILIENCE</p>
-          <h1 id="executive-name" data-i18n="ui.hero.name">Mohamed Ashraf Abdelaziz</h1>
-          <p class="executive-role" data-i18n="ui.hero.role">Senior Cybersecurity Consultant &amp; Strategic Advisor</p>
-
-          <div class="hv2-ctas executive-actions hero-icon-actions">
+          <p class="executive-kicker" data-i18n="ui.editorial.kicker">CYBERSECURITY &amp; GRC · STRATEGIC ADVISORY</p>
+          <h1 id="executive-name" data-i18n="ui.editorial.headline">Cybersecurity that protects business value and earns trust.</h1>
+          <p class="executive-summary" data-i18n="ui.editorial.summary">I’m Mohamed Ashraf Abdelaziz, a senior cybersecurity consultant and strategic advisor. I help regulated organizations turn security, governance and compliance into practical decisions, informed by banking experience and technical expertise.</p>
+          <div class="hv2-ctas editorial-ctas">
+            <a href="#contact" class="editorial-primary" data-i18n="ui.editorial.consult">Request a consultation</a>
+            <a href="#services" class="editorial-secondary" data-i18n="ui.editorial.explore">Explore advisory services</a>
+          </div>
+          <div class="executive-actions hero-icon-actions">
             <a class="hero-icon-action" href="https://www.linkedin.com/in/mohamed-ashraf-abd-el-aziz-0990b838" aria-label="View LinkedIn profile" title="View LinkedIn profile" data-i18n-aria-label="ui.visual.linkedIn" data-i18n-title="ui.visual.linkedIn" target="_blank" rel="noopener noreferrer"><img src="img/logos/linkedin-action.png" alt="" width="128" height="128"></a>
             <a class="hero-icon-action" href="https://www.upwork.com/freelancers/~016a8d7b3bb1b4744f" aria-label="View Upwork profile" title="View Upwork profile" data-i18n-aria-label="ui.visual.upwork" data-i18n-title="ui.visual.upwork" target="_blank" rel="noopener noreferrer"><img src="img/logos/upwork-action.png" alt="" width="128" height="128"></a>
             <a class="hero-icon-action" href="assets/resume/Mohamed_Abd_El_Aziz_Cybersecurity_GRC_Consultant_CV_2026.pdf" aria-label="Download CV (PDF)" title="Download CV (PDF)" data-i18n-aria-label="ui.visual.cv" data-i18n-title="ui.visual.cv" id="hv2-cta-2" download><img src="img/logos/pdf-action.png" alt="" width="128" height="128"></a>
@@ -281,15 +287,20 @@
         </div>
         <figure class="executive-portrait">
           <picture>
-              <source type="image/webp" srcset="img/about/ma-photo-448.webp 448w, img/about/ma-photo-672.webp 672w, img/about/ma-photo-896.webp 896w" sizes="(min-width: 1025px) 400px, (min-width: 769px) 320px, 78vw">
-              <img class="hv2-portrait-img" src="img/about/ma-photo-672.jpg" width="672" height="896" alt="Mohamed Ashraf Abdelaziz, Cybersecurity &amp; GRC Professional" fetchpriority="high">
+              <source type="image/webp" srcset="img/about/ma-editorial-portrait.webp">
+              <img class="hv2-portrait-img" src="img/about/ma-photo-672.jpg" width="1000" height="1334" alt="Mohamed Ashraf Abdelaziz, Cybersecurity &amp; GRC Professional" fetchpriority="high">
             </picture>
           <figcaption data-i18n="ui.executive.status">Based in Saudi Arabia · Available for international opportunities</figcaption>
         </figure>
       </div>
+      <div class="editorial-pathways" aria-label="Explore the portfolio" data-i18n-aria-label="ui.editorial.pathways">
+        <a href="#services" class="editorial-pathway"><span class="pathway-copy"><strong data-i18n="ui.editorial.advisory">Strategic advisory</strong><span data-i18n="ui.editorial.advisoryDesc">Risk, governance and compliance</span></span><span class="pathway-arrow" aria-hidden="true">↗</span></a>
+        <a href="#training" class="editorial-pathway"><span class="pathway-copy"><strong data-i18n="ui.editorial.training">Training &amp; research</strong><span data-i18n="ui.editorial.trainingDesc">Professional courses and insights</span></span><span class="pathway-arrow" aria-hidden="true">↗</span></a>
+        <a href="#credentials" class="editorial-pathway"><span class="pathway-copy"><strong data-i18n="ui.editorial.credentials">Professional credentials</strong><span data-i18n="ui.editorial.credentialsDesc">Explore expertise and experience</span></span><span class="pathway-arrow" aria-hidden="true">↗</span></a>
+      </div>
       <div class="hv2-metrics" role="list" aria-label="Career and technical highlights" data-i18n-aria-label="ui.visual.stats">
         <div class="hv2-metric" role="listitem"><strong><bdi>10+</bdi></strong><span data-i18n="ui.visual.yearsCyber">years in cybersecurity</span></div>
-        <div class="hv2-metric" role="listitem"><strong><bdi>12+</bdi></strong><span data-i18n="ui.visual.led">security professionals led across five counties</span></div>
+        <div class="hv2-metric" role="listitem"><strong><bdi>12+</bdi></strong><span data-i18n="ui.visual.led">security professionals led across five countries</span></div>
         <div class="hv2-metric" role="listitem"><strong><bdi>15+</bdi></strong><span data-i18n="ui.visual.tools">technical tools</span></div>
         <div class="hv2-metric" role="listitem"><strong><bdi>6+</bdi></strong><span data-i18n="ui.visual.frameworks">frameworks</span></div>
       </div>
@@ -554,10 +565,10 @@
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
   </button>
 
-  <script defer src="translations/en.js?v=advisory-domains-1"></script>
-  <script defer src="translations/ar.js?v=advisory-domains-1"></script>
+  <script defer src="translations/en.js?v=editorial-1"></script>
+  <script defer src="translations/ar.js?v=editorial-1"></script>
   <script defer src="translations/i18n.js?v=advisory-domains-1"></script>
-  <script defer src="app.js?v=advisory-domains-4"></script>
+  <script defer src="app.js?v=editorial-1"></script>
 
 </body>
 </html>

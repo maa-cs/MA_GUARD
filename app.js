@@ -84,14 +84,13 @@ function revealRendered() {
 
 function setupAppearance() {
   const toggle = document.getElementById("appearance-toggle");
-  const system = window.matchMedia("(prefers-color-scheme: dark)");
   let saved;
   try { saved = localStorage.getItem("maa-executive-appearance"); } catch {}
   const apply = () => {
-    const dark = saved ? saved === "dark" : system.matches;
+    const dark = saved !== "light";
     document.body.classList.toggle("light-theme", !dark);
     toggle.setAttribute("aria-pressed", String(dark));
-    document.querySelector('meta[name="theme-color"]').content = dark ? "#0B192C" : "#F7F8FA";
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#102925" : "#F7F3EA";
   };
   apply();
   toggle.addEventListener("click", () => {
@@ -99,7 +98,7 @@ function setupAppearance() {
     try { localStorage.setItem("maa-executive-appearance", saved); } catch {}
     apply();
   });
-  system.addEventListener("change", apply);
+
 }
 
 // 2b. Scrollspy: highlight the header nav link for the section in view.

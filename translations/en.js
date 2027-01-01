@@ -15,6 +15,21 @@ window.MAA_I18N.en = {
   },
 
   ui: {
+    editorial: {
+      "brand": "Mohamed Ashraf",
+      "kicker": "CYBERSECURITY & GRC · STRATEGIC ADVISORY",
+      "headline": "Cybersecurity that protects business value and earns trust.",
+      "summary": "I’m Mohamed Ashraf Abdelaziz, a senior cybersecurity consultant and strategic advisor. I help regulated organizations turn security, governance and compliance into practical decisions, informed by banking experience and technical expertise.",
+      "consult": "Request a consultation",
+      "explore": "Explore advisory services",
+      "pathways": "Explore the portfolio",
+      "advisory": "Strategic advisory",
+      "advisoryDesc": "Risk, governance and compliance",
+      "training": "Training & research",
+      "trainingDesc": "Professional courses and insights",
+      "credentials": "Professional credentials",
+      "credentialsDesc": "Explore expertise and experience"
+    },
     aboutMe: {"title":"About Me","body":"I bring together cybersecurity expertise, banking experience, and strategic thinking to help organizations manage risk, strengthen security, and navigate regulatory complexity. Combining hands-on technical experience with a Master’s degree in Engineering and internationally recognized certifications, I transform complex security challenges into practical solutions that protect business value, build trust, and enable sustainable growth."},
     serviceDomains: {
       "title": "Advisory & Professional Services",
@@ -85,7 +100,7 @@ window.MAA_I18N.en = {
     visual: {
       stats: "Career and technical highlights",
       yearsCyber: "years in cybersecurity",
-      led: "security professionals led across five counties",
+      led: "security professionals led across five countries",
       tools: "technical tools",
       frameworks: "frameworks",
       toolbox: "Technical Expertise",
