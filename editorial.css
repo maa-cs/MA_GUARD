@@ -120,3 +120,7 @@ html[dir="rtl"] .executive-hero .executive-kicker { letter-spacing: normal; }
   .executive-hero .executive-portrait figcaption { font-size: .69rem; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .editorial-pathway { transition: none; } }
+
+/* Mirror the hero portrait for English only; Arabic retains the original orientation. */
+html[lang="en"] .executive-hero .executive-portrait .hv2-portrait-img { transform: scaleX(-1); }
+html[lang="ar"] .executive-hero .executive-portrait .hv2-portrait-img { transform: none; }
