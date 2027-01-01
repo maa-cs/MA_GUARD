@@ -6,9 +6,10 @@
     "badge": "img/cert-badges/iso-iec-27001-lead-auditor.1.png",
     "certificateImage": "img/certs/iso27001-la.svg",
     "logo": "img/logos/pecb.svg",
-    "verifyUrl": "https://www.pecb.com/en/verify",
+    "verifyUrl": "https://pecb.com/en/certificate-verification",
     "featured": true,
-    "priority": 1
+    "priority": 1,
+    "validityStatus": "issuer_verification_required"
   },
   {
     "id": "iso27001-sli",
@@ -17,9 +18,10 @@
     "badge": "img/cert-badges/iso-iec-27001-senior-lead-implementer.png",
     "certificateImage": "img/certs/iso27001.jpg",
     "logo": "img/logos/pecb.svg",
-    "verifyUrl": "https://www.pecb.com/en/verify",
+    "verifyUrl": "https://pecb.com/en/certificate-verification",
     "featured": true,
-    "priority": 2
+    "priority": 2,
+    "validityStatus": "issuer_verification_required"
   },
   {
     "id": "gcih",
@@ -27,9 +29,10 @@
     "issuer": "SANS SEC504: Hacker Tools, Techniques, Exploits & Incident Handling",
     "badge": "img/cert-badges/giac-certified-incident-handler-gcih.png",
     "certificateImage": "img/certs/gcih.svg",
-    "verifyUrl": "https://www.giac.org/verify",
+    "verifyUrl": "https://www.giac.org/certified-professional",
     "featured": true,
-    "priority": 3
+    "priority": 3,
+    "validityStatus": "issuer_verification_required"
   },
   {
     "id": "gcia",
@@ -37,9 +40,10 @@
     "issuer": "SANS SEC503: Intrusion Detection In-Depth",
     "badge": "img/cert-badges/giac-certified-intrusion-analyst-gcia.png",
     "certificateImage": "img/certs/gcia.svg",
-    "verifyUrl": "https://www.giac.org/verify",
+    "verifyUrl": "https://www.giac.org/certified-professional",
     "featured": true,
-    "priority": 4
+    "priority": 4,
+    "validityStatus": "issuer_verification_required"
   },
   {
     "id": "ceh",
@@ -50,7 +54,8 @@
     "logo": "img/logos/ec-council.svg",
     "verifyUrl": "https://aspen.eccouncil.org/verify",
     "featured": true,
-    "priority": 5
+    "priority": 5,
+    "validityStatus": "issuer_verification_required"
   },
   {
     "id": "chfi",
@@ -61,7 +66,8 @@
     "logo": "img/logos/ec-council.svg",
     "verifyUrl": "https://aspen.eccouncil.org/verify",
     "featured": true,
-    "priority": 6
+    "priority": 6,
+    "validityStatus": "issuer_verification_required"
   },
   {
     "id": "comptia-secplus",

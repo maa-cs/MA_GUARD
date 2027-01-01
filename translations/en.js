@@ -15,12 +15,13 @@ window.MAA_I18N.en = {
   },
 
   ui: {
+    v3: {"advisory": "Cybersecurity & GRC Advisory", "advisoryDesc": "PCI DSS, ISO 27001, SOC 2", "education": "Education & Research", "educationDesc": "Courses and applied research", "ai": "AI Security & Governance", "aiDesc": "Risk, oversight and secure AI", "innovation": "Technology Innovation", "innovationDesc": "HISN CS ecosystem", "aiIntro": "An emerging focus on responsible AI, security risk and governance.", "aiRisk": "AI risk & oversight", "aiRiskDesc": "Explore risk assessments, governance responsibilities and safeguards for AI-enabled workflows.", "aiSecure": "Secure AI adoption", "aiSecureDesc": "Focus on data protection, secure AI use and resilience against emerging threats.", "aiFrameworks": "Frameworks & research", "aiFrameworksDesc": "Research and learning aligned with ISO/IEC 42001 and the NIST AI Risk Management Framework.", "aiDiscuss": "Discuss AI research or collaboration", "visitHisn": "Explore HISN CS", "hisnPlatform": "Platform", "hisnAcademy": "Academy", "certNote": "Verify current validity with the issuing body. A listed credential is not a claim of active status.", "verify": "Verify with issuer", "validity": "Current validity: verify with issuer", "book": "Request a consultation time", "recruit": "Recruitment inquiries", "partner": "Professional partnerships", "upwork": "View consulting services on Upwork", "inquiry": "Inquiry type", "preferredTime": "Preferred date and time (Riyadh, UTC+3)", "timeNote": "This is a request only. The appointment is not booked until confirmed by email.", "timeError": "Choose a future date and time in Riyadh."},
     editorial: {
       "brand": "MOHAMED ABDELAZIZ",
       "portraitAlt": "MOHAMED ABDELAZIZ, Cybersecurity & GRC Professional",
       "kicker": "CYBERSECURITY & GRC · STRATEGIC ADVISORY",
-      "headline": "Cybersecurity that protects business value and earns trust.",
-      "summary": "I’m MOHAMED ABDELAZIZ, a senior cybersecurity consultant and strategic advisor. I help regulated organizations turn security, governance and compliance into practical decisions, informed by banking experience and technical expertise.",
+      "headline": "Securing organizations. Governing risk. Building digital trust.",
+      "summary": "I’m MOHAMED ABDELAZIZ, a cybersecurity and GRC consultant, instructor and researcher. I help regulated organizations navigate PCI DSS, ISO 27001 and SOC 2, while advancing AI governance and cybersecurity innovation.",
       "consult": "Request a consultation",
       "explore": "Explore advisory services",
       "pathways": "Explore the portfolio",
@@ -129,13 +130,13 @@ window.MAA_I18N.en = {
       engagementReferences: "Engagement References",
       snbReference: "Saudi National Bank",
       diriyahReference: "Diriyah project",
-      hisn: "HISN CS is my independent cybersecurity innovation project. I welcome conversations with practitioners and potential partners as I develop it.",
+      hisn: "HISN CS is an independent cybersecurity ecosystem in development, bringing together governance platforms, professional services, security tools, learning and intelligence.",
       researchDescription: "Presented at the 4th International Conference on Advanced Technology and Applied Sciences (ICaTAS), September 2019. The research examined energy consumption in mobile ad hoc networks as part of my MSc in Communication & Electronic Engineering.",
       researchTitle: "Academic Research",
       bankScope: "Supervised security operations, managed incident response and monitoring, and prepared executive and regulatory reports. Led and supported PCI DSS compliance programs and helped implement biometric multifactor authentication.",
       intro: "I lead payment-security compliance programs and advise organizations on security architecture, assurance, and risk. My work draws on banking experience in security operations, incident response, and executive reporting.",
       metricDefense: "GIAC credentials",
-      status: "Based in Saudi Arabia · Available for international opportunities",
+      status: "Based in Saudi Arabia · International remote engagements",
       hisnLink: "Discuss an innovation partnership",
       hisnStatus: "In development",
       trainingTitle: "EC-Council Course Authorship",
@@ -217,10 +218,10 @@ window.MAA_I18N.en = {
     regulatoryDesc: "Map requirements and assess readiness for SAMA CSF, NCA ECC and PCI DSS.",
     regulatory: "Regulatory Governance",
     capabilities: "Executive Capabilities",
-    documentTitle: "MOHAMED ABDELAZIZ | Senior Cybersecurity Consultant & Strategic Advisor",
-    metaDescription: "Senior cybersecurity consultant and strategic advisor with banking security leadership experience in PCI DSS, incident response, security architecture, GRC, and professional training.",
-    ogTitle: "MOHAMED ABDELAZIZ | Senior Cybersecurity Consultant & Strategic Advisor",
-    ogDescription: "Senior cybersecurity consultant and strategic advisor with banking security leadership experience in PCI DSS, incident response, security architecture, GRC, and professional training.",
+    documentTitle: "MOHAMED ABDELAZIZ | Cybersecurity, GRC & AI Governance",
+    metaDescription: "Mohamed Abdelaziz — cybersecurity and GRC consultant, instructor and researcher. PCI DSS, ISO 27001, SOC 2, AI security and governance, technology innovation. International remote advisory.",
+    ogTitle: "MOHAMED ABDELAZIZ | Cybersecurity, GRC & AI Governance",
+    ogDescription: "Mohamed Abdelaziz — cybersecurity and GRC consultant, instructor and researcher. PCI DSS, ISO 27001, SOC 2, AI security and governance, technology innovation. International remote advisory.",
 
     nav: {
       experience: "Profile",
@@ -413,7 +414,7 @@ window.MAA_I18N.en = {
 
     contactInfo: {
       loc: "Saudi Arabia",
-      time: "Available for advisory engagements"
+      time: "Available for international remote advisory engagements"
     },
 
     caseModal: {
@@ -484,7 +485,7 @@ window.MAA_I18N.en = {
       successDesc: "Open the draft in your email app or copy it into webmail. Send it using your email provider.",
       successTitle: "Your Message Draft Is Ready",
       lblName: "Name *",
-      lblCompany: "Company *",
+      lblCompany: "Company (optional)",
       lblEmail: "Email *",
       lblMessage: "Message *",
       phName: "e.g. Khalid Al-Ahmad",
@@ -496,7 +497,7 @@ window.MAA_I18N.en = {
       errEmailRequired: "Please enter your email.",
       errEmailInvalid: "Please enter a valid email address.",
       errMessageRequired: "Please tell us how we can help.",
-      mailtoNote: "Submitting opens your email app with a pre-addressed message to m.ashraf_1990@hotmail.com.",
+      mailtoNote: "Prepare a draft to send via your email app or webmail. No message is sent automatically.",
       mailtoSubject: "Consulting inquiry from the MA Guard site",
       mailtoName: "Name",
       mailtoCompany: "Company",
@@ -508,7 +509,7 @@ window.MAA_I18N.en = {
     footer: {
       taglineShort: "Cybersecurity & GRC Advisory",
       standardsShort: "Core Standards",
-      copyrightShort: "© 2026 MOHAMED ABDELAZIZ"
+      copyrightShort: "© " + new Date().getFullYear() + " MOHAMED ABDELAZIZ"
     }
   },
 

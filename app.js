@@ -716,6 +716,22 @@ function setupFormValidation() {
   const successTitle = document.getElementById("contact-draft-title");
   const successDescription = successPanel.querySelector(".success-desc");
   let sent = false;
+  const inquiry = document.getElementById("client-inquiry");
+  const bookingFields = document.getElementById("consultation-fields");
+  const bookingTime = document.getElementById("consultation-time");
+  const bookingError = document.getElementById("consultation-error");
+  function syncBooking() {
+    const booking = inquiry.value === "consultation";
+    bookingFields.hidden = !booking;
+    bookingTime.required = booking;
+    bookingError.hidden = true;
+    bookingTime.removeAttribute("aria-invalid");
+    // Minimum value in Riyadh (UTC+03:00), independent of the browser timezone.
+    bookingTime.min = new Date(Date.now() + 10800000).toISOString().slice(0,16);
+  }
+  inquiry.addEventListener("change", syncBooking);
+  bookingTime.addEventListener("input", () => { bookingError.hidden = true; bookingTime.removeAttribute("aria-invalid"); });
+  syncBooking();
 
   // Keep the "no email app" fallback link pointed at the configured inbox so
   // the address is defined in exactly one place.
@@ -730,8 +746,7 @@ function setupFormValidation() {
     },
     {
       input: document.getElementById("client-org"),
-      error: document.getElementById("err-client-org"),
-      required: "ui.form.errOrgRequired"
+      error: document.getElementById("err-client-org")
     },
     {
       input: document.getElementById("client-email"),
@@ -801,6 +816,7 @@ function setupFormValidation() {
     if (formError) formError.hidden = true;
     contactForm.hidden = false;
     if (sent) contactForm.reset();
+    syncBooking();
     sent = false;
     resetValidation();
   }
@@ -828,6 +844,12 @@ function setupFormValidation() {
       return;
     }
 
+    if (inquiry.value === "consultation" && (!bookingTime.value || !bookingTime.validity.valid || Date.parse(bookingTime.value + "+03:00") <= Date.now())) {
+      bookingError.hidden = false;
+      bookingTime.setAttribute("aria-invalid", "true");
+      bookingTime.focus();
+      return;
+    }
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.classList.add("is-sending");
@@ -839,14 +861,18 @@ function setupFormValidation() {
     const email = document.getElementById("client-email").value.trim();
     const message = document.getElementById("client-message").value.trim();
 
-    const subject = fieldMessage("ui.form.mailtoSubject") || "Consulting inquiry from the MA Guard site";
+    const inquiryLabel = inquiry.options[inquiry.selectedIndex].textContent.trim();
+    const preferredTime = inquiry.value === "consultation" ? bookingTime.value + " (Asia/Riyadh, UTC+3)" : "";
+    const subject = "MA GUARD — " + inquiryLabel;
     const nameLbl = fieldMessage("ui.form.mailtoName") || "Name";
     const companyLbl = fieldMessage("ui.form.mailtoCompany") || "Company";
     const emailLbl = fieldMessage("ui.form.mailtoEmail") || "Email";
     const body =
       nameLbl + ": " + name + "\n" +
-      companyLbl + ": " + company + "\n" +
-      emailLbl + ": " + email + "\n\n" +
+      companyLbl + ": " + (company || "—") + "\n" +
+      emailLbl + ": " + email + "\n" +
+      fieldMessage("ui.v3.inquiry") + ": " + inquiryLabel + "\n" +
+      (preferredTime ? fieldMessage("ui.v3.preferredTime") + ": " + preferredTime + "\n" : "") + "\n" +
       message;
 
     const mailtoUrl =
@@ -879,7 +905,7 @@ function setupFormValidation() {
       fetch(CONTACT_FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ name: name, company: company, email: email, message: message })
+        body: JSON.stringify({ name: name, company: company, email: email, message: message, inquiry: inquiry.value, preferredTime: preferredTime })
       })
         .then((res) => {
           if (!res.ok) throw new Error("HTTP " + res.status);
@@ -925,6 +951,7 @@ function setupFormValidation() {
       if (successPanel && !successPanel.hidden) {
         showFormAgain();
       }
+      if (cta.dataset.inquiry) { inquiry.value = cta.dataset.inquiry; syncBooking(); }
       const target = cta.getAttribute("data-focus");
       if (!target) return;
       window.setTimeout(() => {
@@ -1362,14 +1389,24 @@ function credBadgeHtml(cert) {
   const title = pickOr("certifications:" + cert.id + ":title", cert.title);
   const issuer = pickOr("certifications:" + cert.id + ":issuer", cert.issuer || "");
   const ariaLabel = issuer ? title + " - " + issuer : title;
+  const official = {
+    "iso27001-la": "https://pecb.com/en/certificate-verification",
+    "iso27001-sli": "https://pecb.com/en/certificate-verification",
+    gcih: "https://www.giac.org/certified-professional",
+    gcia: "https://www.giac.org/certified-professional",
+    ceh: "https://aspen.eccouncil.org/verify",
+    chfi: "https://aspen.eccouncil.org/verify"
+  };
+  const verify = official[cert.id];
   const inner =
     '<span class="badge-stage" data-badge-id="' + esc(cert.id) + '">' +
       '<img class="cred-badge-img" src="' + esc(cert.badge) + '" alt="' + esc(title) + '" width="600" height="600" loading="lazy" decoding="async">' +
     "</span>" +
     '<span class="cred-badge-title">' + esc(title) + "</span>" +
-    '<span class="cred-badge-issuer">' + esc(issuer) + "</span>";
+    '<span class="cred-badge-issuer">' + esc(issuer) + "</span>" +
+    (verify ? '<a class="v3-cert-verify" href="' + esc(verify) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(credT("ui.v3.verify", "Verify with issuer") + " — " + title) + '">' + esc(credT("ui.v3.verify", "Verify with issuer")) + ' ↗</a>' : "");
   return (
-    '<div class="cred-badge-card" role="img" aria-label="' + esc(ariaLabel) + '">' +
+    '<div class="cred-badge-card" role="group" aria-label="' + esc(ariaLabel) + '">' +
       inner +
     "</div>"
   );
