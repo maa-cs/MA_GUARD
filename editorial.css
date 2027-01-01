@@ -1,23 +1,23 @@
-/* MA Guard — original evergreen editorial identity.
+/* MA Guard — original obsidian editorial identity.
    Layered over the established site styles to preserve all portfolio features. */
 :root {
-  --bg-obsidian: #102925;
-  --bg-slate: #17342e;
-  --bg-slate-light: #1c3a33;
-  --card-bg: #18342f;
+  --bg-obsidian: #05070c;
+  --bg-slate: #0b1019;
+  --bg-slate-light: #111722;
+  --card-bg: #0d131d;
   --text-white: #fbf7ed;
-  --text-muted: #d1d9ce;
-  --text-dark: #b3c6bc;
+  --text-muted: #cbd2dd;
+  --text-dark: #a4adbe;
   --accent-cyan: #d7b779;
   --primary-blue: #d7b779;
   --primary-blue-hover: #ebd2a0;
-  --border-slate: #36534b;
+  --border-slate: #303947;
   --border-glow: #d7b779;
   --editorial-button: #d7b779;
   --editorial-button-hover: #ebd2a0;
-  --editorial-on-button: #102925;
-  --glass-bg: #18342f;
-  --glass-border: #36534b;
+  --editorial-on-button: #05070c;
+  --glass-bg: #0d131d;
+  --glass-border: #303947;
   --header-h: 4.5rem;
   --max-width: 1320px;
 }
@@ -129,4 +129,54 @@ html[lang="ar"] .executive-hero .executive-portrait .hv2-portrait-img { transfor
 html[lang="en"] .editorial-brand-name { font-size: clamp(1.02rem, 1.42vw, 1.4rem); }
 @media (max-width: 380px) {
   html[lang="en"] .editorial-brand-name { max-inline-size: 9rem; white-space: normal; font-size: .94rem; }
+}
+
+/* Original, decorative cyber signal field. No external telemetry or tracking. */
+.executive-hero.hv2-hero { isolation: isolate; }
+.executive-hero > .container { z-index: 1; }
+.threat-field {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; pointer-events: none; z-index: 0;
+  opacity: .86;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+}
+body:not(.light-theme) .executive-hero.hv2-hero {
+  background: radial-gradient(ellipse at 68% 22%, #0d1625 0%, transparent 50%), var(--bg-obsidian);
+}
+body:not(.light-theme) .executive-hero .executive-portrait picture {
+  background: transparent;
+  mask-image: radial-gradient(ellipse 79% 83% at 54% 47%, #000 49%, rgba(0,0,0,.95) 66%, transparent 100%);
+}
+body:not(.light-theme) .executive-hero .executive-portrait .hv2-portrait-img {
+  filter: saturate(.83);
+}
+body:not(.light-theme) .executive-hero .executive-portrait picture::after {
+  background: linear-gradient(90deg, var(--bg-obsidian) 0%, transparent 24%, transparent 84%, var(--bg-obsidian) 100%),
+    linear-gradient(0deg, var(--bg-obsidian), transparent 20%, transparent 89%, var(--bg-obsidian) 100%);
+}
+html[dir="rtl"] body:not(.light-theme) .executive-hero .executive-portrait picture::after {
+  background: linear-gradient(270deg, var(--bg-obsidian) 0%, transparent 24%, transparent 84%, var(--bg-obsidian) 100%),
+    linear-gradient(0deg, var(--bg-obsidian), transparent 20%, transparent 89%, var(--bg-obsidian) 100%);
+}
+body:not(.light-theme) .editorial-pathway { background: linear-gradient(115deg, #111923e8, #0a0e16e8); }
+body:not(.light-theme) .editorial-pathway:hover { background: #151d29; }
+.threat-motion-toggle {
+  position: absolute; inset-block-start: calc(var(--header-h) + .45rem); inset-inline-end: clamp(1rem,4vw,3rem);
+  z-index: 3; border: 1px solid var(--border-slate); background: #0b1019d9;
+  color: var(--text-muted); padding: .35rem .65rem; min-height: 1.9rem;
+  border-radius: 5px; font: 600 .72rem/1.3 var(--font-sans); cursor: pointer;
+}
+.threat-motion-toggle:hover { border-color: var(--accent-cyan); color: var(--text-white); }
+.threat-motion-toggle[hidden] { display: none; }
+body.light-theme .threat-field, body.light-theme .threat-motion-toggle { display: none; }
+@media (max-width: 768px) {
+  body:not(.light-theme) .executive-hero.hv2-hero { padding-block-start: calc(var(--header-h) + 2.6rem); }
+  body:not(.light-theme) .executive-hero .executive-portrait picture { mask-image: linear-gradient(0deg, transparent 0%, #000 20%, #000 92%, transparent 100%); }
+  body:not(.light-theme) .executive-hero .executive-portrait picture::after,
+  html[dir="rtl"] body:not(.light-theme) .executive-hero .executive-portrait picture::after {
+    background: linear-gradient(0deg, var(--bg-obsidian), transparent 25%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .threat-motion-toggle { display: none; }
 }

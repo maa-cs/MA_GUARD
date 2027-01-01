@@ -90,7 +90,7 @@ function setupAppearance() {
     const dark = saved !== "light";
     document.body.classList.toggle("light-theme", !dark);
     toggle.setAttribute("aria-pressed", String(dark));
-    document.querySelector('meta[name="theme-color"]').content = dark ? "#102925" : "#F7F3EA";
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#05070c" : "#F7F3EA";
   };
   apply();
   toggle.addEventListener("click", () => {
